@@ -11,15 +11,15 @@ description: "The complete kit for the Pinty Buster: Elite Carbine Moderator, El
 specs: |
   Fits: Pinty Buster
   Material: Black PETG carbon fiber (PETG-CF)
-  Moderator calibers: .177 to .357
-  Moderator threads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1
+  Calibers: .177 or .22 only
+  Threads: 1/2x20 only
   Free shipping and lifetime warranty
 includes: |
   Elite Carbine Moderator
   Elite Buster Tri-Rail Picatinny Handguard
   Elite Buster Stock
 Hardware needed to install the stock
-options_type: moderator
+options_type: buster
 sort: 6
 ---
 
