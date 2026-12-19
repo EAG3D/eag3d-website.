@@ -26,6 +26,15 @@ export default async (req) => {
       await store.setJSON("wall", data);
       return Response.json({ ok: true, pending: data.pending.length });
     }
+    if (b.action === "edit") {
+      if (!(await isAdmin(req))) return new Response("Unauthorized", { status: 401 });
+      const m = data.approved.find(m => m.id === b.id);
+      if (!m) return new Response("Not found", { status: 404 });
+      if (typeof b.message === "string") m.message = clean(b.message, 100);
+      if (typeof b.name === "string") m.name = clean(b.name, 40);
+      await store.setJSON("wall", data);
+      return Response.json({ ok: true });
+    }
     if (b.action === "pending") {
       if (!(await isAdmin(req))) return new Response("Unauthorized", { status: 401 });
       return Response.json({ pending: data.pending });
