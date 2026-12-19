@@ -832,10 +832,10 @@ function orderSubtotal(){return order.reduce((s,l)=>s+l.unit*l.qty,0);}
 let couponClaimed=false,couponCode="MERRY50",couponUsed=false,couponUsedSig="";
 function dealUnits(){const units=[];let giftLeft=giftDiscount()>0?1:0;order.forEach(l=>{if(l.slug==='engraving-upsell')return;for(let i=0;i<l.qty;i++){if(giftLeft&&(l.slug==='elite-buster-grips'||l.slug==='skeletonized-ar-compatible-grip')){giftLeft--;continue}units.push(l.unit)}});return units;}
 function multiDiscount(){const units=dealUnits();units.sort((a,b)=>b-a);return units.slice(1).reduce((s,u)=>s+Math.min(15,Math.round(u*5/35)),0);}
-function orderDiscount(){const sub=orderSubtotal()-multiDiscount();
-  const active=(couponClaimed&&!couponUsed)||(couponUsedSig&&cartSignature()===couponUsedSig);
-  return (active&&sub>=200)?sub*.5:0;}
-function orderTotal(){return Math.max(0,orderSubtotal()-Math.max(multiDiscount(),modFreeDiscount())-giftDiscount()-orderDiscount());}
+function couponAmt(){const sub=orderSubtotal();const active=(couponClaimed&&!couponUsed)||(couponUsedSig&&cartSignature()===couponUsedSig);return (active&&sub>=200)?sub*.5:0;}
+function dealAmt(){return Math.max(multiDiscount(),modFreeDiscount())+giftDiscount();}
+function orderDiscount(){return couponAmt()>dealAmt()?couponAmt():0;}
+function orderTotal(){return Math.max(0,orderSubtotal()-Math.max(dealAmt(),couponAmt()));}
 function giftTier(){const t=orderSubtotal();return t>=150?"FREE custom engraving, Elite Buster Grips, or Skeletonized AR Grip":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
 function modFreeDiscount(){const units=dealUnits();units.sort((a,b)=>a-b);return units.length>=4?units[0]:0;}
 function giftDiscount(){const t=orderSubtotal();if(t<150)return 0;const cands=order.filter(l=>l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.min.apply(null,cands.map(l=>l.unit));}
@@ -846,10 +846,11 @@ function orderText(){
     l.options.forEach(o=>linesOut.push("  "+o));
     if(l.note)linesOut.push("  "+l.note);
   });
+  if(orderDiscount()>0){linesOut.push("","Subtotal: "+money(orderSubtotal()),"Coupon "+couponCode+" (50% off $200+, best deal): -"+money(orderDiscount()));}
+  else{
   if(multiDiscount()>modFreeDiscount())linesOut.push("","Subtotal: "+money(orderSubtotal()),"Multi-item discount: -"+money(multiDiscount()));else if(modFreeDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()));
-  if(orderDiscount()>0)linesOut.push("Coupon "+couponCode+" (50% off $200+): -"+money(orderDiscount()));
-  if(modFreeDiscount()>0)linesOut.push("🔇 Buy any 3, get 4th free (equal/lesser value): -"+money(modFreeDiscount()));
-  if(giftDiscount()>0)linesOut.push("🎁 Free gift discount: -"+money(giftDiscount()));
+  if(modFreeDiscount()>=multiDiscount()&&modFreeDiscount()>0)linesOut.push("🎁 Buy any 3, get 4th free (equal/lesser value): -"+money(modFreeDiscount()));
+  if(giftDiscount()>0)linesOut.push("🎁 Free gift discount: -"+money(giftDiscount()));}
   else if(giftTier())linesOut.push("🎁 "+giftTier()+" (free gift unlocked — add Buster Grips, Skeletonized AR Grip, or engraving to get it free, or lighter case ships free)");
   linesOut.push("","Total: "+money(orderTotal())+" (free shipping included)","","Name:","Shipping address:");
   return linesOut.join("\n");
@@ -861,7 +862,7 @@ function renderOrder(){
   $("#orderTotal").textContent=money(total);
   const dl=$("#discountLine"),disc=orderDiscount(),sub=orderSubtotal();
   const md=multiDiscount();
-  if(md>0||disc>0){dl.style.display="block";dl.textContent=(modFreeDiscount()>=md&&modFreeDiscount()>0?"🎁 4th item FREE: -"+money(modFreeDiscount())+" ":"")+(giftDiscount()>0?"🎁 Free gift: -"+money(giftDiscount())+" ":"")+(md>modFreeDiscount()?"Multi-item discount: -"+money(md)+" ":"")+(disc>0?"🎁 "+couponCode+" applied: -"+money(disc):"")+" (subtotal "+money(sub)+")";}
+  if(md>0||disc>0){dl.style.display="block";dl.textContent=(disc>0?"🎁 "+couponCode+" applied (best deal): -"+money(disc):(modFreeDiscount()>=md&&modFreeDiscount()>0?"🎁 4th item FREE: -"+money(modFreeDiscount())+" ":"")+(giftDiscount()>0?"🎁 Free gift: -"+money(giftDiscount())+" ":"")+(md>modFreeDiscount()?"Multi-item discount: -"+money(md):""))+" (subtotal "+money(sub)+")";}
   else if(couponClaimed&&sub>0&&sub<200){dl.style.display="block";dl.textContent="🎁 Add "+money(200-sub)+" more to unlock 50% off with "+couponCode;}
   else dl.style.display="none";
   $("#drawerItems").innerHTML=order.length?order.map((l,i)=>
@@ -870,7 +871,7 @@ function renderOrder(){
     +(l.note?'<div class="opts">'+esc(l.note)+'</div>':"")
     +'<div class="row"><label>Qty <input type="number" min="1" max="99" value="'+l.qty+'" data-qty="'+i+'"></label>'
     +'<button class="remove" data-remove="'+i+'">Remove</button>'
-    +'<span class="amt">'+((giftDiscount()>0&&(l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell"))?'<s style="color:var(--muted)">'+money(l.unit*l.qty)+'</s> <b style="color:#7ee2a0">FREE</b>':money(l.unit*l.qty))+'</span></div></div>').join("")
+    +'<span class="amt">'+((giftDiscount()>0&&(l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell"))?(l.qty>1?money(l.unit*(l.qty-1))+' + <b style="color:#7ee2a0">1 FREE</b>':'<s style="color:var(--muted)">'+money(l.unit)+'</s> <b style="color:#7ee2a0">FREE</b>'):money(l.unit*l.qty))+'</span></div></div>').join("")
     :'<p class="empty">Your order is empty.<br>Add a part from the shop to get started.</p>';
   document.querySelectorAll("[data-qty]").forEach(inp=>inp.onchange=()=>{
     order[+inp.dataset.qty].qty=Math.max(1,Math.min(99,parseInt(inp.value)||1));renderOrder();
