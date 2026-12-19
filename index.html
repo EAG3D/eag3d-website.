@@ -264,7 +264,7 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <p style="color:var(--muted);font-size:13px;margin-bottom:0">Donations go through PayPal to BennyLo420. Thank you.</p>
 <div class="support-form">
 <h3 style="margin:0 0 4px">Leave your name on our supporter wall</h3>
-<p style="color:var(--muted);font-size:14px;margin:0 0 12px">Donating or ordering? Add your name and a short message (100 characters or less) and we'll post it publicly below after a quick review — or stay anonymous.</p>
+<p style="color:var(--muted);font-size:14px;margin:0 0 12px">Donating or ordering? Add your name and a short message (100 characters or less) and it'll post publicly below right away — or stay anonymous.</p>
 <div class="row">
 <div><label class="opt" for="supportName">Your name</label><input type="text" id="supportName" maxlength="40" placeholder="e.g. Mike from Ohio"></div>
 <div><label class="opt" for="supportMsg">Message (optional)</label><input type="text" id="supportMsg" maxlength="100" placeholder="Stay strong, you got this!"><div class="char-count"><span id="supportCount">0</span>/100</div></div>
@@ -830,7 +830,7 @@ render();renderOrder();loadFromGitHub();
     const amount=custom>0?custom:(amtBtn?+amtBtn.dataset.donate:0);
     status.textContent="Sending…";
     fetch("/.netlify/functions/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.value,message:msg.value,anonymous:anon.checked,amount:amount,kind:"donation"})})
-      .then(r=>{if(!r.ok)throw 0;status.textContent="Thank you! Your message will appear on the wall after a quick review.";name.value="";msg.value="";count.textContent="0";})
+      .then(r=>{if(!r.ok)throw 0;status.textContent="Thank you! You're on the wall — refresh to see your card.";name.value="";msg.value="";count.textContent="0";})
       .catch(()=>status.textContent="Couldn't send just now — please try again in a bit.");
   });
 })();

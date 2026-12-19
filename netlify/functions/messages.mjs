@@ -33,8 +33,8 @@ export default async (req) => {
     const name = anon ? "Anonymous" : clean(b.name, 40);
     const message = clean(b.message, 100);
     if (!name) return new Response("Name required", { status: 400 });
-    if (data.pending.length > 200) return new Response("Queue full", { status: 429 });
-    data.pending.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name, message, amount: Math.max(0, Math.min(100000, +b.amount || 0)), kind: b.kind === "order" ? "order" : "donation", at: new Date().toISOString() });
+    if (data.approved.length > 1000) data.approved = data.approved.slice(-1000);
+    data.approved.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name, message, amount: Math.max(0, Math.min(100000, +b.amount || 0)), kind: b.kind === "order" ? "order" : "donation", at: new Date().toISOString() });
     await store.setJSON("wall", data);
     return Response.json({ ok: true });
   }
