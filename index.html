@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://eag3d.com/media/grok_1786308239597.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EAG3D — Elite Airgun Parts">
-<meta name="twitter:description" content="Airgun moderators and parts, printed to order in black PETG carbon fiber. Free shipping and lifetime warranty on every product.">
+<meta name="twitter:description" content="Airgun moderators and parts, printed to order in black PETG carbon fiber. Free shipping and lifetime warranty on every product. Multi-item discount auto-applied in cart: every additional item discounted (e.g. $35 moderators: 1/$35, 2/$65, 3/$95).">
 <meta name="twitter:image" content="https://eag3d.com/media/grok_1786308239597.jpg">
 <link rel="preload" as="image" href="/media/elite-monocore-moderator.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://api.github.com">
@@ -827,10 +827,11 @@ function addCurrent(){
 /* ---------- order drawer ---------- */
 function orderSubtotal(){return order.reduce((s,l)=>s+l.unit*l.qty,0);}
 let couponClaimed=false,couponCode="MERRY50",couponUsed=false,couponUsedSig="";
-function orderDiscount(){const sub=orderSubtotal();
+function multiDiscount(){const units=[];order.forEach(l=>{for(let i=0;i<l.qty;i++)units.push(l.unit)});units.sort((a,b)=>b-a);return units.slice(1).reduce((s,u)=>s+Math.min(15,Math.round(u*5/35)),0);}
+function orderDiscount(){const sub=orderSubtotal()-multiDiscount();
   const active=(couponClaimed&&!couponUsed)||(couponUsedSig&&cartSignature()===couponUsedSig);
   return (active&&sub>=200)?sub*.5:0;}
-function orderTotal(){return orderSubtotal()-orderDiscount();}
+function orderTotal(){return orderSubtotal()-multiDiscount()-orderDiscount();}
 function orderText(){
   const linesOut=["Hi EAG3D! I'd like to order:",""];
   order.forEach(l=>{
@@ -838,7 +839,8 @@ function orderText(){
     l.options.forEach(o=>linesOut.push("  "+o));
     if(l.note)linesOut.push("  "+l.note);
   });
-  if(orderDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()),"Coupon "+couponCode+" (50% off $200+): -"+money(orderDiscount()));
+  if(multiDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()),"Multi-item discount: -"+money(multiDiscount()));
+  if(orderDiscount()>0)linesOut.push("Coupon "+couponCode+" (50% off $200+): -"+money(orderDiscount()));
   linesOut.push("","Total: "+money(orderTotal())+" (free shipping included)","","Name:","Shipping address:");
   return linesOut.join("\n");
 }
@@ -847,7 +849,8 @@ function renderOrder(){
   $("#orderCount").textContent=n;
   $("#orderTotal").textContent=money(total);
   const dl=$("#discountLine"),disc=orderDiscount(),sub=orderSubtotal();
-  if(disc>0){dl.style.display="block";dl.textContent="🎁 "+couponCode+" applied: -"+money(disc)+" (subtotal "+money(sub)+")";}
+  const md=multiDiscount();
+  if(md>0||disc>0){dl.style.display="block";dl.textContent=(md>0?"Multi-item discount: -"+money(md)+" ":"")+(disc>0?"🎁 "+couponCode+" applied: -"+money(disc):"")+" (subtotal "+money(sub)+")";}
   else if(couponClaimed&&sub>0&&sub<200){dl.style.display="block";dl.textContent="🎁 Add "+money(200-sub)+" more to unlock 50% off with "+couponCode;}
   else dl.style.display="none";
   $("#drawerItems").innerHTML=order.length?order.map((l,i)=>
