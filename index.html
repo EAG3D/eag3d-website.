@@ -217,6 +217,12 @@ body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
 .checkline input{width:auto}
 .ff-note{background:rgba(212,175,55,.12);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin:12px 0}
 .ff-note b{color:var(--gold2)}
+.stars{color:var(--gold2);letter-spacing:2px}
+.review-form .row{display:flex;gap:10px;flex-wrap:wrap}
+.review-form .row>div{flex:1;min-width:170px}
+.star-pick{display:flex;gap:4px;font-size:30px;line-height:1}
+.star-pick button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:30px;padding:2px}
+.star-pick button.on{color:var(--gold2)}
 @media(max-width:860px){.donate-grid{grid-template-columns:1fr}}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 @media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
@@ -450,6 +456,22 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 
 
 
+<section id="reviews"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Customer reviews</div><h2>What Shooters Say</h2></div><p id="reviewSummary" style="color:var(--muted)"></p></div>
+<div class="wall" id="reviewList"><p style="color:var(--muted)">No reviews yet — be the first!</p></div>
+<div class="panel review-form" style="margin-top:18px">
+<h3 style="margin-top:0">Leave a review</h3>
+<div class="row">
+<div><label class="opt" for="revName">Your name</label><input type="text" id="revName" maxlength="40" placeholder="e.g. Mike from Ohio"></div>
+<div><label class="opt" for="revProduct">Product</label><select id="revProduct"><option>Elite Monocore Moderator</option><option>Elite Modular Moderator</option><option>Elite Hexagon Pattern Rifle Moderator</option><option>Elite Hexagon Pattern Carbine Moderator</option><option>Elite Hexagon Pattern Pistol Moderator</option><option>Elite Buster Kit</option><option>Box Mag Cover — Barra 250z</option><option>Skeletonized AR Compatible Grip</option><option>Elite Moderator Bic Lighter Case</option><option>Other / custom order</option></select></div>
+<div><label class="opt">Rating</label><div class="star-pick" id="starPick"></div></div>
+</div>
+<label class="opt" for="revText" style="margin-top:12px">Your review</label>
+<textarea id="revText" maxlength="500" rows="3" placeholder="How did it fit, how does it shoot, how was dealing with EAG3D?"></textarea>
+<button type="button" class="btn" id="revSubmit" style="margin-top:12px">Post review</button>
+<p id="revStatus" style="color:var(--muted);font-size:13px"></p>
+</div>
+</div></section>
 <section id="faq"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Good questions</div><h2>FAQ</h2></div></div>
 <details><summary>What calibers and threads do your moderators come in?</summary><p>Most EAG3D moderators come in calibers .177–.357 with 1/2x20 UNF steel threads, M14x1, M14x1.25 or M18x1. The Elite Monocore Moderator is the exception: 1/2x20 steel threads only, calibers up to .30.</p></details>
@@ -495,6 +517,7 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <a href="#how">📦 How Ordering Works</a>
 <a href="#why">🦅 Why EAG3D</a>
 <a href="#shipping">🚚 Shipping &amp; Warranty</a>
+<a href="#reviews">⭐ Reviews</a>
 <a href="#faq">❓ FAQ</a>
 <a href="#donate">❤️ Donate to Our Cause</a>
 <a href="https://youtube.com/@eliteairgunner" target="_blank" rel="noopener">▶️ YouTube — @eliteairgunner</a>
@@ -848,6 +871,34 @@ render();renderOrder();loadFromGitHub();
     fetch("/.netlify/functions/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.value,message:msg.value,anonymous:anon.checked,amount:amount,kind:"donation"})})
       .then(r=>{if(r.ok)status.textContent="Thank you! You're on the supporter wall.";})
       .catch(()=>{});
+  });
+})();
+/* ---------- Reviews ---------- */
+(function(){
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const list=document.getElementById("reviewList"),summary=document.getElementById("reviewSummary");
+  function load(){
+    fetch("/.netlify/functions/reviews").then(r=>r.json()).then(d=>{
+      const revs=d.reviews||[];
+      if(!revs.length)return;
+      const avg=revs.reduce((a,r)=>a+r.rating,0)/revs.length;
+      summary.textContent="★ "+avg.toFixed(1)+" average from "+revs.length+" review"+(revs.length===1?"":"s");
+      list.innerHTML=revs.map(r=>'<div class="wall-card"><div class="stars">'+"★".repeat(r.rating)+"☆".repeat(5-r.rating)+'</div><div class="who">'+esc(r.name)+'</div><div class="amt">'+esc(r.product)+'</div><p>'+esc(r.text)+'</p></div>').join("");
+    }).catch(()=>{});
+  }
+  load();
+  let rating=5;const pick=document.getElementById("starPick");
+  function drawStars(){pick.innerHTML=[1,2,3,4,5].map(i=>'<button type="button" data-star="'+i+'" class="'+(i<=rating?"on":"")+'" aria-label="'+i+' stars">★</button>').join("");
+    pick.querySelectorAll("button").forEach(b=>b.onclick=()=>{rating=+b.dataset.star;drawStars();});}
+  drawStars();
+  document.getElementById("revSubmit").addEventListener("click",()=>{
+    const status=document.getElementById("revStatus");
+    const name=document.getElementById("revName").value.trim(),text=document.getElementById("revText").value.trim();
+    if(!name||!text){status.textContent="Add your name and a few words first.";return;}
+    status.textContent="Posting…";
+    fetch("/.netlify/functions/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,text:text,product:document.getElementById("revProduct").value,rating:rating})})
+      .then(r=>{if(!r.ok)throw 0;status.textContent="Thank you! Your review is live below.";document.getElementById("revText").value="";load();})
+      .catch(()=>status.textContent="Couldn't post just now — try again in a bit.");
   });
 })();
 /* ---------- Donate buttons ---------- */
