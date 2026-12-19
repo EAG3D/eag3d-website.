@@ -72,8 +72,10 @@ section{padding:46px 0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .grid.shop{grid-template-columns:repeat(3,1fr)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#101114}
-.card .ph img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#101114;cursor:pointer}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform .3s}
+.card .ph:hover img{transform:scale(1.04)}
+.card h3{cursor:pointer}
 .card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:22px;line-height:1.05}
 .card .hook{color:var(--muted);font-size:14px;flex:1}
@@ -350,8 +352,8 @@ function slugify(t){return String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,"-"
 function priceText(p){return p.price_label?esc(p.price_label):money(+p.price||0);}
 function badgeHtml(p){return p.badge&&p.badge!=="none"?'<span class="badge">'+esc(p.badge)+'</span>':"";}
 function cardHtml(p){
-  return '<article class="card"><div class="ph">'+badgeHtml(p)+'<img src="'+esc(p.image)+'" alt="'+esc(p.title)+' in black PETG carbon fiber on a dark studio background" loading="lazy"></div>'
-  +'<div class="body"><h3>'+esc(p.title)+'</h3><p class="hook">'+esc(p.hook||"")+'</p>'
+  return '<article class="card"><div class="ph" data-open="'+esc(p.slug)+'" role="button" aria-label="View '+esc(p.title)+'">'+badgeHtml(p)+'<img src="'+esc(p.image)+'" alt="'+esc(p.title)+' in black PETG carbon fiber on a dark studio background" loading="lazy"></div>'
+  +'<div class="body"><h3 data-open="'+esc(p.slug)+'">'+esc(p.title)+'</h3><p class="hook">'+esc(p.hook||"")+'</p>'
   +'<div class="price">'+priceText(p)+' <small>shipped · lifetime warranty</small></div>'
   +'<button class="btn" data-open="'+esc(p.slug)+'">View &amp; order</button></div></article>';
 }
@@ -575,7 +577,7 @@ render();renderOrder();loadFromGitHub();
     const cv=document.getElementById("snowCanvas"),ctx=cv.getContext("2d");
     let W,H,flakes=[];
     function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
-      flakes=Array.from({length:Math.min(220,Math.max(120,W/6))},()=>({x:Math.random()*W,y:Math.random()*H,r:1.6+Math.random()*3.2,s:.7+Math.random()*1.6,drift:Math.random()*1.4-.7,ph:Math.random()*6.28}));}
+      flakes=Array.from({length:Math.min(110,Math.max(60,W/12))},()=>({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.2,s:.45+Math.random()*1.0,drift:Math.random()*1.0-.5,ph:Math.random()*6.28}));}
     size();addEventListener("resize",size);
     (function snow(t){
       ctx.clearRect(0,0,W,H);
@@ -588,7 +590,7 @@ render();renderOrder();loadFromGitHub();
           ctx.save();ctx.translate(f.x,f.y);ctx.rotate(t/700+f.ph);
           ctx.fillStyle=confetti[i%4];ctx.fillRect(-f.r*1.4,-f.r*.7,f.r*2.8,f.r*1.4);ctx.restore();
         }else{
-          ctx.fillStyle="rgba(255,255,255,.95)";
+          ctx.fillStyle="rgba(255,255,255,.8)";
           ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill();
         }
       });
