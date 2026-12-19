@@ -249,6 +249,12 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <p>Every order from EAG3D helps, and if you'd like to give a little extra, any donation — even $1 — goes directly toward a new vehicle for our family. Thank you for supporting a small, family-run shop, and for keeping us in your thoughts.</p>
 <div class="goal-bar" role="progressbar" aria-label="Fundraising progress"><div class="goal-fill" id="goalFill"></div></div>
 <p class="goal-text" id="goalText">Loading progress…</p>
+<div class="support-form">
+<h3 style="margin:0 0 4px">Leave your name on our supporter wall</h3>
+<p style="color:var(--muted);font-size:14px;margin:0 0 12px">Donate or order and you can leave your name and a short message (100 characters or less) on our public supporter wall — or stay anonymous. Fill this in first, then pick your amount and tap Donate.</p>
+<div class="row">
+<div><label class="opt" for="supportName">Your name</label><input type="text" id="supportName" maxlength="40" placeholder="e.g. Mike from Ohio"></div>
+<div><label class="opt" for="supportMsg">Message (optional)</label><input type="text" id="supportMsg" maxlength="100" placeholder="Stay strong, you got this!"><div class="char-count"><span id="supportCount">0</span>/100</div></div>
 <div class="donate-amts" id="donateAmts">
 <button type="button" class="filter" data-donate="1">$1</button>
 <button type="button" class="filter" data-donate="5">$5</button>
@@ -262,20 +268,16 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <a class="btn" id="donateBtn" href="https://www.paypal.me/BennyLo420" target="_blank" rel="noopener">❤️ Donate with PayPal</a>
 </div>
 <p style="color:var(--muted);font-size:13px;margin-bottom:0">Donations go through PayPal to BennyLo420. Thank you.</p>
-<div class="support-form">
-<h3 style="margin:0 0 4px">Leave your name on our supporter wall</h3>
-<p style="color:var(--muted);font-size:14px;margin:0 0 12px">Fill this in, then tap Donate above (or check the box when you order) and you'll post publicly on the wall — or stay anonymous. Wall posts are for donors and customers only.</p>
-<div class="row">
-<div><label class="opt" for="supportName">Your name</label><input type="text" id="supportName" maxlength="40" placeholder="e.g. Mike from Ohio"></div>
-<div><label class="opt" for="supportMsg">Message (optional)</label><input type="text" id="supportMsg" maxlength="100" placeholder="Stay strong, you got this!"><div class="char-count"><span id="supportCount">0</span>/100</div></div>
+
 </div>
 <label class="checkline"><input type="checkbox" id="supportAnon"> Post anonymously</label>
 <p id="supportStatus" style="color:var(--muted);font-size:13px"></p>
 </div>
+<div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:6px"><h3 style="margin:22px 0 0">❤️ Our Supporters</h3>
+<div class="wall" id="supportWall"><p style="color:var(--muted)">Be the first name on the wall.</p></div></div>
 </div>
 </div>
-<h3 style="margin:22px 0 0">❤️ Our Supporters</h3>
-<div class="wall" id="supportWall"><p style="color:var(--muted)">Be the first name on the wall.</p></div>
+
 </div></section>
 <section class="hero"><div class="wrap hero-grid">
 <div>
