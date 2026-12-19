@@ -272,9 +272,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <section id="donate"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">From our family</div><h2>Help Us Get Back on the Road</h2></div></div>
 <div class="panel donate-grid">
-<img src="/media/donate-car-accident.jpg" alt="Our family's car after the accident on December 17th, with heavy front-end damage" loading="lazy">
+<img src="/media/donate-car-accident.jpg" alt="Our family's car after the accident on December 17, 2026th, with heavy front-end damage" loading="lazy">
 <div>
-<p style="margin-top:0">On December 17th, my wife was in a car accident that left our vehicle badly damaged, as you can see in the photo. We're raising money to get a replacement vehicle so our family can get back to work, appointments, and everyday life.</p>
+<p style="margin-top:0">On December 17, 2026th, my wife was in a car accident that left our vehicle badly damaged, as you can see in the photo. We're raising money to get a replacement vehicle so our family can get back to work, appointments, and everyday life.</p>
 <p>Every order from EAG3D helps, and if you'd like to give a little extra, any donation — even $1 — goes directly toward a new vehicle for our family. Thank you for supporting a small, family-run shop, and for keeping us in your thoughts.</p>
 <div class="goal-bar" role="progressbar" aria-label="Fundraising progress"><div class="goal-fill" id="goalFill"></div></div>
 <p class="goal-text" id="goalText">Loading progress…</p>
@@ -840,7 +840,8 @@ function orderDiscount(){return couponAmt()>dealAmt()?couponAmt():0;}
 function orderTotal(){return Math.max(0,orderSubtotal()-Math.max(dealAmt(),couponAmt()));}
 function giftTier(){const t=orderSubtotal();return t>=150?"FREE custom engraving, Elite Buster Grips, or Skeletonized AR Grip":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
 function modFreeDiscount(){const units=dealUnits();units.sort((a,b)=>a-b);return units.length>=4?units[0]:0;}
-function giftDiscount(){const t=orderSubtotal();if(t<150)return 0;const cands=order.filter(l=>l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.min.apply(null,cands.map(l=>l.unit));}
+function giftSlug(){const c=order.filter(l=>["elite-buster-grips","skeletonized-ar-compatible-grip","engraving-upsell"].includes(l.slug));if(!c.length||orderSubtotal()<150)return "";return c.sort((a,b)=>b.unit-a.unit)[0].slug;}
+function giftDiscount(){const t=orderSubtotal();if(t<150)return 0;const cands=order.filter(l=>l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.max.apply(null,cands.map(l=>l.unit));}
 function orderText(){
   const linesOut=["Hi EAG3D! I'd like to order:",""];
   order.forEach(l=>{
@@ -873,7 +874,7 @@ function renderOrder(){
     +(l.note?'<div class="opts">'+esc(l.note)+'</div>':"")
     +'<div class="row"><label>Qty <input type="number" min="1" max="99" value="'+l.qty+'" data-qty="'+i+'"></label>'
     +'<button class="remove" data-remove="'+i+'">Remove</button>'
-    +'<span class="amt">'+((giftDiscount()>0&&(l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell"))?(l.qty>1?money(l.unit*(l.qty-1))+' + <b style="color:#7ee2a0">1 FREE</b>':'<s style="color:var(--muted)">'+money(l.unit)+'</s> <b style="color:#7ee2a0">FREE</b>'):money(l.unit*l.qty))+'</span></div></div>').join("")
+    +'<span class="amt">'+((orderDiscount()===0&&giftDiscount()>0&&l.slug===giftSlug())?(l.qty>1?money(l.unit*(l.qty-1))+' + <b style="color:#7ee2a0">1 FREE</b>':'<s style="color:var(--muted)">'+money(l.unit)+'</s> <b style="color:#7ee2a0">FREE</b>'):money(l.unit*l.qty))+'</span></div></div>').join("")
     :'<p class="empty">Your order is empty.<br>Add a part from the shop to get started.</p>';
   document.querySelectorAll("[data-qty]").forEach(inp=>inp.onchange=()=>{
     order[+inp.dataset.qty].qty=Math.max(1,Math.min(99,parseInt(inp.value)||1));renderOrder();
