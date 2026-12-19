@@ -1,0 +1,3 @@
+Contact: mailto:eliteairgunneryt@protonmail.com
+Preferred-Languages: en
+Canonical: https://eag3d.com/.well-known/security.txt
