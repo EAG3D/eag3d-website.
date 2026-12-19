@@ -264,13 +264,12 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <p style="color:var(--muted);font-size:13px;margin-bottom:0">Donations go through PayPal to BennyLo420. Thank you.</p>
 <div class="support-form">
 <h3 style="margin:0 0 4px">Leave your name on our supporter wall</h3>
-<p style="color:var(--muted);font-size:14px;margin:0 0 12px">Donating or ordering? Add your name and a short message (100 characters or less) and it'll post publicly below right away — or stay anonymous.</p>
+<p style="color:var(--muted);font-size:14px;margin:0 0 12px">Fill this in, then donate below (or check the box when you order) and you'll post publicly on the wall — or stay anonymous. Wall posts are for donors and customers only.</p>
 <div class="row">
 <div><label class="opt" for="supportName">Your name</label><input type="text" id="supportName" maxlength="40" placeholder="e.g. Mike from Ohio"></div>
 <div><label class="opt" for="supportMsg">Message (optional)</label><input type="text" id="supportMsg" maxlength="100" placeholder="Stay strong, you got this!"><div class="char-count"><span id="supportCount">0</span>/100</div></div>
 </div>
 <label class="checkline"><input type="checkbox" id="supportAnon"> Post anonymously</label>
-<button type="button" class="btn secondary" id="supportSubmit">Add me to the supporter wall</button>
 <p id="supportStatus" style="color:var(--muted);font-size:13px"></p>
 </div>
 </div>
@@ -822,16 +821,21 @@ render();renderOrder();loadFromGitHub();
   msg.addEventListener("input",()=>count.textContent=msg.value.length);
   const anon=document.getElementById("supportAnon"),name=document.getElementById("supportName");
   anon.addEventListener("change",()=>{name.disabled=anon.checked;name.placeholder=anon.checked?"Anonymous":"e.g. Mike from Ohio";});
-  document.getElementById("supportSubmit").addEventListener("click",()=>{
+  let wallDonateSig="";
+  document.getElementById("donateBtn").addEventListener("click",()=>{
     const status=document.getElementById("supportStatus");
-    if(!anon.checked&&!name.value.trim()){status.textContent="Add your name, or check \"Post anonymously.\"";return;}
+    const hasWall=anon.checked||name.value.trim()||msg.value.trim();
+    if(!hasWall)return;
+    if(!anon.checked&&!name.value.trim()){status.textContent="Add your name for the wall, or check \"Post anonymously.\"";return;}
     const amtBtn=document.querySelector("[data-donate].active");
     const custom=parseFloat(document.getElementById("donateCustom").value);
     const amount=custom>0?custom:(amtBtn?+amtBtn.dataset.donate:0);
-    status.textContent="Sending…";
+    if(!(amount>0)){status.textContent="Pick a donation amount above and you'll be added to the wall when you donate.";return;}
+    const sig=name.value+"|"+msg.value+"|"+amount+"|"+anon.checked;
+    if(wallDonateSig===sig)return; wallDonateSig=sig;
     fetch("/.netlify/functions/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.value,message:msg.value,anonymous:anon.checked,amount:amount,kind:"donation"})})
-      .then(r=>{if(!r.ok)throw 0;status.textContent="Thank you! You're on the wall — refresh to see your card.";name.value="";msg.value="";count.textContent="0";})
-      .catch(()=>status.textContent="Couldn't send just now — please try again in a bit.");
+      .then(r=>{if(r.ok)status.textContent="Thank you! You're on the supporter wall.";})
+      .catch(()=>{});
   });
 })();
 /* ---------- Donate buttons ---------- */
