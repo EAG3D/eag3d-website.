@@ -23,4 +23,4 @@ options_type: buster
 sort: 6
 ---
 
-The complete kit for the Pinty Buster: Elite Carbine Moderator, Elite Buster Tri-Rail Picatinny Handguard and Elite Buster Stock, including the hardware needed to install the stock. Parts are also sold individually — text or email to ask. Optics, bipod and other accessories pictured are not included. Printed to order in black PETG carbon fiber (PETG-CF). Choose the caliber and thread for the included moderator.
+The complete kit for the Pinty Buster: Elite Carbine Moderator, Elite Buster Tri-Rail Picatinny Handguard and Elite Buster Stock, including the hardware needed to install the stock. Parts are also sold individually. Optics, bipod and other accessories pictured are not included. Printed to order in black PETG carbon fiber (PETG-CF). Choose the caliber and thread for the included moderator.
