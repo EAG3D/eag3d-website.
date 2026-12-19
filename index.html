@@ -350,7 +350,7 @@ input,select,textarea{font-size:16px}
 <button class="filter" data-filter="Kits">Kits</button>
 <button class="filter" data-filter="Accessories">Accessories</button>
 </div></div>
-<div class="grid shop" id="shopGrid"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0"><input type="search" id="shopSearch" placeholder="🔍 Search parts…" aria-label="Search parts" style="flex:1;min-width:180px"><select id="shopSort" aria-label="Sort parts"><option value="">Sort: featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name A–Z</option></select></div><div id="recentWrap" style="display:none;margin:8px 0"><b>Recently viewed:</b> <span id="recentList"></span></div><div class="grid shop" id="shopGrid"></div>
 </div></section>
 
 <section id="compare"><div class="wrap">
@@ -540,8 +540,39 @@ input,select,textarea{font-size:16px}
 <p style="margin-top:12px;color:var(--muted);font-size:14px">EAG3D moderators are made for airguns only. Always check your local laws before ordering.</p>
 </div>
 </div></section>
+<section id="fitment"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Fitment checker</div><h2>What Fits My Airgun?</h2></div></div>
+<div class="panel" style="padding:22px">
+<label class="opt" for="fitGun">Your airgun / setup</label>
+<select id="fitGun"><option value="">Choose…</option><option value="barra">Barra 250z</option><option value="buster">Pinty Buster</option><option value="rifle">Air rifle (threaded muzzle)</option><option value="carbine">Carbine</option><option value="pistol">Air pistol</option><option value="ar">AR-compatible grip</option></select>
+<p id="fitOut" style="margin-top:14px;color:var(--muted)">Pick your setup and we’ll point you to the right parts.</p>
+</div></div></section>
+<section id="videos"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Watch</div><h2>See &amp; Hear Them</h2></div><p>Moderator sound comparison and demos on YouTube.</p></div>
+<div style="aspect-ratio:16/9;max-width:820px;margin:0 auto"><iframe title="EAG3D moderator sound comparison" src="https://www.youtube-nocookie.com/embed/-_t99afJZ4I" style="width:100%;height:100%;border:0;border-radius:14px" loading="lazy" allowfullscreen></iframe></div>
+<p style="text-align:center;margin-top:12px"><a href="https://youtube.com/@eliteairgunner" target="_blank" rel="noopener">More videos @eliteairgunner →</a></p>
+</div></section>
+<section id="news"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">News</div><h2>From the Print Bench</h2></div></div>
+<div class="panel" style="padding:22px"><h3>eag3d.com is live</h3><p style="color:var(--muted)">Our own .com home is live with the full lineup, ballistics calculators, reviews, and email signup for new parts. Newest: Elite Monocore Moderator, Box Mag Cover for Barra 250z, and individual Pinty Buster parts. <a href="/guides/airgun-moderator-guide.html">Read the moderator guide →</a></p></div>
+</div></section>
+<section id="extras"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">More ways</div><h2>Gift Cards, Referrals &amp; Tracking</h2></div></div>
+<div class="grid">
+<div class="panel" style="padding:20px"><h3>🎁 Gift cards</h3><p style="color:var(--muted)">Any amount. Text us who it’s for and we’ll set it up.</p><a class="btn" href="sms:+15743347562?&body=Hi!%20I%27d%20like%20an%20EAG3D%20gift%20card.">Text for a gift card</a></div>
+<div class="panel" style="padding:20px"><h3>🤝 Refer a shooter</h3><p style="color:var(--muted)">Send a friend our way — mention who sent you when ordering and we’ll take care of both of you.</p><a class="btn" href="#shop">Shop parts</a></div>
+<div class="panel" style="padding:20px"><h3>📦 Track your order</h3><p style="color:var(--muted)">Orders ship USPS Ground Advantage; tracking is texted/emailed when yours ships.</p><a class="btn" href="https://tools.usps.com/go/TrackConfirmAction_input" target="_blank" rel="noopener">USPS tracking</a></div>
+</div></div></section>
+<section id="settings"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Your view</div><h2>Display Settings</h2></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" class="filter" id="setLight">☀️ Light mode</button>
+<button type="button" class="filter" id="setText">🔠 Larger text</button>
+<button type="button" class="filter" id="setTheme">🎄 Holiday effects on/off</button>
+<button type="button" class="filter" id="setInstall" style="display:none">📲 Install EAG3D app</button>
+</div></div></section>
 <section id="faq"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">Good questions</div><h2>FAQ</h2></div></div>
+<div class="sec-head"><div><div class="kicker">Good questions</div><h2>FAQ</h2></div></div><input type="search" id="faqSearch" placeholder="🔍 Search FAQ…" aria-label="Search FAQ" style="width:100%;margin-bottom:14px">
 <details><summary>What calibers and threads do your moderators come in?</summary><p>Most EAG3D moderators come in calibers .177–.357 with 1/2x20 UNF steel threads, M14x1, M14x1.25 or M18x1. The Elite Monocore Moderator is the exception: 1/2x20 steel threads only, calibers up to .30.</p></details>
 <details><summary>What material and color are the parts?</summary><p>Black PETG carbon fiber (PETG-CF), single color. The CF stands for carbon fiber.</p></details>
 <details><summary>How do I order and pay?</summary><p>Build your order on this page, send it by text or email using the buttons in your order, and wait for our confirmation. Then pay the exact total with the PayPal link, choosing Friends and Family so there are no fees and we receive the full amount. Please send the order message before paying so we know your options.</p></details>
@@ -1319,5 +1350,48 @@ fetch("/.netlify/functions/subscribe",{method:"POST",headers:{"Content-Type":"ap
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/guides/*"},"eagerness":"moderate"},{"where":{"href_matches":"/parts/*"},"eagerness":"moderate"}]}</script>
 <button id="toTop" aria-label="Back to top" title="Back to top" style="position:fixed;right:16px;bottom:16px;z-index:90;width:48px;height:48px;border-radius:50%;border:1px solid #d4af37;background:#111;color:#d4af37;font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 4px 14px rgba(0,0,0,.45)">↑</button>
 <script>(function(){var b=document.getElementById('toTop');function t(){var s=window.scrollY>600;b.style.opacity=s?'1':'0';b.style.pointerEvents=s?'auto':'none';}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+/* search + sort */
+function cards(){return $$('#shopGrid > *')}
+var search=$('#shopSearch'),sort=$('#shopSort');
+if(search)search.addEventListener('input',function(){var q=search.value.toLowerCase();cards().forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(q)>-1?'':'none'})});
+if(sort)sort.addEventListener('change',function(){var g=$('#shopGrid');if(!g)return;var cs=cards();function price(c){var m=c.textContent.match(/\$(\d+)/);return m?+m[1]:9999}cs.sort(function(a,b){if(sort.value==='low')return price(a)-price(b);if(sort.value==='high')return price(b)-price(a);if(sort.value==='az')return a.textContent.localeCompare(b.textContent);return 0});cs.forEach(function(c){g.appendChild(c)})});
+/* recently viewed */
+document.addEventListener('click',function(e){var card=e.target.closest('#shopGrid > *, #featuredGrid > *');if(!card)return;var t=(card.querySelector('h3')||{}).textContent;if(!t)return;var r=[];try{r=JSON.parse(localStorage.getItem('eag3d-recent')||'[]')}catch(_){}r=[t].concat(r.filter(function(x){return x!==t})).slice(0,4);localStorage.setItem('eag3d-recent',JSON.stringify(r));showRecent()});
+function showRecent(){var r=[];try{r=JSON.parse(localStorage.getItem('eag3d-recent')||'[]')}catch(_){}if(r.length&&$('#recentWrap')){$('#recentWrap').style.display='';$('#recentList').textContent=r.join(' · ')}}showRecent();
+/* quantity stepper hint: double-click card adds note */
+cards().forEach(function(c){c.title='Tap for options & quantity'});
+/* sticky order bar */
+var bar=document.createElement('button');bar.textContent='View your order';bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:91;background:#d4af37;color:#141310;border:0;border-radius:999px;padding:13px 24px;font-weight:700;cursor:pointer;display:none;box-shadow:0 6px 20px rgba(0,0,0,.5)';
+document.body.appendChild(bar);bar.onclick=function(){var b=$('#openDrawer');if(b)b.click()};
+setInterval(function(){var n=parseInt(($('#orderCount')||{}).textContent||'0',10);bar.style.display=n>0?'':'none';bar.textContent='View your order ('+n+')'},600);
+/* FAQ search */
+var fq=$('#faqSearch');if(fq)fq.addEventListener('input',function(){var q=fq.value.toLowerCase();$$('#faq details').forEach(function(d){d.style.display=d.textContent.toLowerCase().indexOf(q)>-1?'':'none'})});
+/* fitment */
+var fit={barra:'Box Mag Cover (needs C88 Air 14cc plenum), Skeletonized AR Grip, and any moderator in your thread size. <a href="/?product=box-mag-cover-c88-air-14cc-plenum">Box Mag Cover →</a>',buster:'Elite Buster Kit or individual Stock / Handguard / Grips (.177/.22, 1/2x20). <a href="/?product=elite-buster-kit">Buster Kit →</a>',rifle:'Hexagon Rifle, Modular, or Monocore (1/2x20, to .30). Check your muzzle thread first. <a href="#compare">Compare →</a>',carbine:'Hexagon Carbine or Modular. <a href="#compare">Compare →</a>',pistol:'Hexagon Pistol (1.1" OD × 3.25"). <a href="#compare">Compare →</a>',ar:'Skeletonized AR Compatible Grip — reuse stock hardware. <a href="/?product=skeletonized-ar-compatible-grip">Grip →</a>'};
+var fg=$('#fitGun');if(fg)fg.addEventListener('change',function(){$('#fitOut').innerHTML=fit[fg.value]||'Pick your setup.'});
+/* compare picker */
+var cmp=document.createElement('div');cmp.innerHTML='<p style="margin-top:16px"><b>Quick compare:</b> <select id="cmpA"></select> vs <select id="cmpB"></select></p><p id="cmpOut" style="color:var(--muted)"></p>';
+var mods=[['Monocore','1.41×6"',' .177–.30','1/2x20','$50'],['Modular','1.41×6.25"','.177–.357','all four','$40'],['Rifle','1.41×7"','.177–.357','all four','$35'],['Carbine','1.41×4.6"','.177–.357','all four','$35'],['Pistol','1.1×3.25"','.177–.357','all four','$35']];
+var sec=$('#compare .wrap');if(sec){sec.appendChild(cmp);['cmpA','cmpB'].forEach(function(id,i){var s=document.getElementById(id);mods.forEach(function(m,j){var o=document.createElement('option');o.value=j;o.textContent=m[0];s.appendChild(o)});s.value=i;s.onchange=showCmp});function showCmp(){var a=mods[document.getElementById('cmpA').value],b=mods[document.getElementById('cmpB').value];document.getElementById('cmpOut').textContent=a[0]+': '+a.slice(1).join(' · ')+'  |  '+b[0]+': '+b.slice(1).join(' · ')}showCmp()}
+/* settings */
+function applySettings(){document.body.style.filter=localStorage.getItem('eag3d-light')?'invert(1) hue-rotate(180deg)':'';document.documentElement.style.fontSize=localStorage.getItem('eag3d-bigtext')?'19px':''}
+var sl=$('#setLight');if(sl)sl.onclick=function(){localStorage.getItem('eag3d-light')?localStorage.removeItem('eag3d-light'):localStorage.setItem('eag3d-light','1');applySettings()};
+var st=$('#setText');if(st)st.onclick=function(){localStorage.getItem('eag3d-bigtext')?localStorage.removeItem('eag3d-bigtext'):localStorage.setItem('eag3d-bigtext','1');applySettings()};
+var th=$('#setTheme');if(th)th.onclick=function(){var off=localStorage.getItem('eag3d-notheme');if(off){localStorage.removeItem('eag3d-notheme');location.reload()}else{localStorage.setItem('eag3d-notheme','1');$$('canvas,.snow,.lights,#presentPop,.present-btn').forEach(function(e){e.remove()})}};
+if(localStorage.getItem('eag3d-notheme'))setTimeout(function(){$$('canvas,#presentPop,.present-btn').forEach(function(e){e.remove()})},800);
+applySettings();
+/* PWA install + offline */
+var deferred;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=$('#setInstall');if(b)b.style.display=''});
+var ib=$('#setInstall');if(ib)ib.onclick=function(){if(deferred)deferred.prompt()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
+/* print holdover */
+var calc=$('#calculator .wrap');if(calc){var pb=document.createElement('button');pb.className='filter';pb.textContent='🖨️ Print calculator results';pb.onclick=function(){window.print()};calc.appendChild(pb)}
+/* review photo (small, optional) */
+var rf=$('#revSubmit');if(rf){var lab=document.createElement('label');lab.className='opt';lab.textContent='Photo (optional — or text it to us and we will add it)';var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.id='revPhoto';rf.parentNode.insertBefore(lab,rf);rf.parentNode.insertBefore(inp,rf)}
+})();
+</script>
 </body>
 </html>

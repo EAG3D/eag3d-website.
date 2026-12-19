@@ -10,7 +10,8 @@ export default async (req)=>{
     const name=clean(b.name,40),text=clean(b.text,500),product=clean(b.product,80);
     const rating=Math.max(1,Math.min(5,parseInt(b.rating)||5));
     if(!name||!text)return new Response("Name and review required",{status:400});
-    data.reviews.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,text,product,rating,at:new Date().toISOString()});
+    const photo=(typeof b.photo==='string'&&b.photo.startsWith('data:image/')&&b.photo.length<300000)?b.photo:'';
+    data.reviews.push({photo,alert:rating<=2,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,text,product,rating,at:new Date().toISOString()});
     if(data.reviews.length>1000)data.reviews=data.reviews.slice(-1000);
     await store.setJSON("reviews",data);
     return Response.json({ok:true});
