@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://eag3d.netlify.app/sitemap.xml
+Sitemap: https://eag3d.com/sitemap.xml
