@@ -866,7 +866,7 @@ function renderOrder(){
     +(l.note?'<div class="opts">'+esc(l.note)+'</div>':"")
     +'<div class="row"><label>Qty <input type="number" min="1" max="99" value="'+l.qty+'" data-qty="'+i+'"></label>'
     +'<button class="remove" data-remove="'+i+'">Remove</button>'
-    +'<span class="amt">'+money(l.unit*l.qty)+'</span></div></div>').join("")
+    +'<span class="amt">'+((giftDiscount()>0&&(l.slug==="elite-buster-grips"||l.slug==="engraving-upsell"))?'<s style="color:var(--muted)">'+money(l.unit*l.qty)+'</s> <b style="color:#7ee2a0">FREE</b>':money(l.unit*l.qty))+'</span></div></div>').join("")
     :'<p class="empty">Your order is empty.<br>Add a part from the shop to get started.</p>';
   document.querySelectorAll("[data-qty]").forEach(inp=>inp.onchange=()=>{
     order[+inp.dataset.qty].qty=Math.max(1,Math.min(99,parseInt(inp.value)||1));renderOrder();
