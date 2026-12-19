@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0d0e10">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EAG3D | 3D Printed Airgun Moderators, Custom Airgun Accessories & Custom 3D Printing</title>
+<link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://eag3d.com/">
 <meta name="description" content="EAG3D: 3D printed airgun moderators (airgun suppressors/silencers for air rifles & pistols), custom airgun accessories, and custom 3D printing work. Printed to order in black PETG carbon fiber — free shipping, lifetime warranty. Moderators .177–.357, Barra 250z & Pinty Buster parts.">
 <meta property="og:title" content="EAG3D — Elite Airgun Parts">
@@ -710,6 +711,7 @@ function openProduct(slug){try{fetch("/.netlify/functions/stats",{method:"POST",
     +'<div class="qty-row"><div><label class="opt" for="qty">Qty</label><input type="number" id="qty" min="1" max="99" value="1"></div>'
     +'<button class="btn" id="addBtn">Add to order</button></div>'
     +'<button class="btn ghost" id="shareBtn" style="width:100%;margin-top:10px">🔗 Copy link to this product</button>'
+    +'<p style="text-align:center;margin-top:10px"><a href="/parts/'+p.slug+'.html">Open the full details page →</a></p>'
     +'<p style="color:var(--muted);font-size:13px;margin-top:12px">Black PETG carbon fiber (PETG-CF). Print to order — allow up to 1 week. Ships same week completed, USPS Ground Advantage with tracking.</p>'
     +'</div></div>';
   $("#modal").classList.add("open");$("#overlay").classList.add("open");
