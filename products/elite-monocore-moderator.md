@@ -10,6 +10,7 @@ image2: "/media/elite-monocore-moderator-disassembled.jpg"
 hook: "Single baffle core, felt layer included."
 description: "Our newest moderator. A single monocore baffle section inside an X-groove outer tube, with a layer of felt included to wrap around the baffle section. Comes apart for cleaning, as shown in the second photo. Printed to order in black PETG carbon fiber (PETG-CF)."
 specs: |
+  Size: 1.41" OD x 6" long
   Material: Black PETG carbon fiber (PETG-CF)
   Threads: 1/2x20 UNF steel threads only
   Calibers: .177, .22, .25, .30 (up to .30 cal)

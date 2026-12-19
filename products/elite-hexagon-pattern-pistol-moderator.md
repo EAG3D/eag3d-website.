@@ -9,6 +9,7 @@ image: "/media/elite-pistol-moderator.jpg"
 hook: "Solid-body hexagon pattern for pistols."
 description: "Solid-body hexagon pattern moderator made for airgun pistols. Printed to order in black PETG carbon fiber (PETG-CF)."
 specs: |
+  Size: 1.1" OD x 3.25" long
   Material: Black PETG carbon fiber (PETG-CF)
   Calibers: .177 to .357
   Threads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1
