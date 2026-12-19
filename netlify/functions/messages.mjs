@@ -15,6 +15,7 @@ export default async (req) => {
   if (req.method === "GET") return Response.json({ messages: data.approved.slice(-50).reverse() });
   if (req.method === "POST") {
     let b; try { b = await req.json(); } catch { return new Response("Bad request", { status: 400 }); }
+    if (b.website) return Response.json({ ok: true }); // honeypot
     // Admin approve/reject (token checked against env-free shared secret header set by owner tooling)
     if (b.action === "moderate") {
       if (!(await isAdmin(req))) return new Response("Unauthorized", { status: 401 });

@@ -6,6 +6,7 @@ export default async (req)=>{
   if(req.method==="GET")return Response.json({reviews:data.reviews.slice(-100).reverse()});
   if(req.method==="POST"){
     let b;try{b=await req.json();}catch{return new Response("Bad request",{status:400});}
+    if(b.website)return Response.json({ok:true}); // honeypot
     const name=clean(b.name,40),text=clean(b.text,500),product=clean(b.product,80);
     const rating=Math.max(1,Math.min(5,parseInt(b.rating)||5));
     if(!name||!text)return new Response("Name and review required",{status:400});
