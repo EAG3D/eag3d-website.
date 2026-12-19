@@ -851,7 +851,7 @@ function orderText(){
   if(multiDiscount()>modFreeDiscount())linesOut.push("","Subtotal: "+money(orderSubtotal()),"Multi-item discount: -"+money(multiDiscount()));else if(modFreeDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()));
   if(modFreeDiscount()>=multiDiscount()&&modFreeDiscount()>0)linesOut.push("🎁 Buy any 3, get 4th free (equal/lesser value): -"+money(modFreeDiscount()));
   if(giftDiscount()>0)linesOut.push("🎁 Free gift discount: -"+money(giftDiscount()));}
-  else if(giftTier())linesOut.push("🎁 "+giftTier()+" (free gift unlocked — add Buster Grips, Skeletonized AR Grip, or engraving to get it free, or lighter case ships free)");
+  if(!giftDiscount()&&giftTier())linesOut.push("🎁 "+giftTier()+" (free gift unlocked — add Buster Grips, Skeletonized AR Grip, or engraving to get it free, or lighter case ships free)");
   linesOut.push("","Total: "+money(orderTotal())+" (free shipping included)","","Name:","Shipping address:");
   return linesOut.join("\n");
 }
