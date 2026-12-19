@@ -611,9 +611,10 @@ render();renderOrder();loadFromGitHub();
   const DECK=[["C5",1],["A4",.5],["G4",.5],["F4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",2],["B4",1],["C5",1],["A4",.5],["G4",.5],["F4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",2]];
   const TREE=[["C4",1],["F4",1.5],["F4",.5],["F4",1],["G4",1],["A4",1],["A4",1],["A4",1],["B4",1],["B4",1],["C5",1],["C5",1],["C5",1],["D5",1],["D5",1],["E5",1],["F5",2],["C5",1],["C5",1],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["G4",1],["F4",2]];
   const SILENT=[["G4",1.5],["A4",.5],["G4",1],["E4",3],["G4",1.5],["A4",.5],["G4",1],["E4",3],["D5",2],["D5",1],["B4",3],["C5",2],["C5",1],["G4",3],["A4",2],["A4",1],["C5",1.5],["B4",.5],["A4",1],["G4",1.5],["A4",.5],["G4",1],["E4",3]];
+  const JOY=[["C5",1.5],["B4",.5],["A4",1],["G4",1],["F4",1],["E4",1],["D4",1],["C4",2],["G4",1],["A4",1],["A4",.5],["B4",.5],["B4",1],["C5",2],["C5",1],["B4",.5],["A4",.5],["G4",.5],["F4",.5],["E4",1],["F4",1],["G4",1],["F4",.5],["E4",.5],["D4",1],["C4",3]];
   const SONGS=theme==="newyear"?[{name:"Auld Lang Syne",notes:AULD}]
     :[{name:"Jingle Bells",notes:JINGLE},{name:"We Wish You a Merry Christmas",notes:WE_WISH},
-      {name:"Deck the Halls",notes:DECK},{name:"O Christmas Tree",notes:TREE},{name:"Silent Night",notes:SILENT}];
+      {name:"Deck the Halls",notes:DECK},{name:"O Christmas Tree",notes:TREE},{name:"Silent Night",notes:SILENT},{name:"Joy to the World",notes:JOY}];
   let songIdx=0;
   let audio=null,playing=false,timer=null;
   const btn=document.getElementById("musicBtn");
