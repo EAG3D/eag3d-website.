@@ -834,8 +834,8 @@ function orderDiscount(){const sub=orderSubtotal()-multiDiscount();
   const active=(couponClaimed&&!couponUsed)||(couponUsedSig&&cartSignature()===couponUsedSig);
   return (active&&sub>=200)?sub*.5:0;}
 function orderTotal(){return Math.max(0,orderSubtotal()-multiDiscount()-giftDiscount()-orderDiscount());}
-function giftTier(){const t=orderSubtotal()-multiDiscount();return t>=150?"FREE custom engraving or grips":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
-function giftDiscount(){const t=orderSubtotal()-multiDiscount();if(t<150)return 0;const cands=order.filter(l=>/grip/i.test(l.slug)||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.min.apply(null,cands.map(l=>l.unit));}
+function giftTier(){const t=orderSubtotal()-multiDiscount();return t>=150?"FREE custom engraving or Elite Buster Grips":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
+function giftDiscount(){const t=orderSubtotal()-multiDiscount();if(t<150)return 0;const cands=order.filter(l=>l.slug==="elite-buster-grips"||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.min.apply(null,cands.map(l=>l.unit));}
 function orderText(){
   const linesOut=["Hi EAG3D! I'd like to order:",""];
   order.forEach(l=>{
@@ -846,7 +846,7 @@ function orderText(){
   if(multiDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()),"Multi-item discount: -"+money(multiDiscount()));
   if(orderDiscount()>0)linesOut.push("Coupon "+couponCode+" (50% off $200+): -"+money(orderDiscount()));
   if(giftDiscount()>0)linesOut.push("🎁 Free gift discount: -"+money(giftDiscount()));
-  else if(giftTier())linesOut.push("🎁 "+giftTier()+" (free gift unlocked — add grips/engraving or lighter case ships free)");
+  else if(giftTier())linesOut.push("🎁 "+giftTier()+" (free gift unlocked — add Elite Buster Grips/engraving to get it free, or lighter case ships free)");
   linesOut.push("","Total: "+money(orderTotal())+" (free shipping included)","","Name:","Shipping address:");
   return linesOut.join("\n");
 }
@@ -874,7 +874,7 @@ function renderOrder(){
   document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{order.splice(+b.dataset.remove,1);renderOrder();});
   const gw=$("#giftBarWrap"),gt=orderSubtotal()-multiDiscount();
   if(gw){gw.style.display=order.length?"block":"none";const pct=Math.min(100,gt/150*100);$("#giftBar").style.width=pct+"%";
-  $("#giftMsg").textContent=gt>=150?"🎁 Free engraving/grips unlocked!":gt>=100?"🎁 Free Bic lighter case unlocked! Add "+money(150-gt)+" more for free engraving/grips":"🎁 Add "+money(100-gt)+" more for a FREE Bic lighter case";}
+  $("#giftMsg").textContent=gt>=150?"🎁 Free engraving or Elite Buster Grips unlocked! Add Buster Grips or engraving and it\u2019s free.":gt>=100?"🎁 Free Bic lighter case unlocked! Add "+money(150-gt)+" more for free engraving or Elite Buster Grips":"🎁 Add "+money(100-gt)+" more for a FREE Bic lighter case";}
   const eu=$("#engraveUpsell");if(eu)eu.style.display=(order.length&&!order.find(l=>l.slug==="engraving-upsell"))?"block":"none";
   const text=encodeURIComponent(orderText());
   $("#smsLink").href="sms:"+PHONE+"?&body="+text;
