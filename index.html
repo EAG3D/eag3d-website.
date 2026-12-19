@@ -197,6 +197,10 @@ body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
 .calc-result .num{font-family:"Barlow Condensed";font-size:44px;line-height:1;color:var(--gold2)}
 .calc-result .unit{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em}
 @media(max-width:700px){.calc{grid-template-columns:1fr 1fr}.calc-result{grid-column:1/-1}}
+.donate-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.donate-grid img{width:100%;height:100%;max-height:420px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.donate-amts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+@media(max-width:860px){.donate-grid{grid-template-columns:1fr}}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 @media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
 .stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -387,6 +391,30 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 
 </div></section>
 
+<section id="donate"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">From our family</div><h2>Help Us Get Back on the Road</h2></div></div>
+<div class="panel donate-grid">
+<img src="/media/donate-car-accident.jpg" alt="Our family's car after the accident on December 17th, with heavy front-end damage" loading="lazy">
+<div>
+<p style="margin-top:0">On December 17th, my wife was in a car accident that left our vehicle badly damaged, as you can see in the photo. We're raising money to get a replacement vehicle so our family can get back to work, appointments, and everyday life.</p>
+<p>Every order from EAG3D helps, and if you'd like to give a little extra, any donation — even $1 — goes directly toward a new vehicle for our family. Thank you for supporting a small, family-run shop, and for keeping us in your thoughts.</p>
+<div class="donate-amts" id="donateAmts">
+<button type="button" class="filter" data-donate="1">$1</button>
+<button type="button" class="filter" data-donate="5">$5</button>
+<button type="button" class="filter" data-donate="10">$10</button>
+<button type="button" class="filter" data-donate="25">$25</button>
+<button type="button" class="filter" data-donate="50">$50</button>
+<button type="button" class="filter" data-donate="100">$100</button>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+<div style="flex:1;min-width:150px"><label class="opt" for="donateCustom">Custom amount ($)</label><input type="number" id="donateCustom" min="1" step="1" placeholder="Any amount" inputmode="decimal"></div>
+<a class="btn" id="donateBtn" href="https://www.paypal.me/BennyLo420" target="_blank" rel="noopener">❤️ Donate with PayPal</a>
+</div>
+<p style="color:var(--muted);font-size:13px;margin-bottom:0">Donations go through PayPal to BennyLo420. Thank you.</p>
+</div>
+</div>
+</div></section>
+
 <section id="faq"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Good questions</div><h2>FAQ</h2></div></div>
 <details><summary>What calibers and threads do your moderators come in?</summary><p>Most EAG3D moderators come in calibers .177–.357 with 1/2x20 UNF steel threads, M14x1, M14x1.25 or M18x1. The Elite Monocore Moderator is the exception: 1/2x20 steel threads only, calibers up to .30.</p></details>
@@ -432,6 +460,7 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <a href="#why">🦅 Why EAG3D</a>
 <a href="#shipping">🚚 Shipping &amp; Warranty</a>
 <a href="#faq">❓ FAQ</a>
+<a href="#donate">❤️ Donate to Our Cause</a>
 <a href="#contact">📞 Contact</a>
 </nav>
 <div class="overlay" id="overlay"></div>
@@ -721,6 +750,24 @@ render();renderOrder();loadFromGitHub();
   calcAll();
 })();
 
+/* ---------- Donate buttons ---------- */
+(function(){
+  const btn=document.getElementById("donateBtn"),custom=document.getElementById("donateCustom");
+  let amount=0;
+  function refresh(){
+    const c=parseFloat(custom.value);
+    const amt=(c>0)?c:amount;
+    btn.href=amt>0?"https://www.paypal.me/BennyLo420/"+amt:"https://www.paypal.me/BennyLo420";
+    btn.textContent=amt>0?("❤️ Donate $"+amt+" with PayPal"):"❤️ Donate with PayPal";
+  }
+  document.querySelectorAll("[data-donate]").forEach(b=>b.onclick=()=>{
+    amount=+b.dataset.donate;custom.value="";
+    document.querySelectorAll("[data-donate]").forEach(x=>x.classList.toggle("active",x===b));
+    refresh();
+  });
+  custom.addEventListener("input",()=>{document.querySelectorAll("[data-donate]").forEach(x=>x.classList.remove("active"));refresh();});
+  refresh();
+})();
 /* ---------- Shot string / clicks / trajectory / air efficiency ---------- */
 (function(){
   const $=id=>document.getElementById(id);
