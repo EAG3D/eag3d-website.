@@ -755,7 +755,7 @@ function openProduct(slug){try{fetch("/.netlify/functions/stats",{method:"POST",
     +opts
     +((p.category==="Moderators"||p.slug==="elite-moderator-bic-lighter-case"||p.slug==="box-mag-cover-c88-air-14cc-plenum")?'<label class="checkline"><input type="checkbox" id="engraveAdd"> Add custom engraving (image or text, printed into the part) — +$10</label>'
     +'<div id="engraveFields" style="display:none"><input type="text" id="engraveText" maxlength="60" placeholder="Engraving text (or write: image — I will text/email it)"></div>':"")
-    +'<div class="qty-row"><div style="position:relative"><label class="opt" for="qty">Qty</label><input type="text" id="qty" value="1" inputmode="numeric" autocomplete="off" style="width:100%"><div id="qtyMenu" style="display:none;position:absolute;left:0;right:0;top:100%;max-height:220px;overflow-y:auto;background:#1c1e22;border:1px solid var(--gold);border-radius:10px;z-index:99"></div></div>'
+    +'<div class="qty-row"><div style="position:relative"><label class="opt" for="qty">Qty</label><input type="text" id="qty" value="1" inputmode="numeric" autocomplete="off" style="width:100%"><span id="qtyArrow" style="position:absolute;right:10px;bottom:12px;pointer-events:none;color:var(--gold2);font-size:14px">▼</span><div id="qtyMenu" style="display:none;position:absolute;left:0;right:0;top:100%;max-height:220px;overflow-y:auto;background:#1c1e22;border:1px solid var(--gold);border-radius:10px;z-index:99"></div></div>'
     +'<button class="btn" id="addBtn">Add to order</button></div>'
     +'<button class="btn ghost" id="shareBtn" style="width:100%;margin-top:10px">🔗 Copy link to this product</button>'
     +'<p style="text-align:center;margin-top:10px"><a href="/parts/'+p.slug+'.html">Open the full details page →</a></p>'
@@ -836,7 +836,7 @@ function orderDiscount(){const sub=orderSubtotal()-multiDiscount();
   return (active&&sub>=200)?sub*.5:0;}
 function orderTotal(){return Math.max(0,orderSubtotal()-multiDiscount()-giftDiscount()-modFreeDiscount()-orderDiscount());}
 function giftTier(){const t=orderSubtotal()-multiDiscount();return t>=150?"FREE custom engraving, Elite Buster Grips, or Skeletonized AR Grip":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
-function modFreeDiscount(){const mods=["elite-monocore-moderator","elite-modular-moderator","elite-hexagon-pattern-rifle-moderator","elite-hexagon-pattern-carbine-moderator","elite-hexagon-pattern-pistol-moderator","elite-carbine-moderator"];const units=[];order.forEach(l=>{if(mods.includes(l.slug))for(let i=0;i<l.qty;i++)units.push(l.unit)});units.sort((a,b)=>a-b);const free=Math.floor(units.length/4);return units.slice(0,free).reduce((s,u)=>s+u,0);}
+function modFreeDiscount(){const units=[];order.forEach(l=>{if(l.slug!=="engraving-upsell")for(let i=0;i<l.qty;i++)units.push(l.unit)});units.sort((a,b)=>a-b);const free=Math.floor(units.length/4);return units.slice(0,free).reduce((s,u)=>s+u,0);}
 function giftDiscount(){const t=orderSubtotal()-multiDiscount();if(t<150)return 0;const cands=order.filter(l=>l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.min.apply(null,cands.map(l=>l.unit));}
 function orderText(){
   const linesOut=["Hi EAG3D! I'd like to order:",""];
@@ -847,7 +847,7 @@ function orderText(){
   });
   if(multiDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()),"Multi-item discount: -"+money(multiDiscount()));
   if(orderDiscount()>0)linesOut.push("Coupon "+couponCode+" (50% off $200+): -"+money(orderDiscount()));
-  if(modFreeDiscount()>0)linesOut.push("🔇 Buy 3 moderators get 4th free: -"+money(modFreeDiscount()));
+  if(modFreeDiscount()>0)linesOut.push("🔇 Buy any 3, get 4th free (equal/lesser value): -"+money(modFreeDiscount()));
   if(giftDiscount()>0)linesOut.push("🎁 Free gift discount: -"+money(giftDiscount()));
   else if(giftTier())linesOut.push("🎁 "+giftTier()+" (free gift unlocked — add Buster Grips, Skeletonized AR Grip, or engraving to get it free, or lighter case ships free)");
   linesOut.push("","Total: "+money(orderTotal())+" (free shipping included)","","Name:","Shipping address:");
@@ -860,7 +860,7 @@ function renderOrder(){
   $("#orderTotal").textContent=money(total);
   const dl=$("#discountLine"),disc=orderDiscount(),sub=orderSubtotal();
   const md=multiDiscount();
-  if(md>0||disc>0){dl.style.display="block";dl.textContent=(modFreeDiscount()>0?"🔇 4th moderator FREE: -"+money(modFreeDiscount())+" ":"")+(giftDiscount()>0?"🎁 Free gift: -"+money(giftDiscount())+" ":"")+(md>0?"Multi-item discount: -"+money(md)+" ":"")+(disc>0?"🎁 "+couponCode+" applied: -"+money(disc):"")+" (subtotal "+money(sub)+")";}
+  if(md>0||disc>0){dl.style.display="block";dl.textContent=(modFreeDiscount()>0?"🎁 4th item FREE: -"+money(modFreeDiscount())+" ":"")+(giftDiscount()>0?"🎁 Free gift: -"+money(giftDiscount())+" ":"")+(md>0?"Multi-item discount: -"+money(md)+" ":"")+(disc>0?"🎁 "+couponCode+" applied: -"+money(disc):"")+" (subtotal "+money(sub)+")";}
   else if(couponClaimed&&sub>0&&sub<200){dl.style.display="block";dl.textContent="🎁 Add "+money(200-sub)+" more to unlock 50% off with "+couponCode;}
   else dl.style.display="none";
   $("#drawerItems").innerHTML=order.length?order.map((l,i)=>
@@ -1380,7 +1380,7 @@ if(sort)sort.addEventListener('change',function(){var g=$('#shopGrid');if(!g)ret
 document.addEventListener('click',function(e){var card=e.target.closest('#shopGrid > *, #featuredGrid > *');if(!card)return;var t=(card.querySelector('h3')||{}).textContent;if(!t)return;var r=[];try{r=JSON.parse(localStorage.getItem('eag3d-recent')||'[]')}catch(_){}r=[t].concat(r.filter(function(x){return x!==t})).slice(0,4);localStorage.setItem('eag3d-recent',JSON.stringify(r));showRecent()});
 function showRecent(){var r=[];try{r=JSON.parse(localStorage.getItem('eag3d-recent')||'[]')}catch(_){}if(r.length&&$('#recentWrap')){$('#recentWrap').style.display='';$('#recentList').textContent=r.join(' · ')}}showRecent();
 /* multi-item discount note on cards */
-function tagCards(){$$('#shopGrid > *, #featuredGrid > *').forEach(function(c){if(c.querySelector('.multi-note'))return;var d=document.createElement('div');d.className='multi-note';d.style.cssText='color:#7ee2a0;font-size:13px;font-weight:700;margin-top:6px';var pe=c.querySelector('.price');var pm=pe?pe.textContent.match(/\$(\d+)/):null;var pr=pm?+pm[1]:0;if(!pr)return;var disc=Math.min(15,Math.round(pr*5/35));var isMod=/Moderator/.test((c.querySelector('h3')||{}).textContent||'');d.textContent='Multi-item: 1/$'+pr+' · 2/$'+(pr*2-disc)+' · 3/$'+(pr*3-disc*2)+' — discount auto-applied'+(isMod?' · Buy 3 moderators, 4th FREE':'');c.appendChild(d)})}
+function tagCards(){$$('#shopGrid > *, #featuredGrid > *').forEach(function(c){if(c.querySelector('.multi-note'))return;var d=document.createElement('div');d.className='multi-note';d.style.cssText='color:#7ee2a0;font-size:13px;font-weight:700;margin-top:6px';var pe=c.querySelector('.price');var pm=pe?pe.textContent.match(/\$(\d+)/):null;var pr=pm?+pm[1]:0;if(!pr)return;var disc=Math.min(15,Math.round(pr*5/35));var isMod=/Moderator/.test((c.querySelector('h3')||{}).textContent||'');d.textContent='Multi-item: 1/$'+pr+' · 2/$'+(pr*2-disc)+' · 3/$'+(pr*3-disc*2)+' — discount auto-applied'+' · Buy any 3, 4th FREE (equal/lesser)';c.appendChild(d)})}
 setInterval(tagCards,800);tagCards();
 cards().forEach(function(c){c.title='Tap for options & quantity'});
 /* sticky order bar */
