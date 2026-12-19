@@ -197,6 +197,18 @@ body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
 .calc-result .num{font-family:"Barlow Condensed";font-size:44px;line-height:1;color:var(--gold2)}
 .calc-result .unit{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em}
 @media(max-width:700px){.calc{grid-template-columns:1fr 1fr}.calc-result{grid-column:1/-1}}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;flex:1;min-width:84px}
+.stat .v{font-family:"Barlow Condensed";font-size:28px;color:var(--gold2);line-height:1}
+.stat .k{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
+.traj-wrap{overflow-x:auto;margin-top:12px}
+table.traj{width:100%;border-collapse:collapse;font-size:14px}
+table.traj th,table.traj td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.traj th{color:var(--gold2);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+table.traj td:first-child,table.traj th:first-child{text-align:left}
 
 </style>
 </head>
@@ -311,6 +323,68 @@ body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
 </div>
 <p style="color:var(--muted);font-size:13px;margin-bottom:0">Formula: FPE = (grains × FPS²) ÷ 450,240. Energy at the muzzle — downrange energy will be lower.</p>
 </div>
+<div class="calc-grid">
+<div class="panel">
+<h3>Shot String Calculator</h3>
+<p style="color:var(--muted);margin-top:0">Paste your chronograph velocities (one per line, or separated by spaces/commas).</p>
+<textarea id="ssInput" rows="4">902 898 905 899 901 897 903 900 896 902</textarea>
+<div style="margin-top:12px"><label class="opt" for="ssGr">Pellet weight (grains)</label><input type="number" id="ssGr" min="0" step="0.1" value="18.1" inputmode="decimal"></div>
+<div class="stat-row">
+<div class="stat"><div class="v" id="ssAvg">—</div><div class="k">Avg FPS</div></div>
+<div class="stat"><div class="v" id="ssEs">—</div><div class="k">Extreme Spread</div></div>
+<div class="stat"><div class="v" id="ssSd">—</div><div class="k">Std Dev</div></div>
+<div class="stat"><div class="v" id="ssFpe">—</div><div class="k">Avg FPE</div></div>
+<div class="stat"><div class="v" id="ssCount">—</div><div class="k">Shots</div></div>
+</div>
+</div>
+<div class="panel">
+<h3>Scope Click Calculator</h3>
+<p style="color:var(--muted);margin-top:0">How far your group is from your aim point, and at what distance.</p>
+<div class="calc" style="grid-template-columns:1fr 1fr">
+<div><label class="opt" for="clickOffset">Offset (inches)</label><input type="number" id="clickOffset" min="0" step="0.1" value="2" inputmode="decimal"></div>
+<div><label class="opt" for="clickDist">Distance (yards)</label><input type="number" id="clickDist" min="1" step="1" value="30" inputmode="decimal"></div>
+<div><label class="opt" for="clickValue">Click value</label><select id="clickValue">
+<option value="0.25moa">1/4 MOA</option><option value="0.125moa">1/8 MOA</option>
+<option value="0.1mrad">0.1 MRAD</option><option value="0.05mrad">0.05 MRAD</option>
+</select></div>
+<div class="calc-result"><div class="num" id="clickOut">—</div><div class="unit">CLICKS</div><div class="unit" id="clickDetail" style="letter-spacing:0;text-transform:none"></div></div>
+</div>
+<p style="color:var(--muted);font-size:13px">Dial toward the group: if impacts are low, dial up; if left, dial right.</p>
+</div>
+</div>
+
+<div class="panel" style="margin-top:18px">
+<h3>Trajectory / Holdover Calculator</h3>
+<p style="color:var(--muted);margin-top:0">Estimated drop and holdover. BC is the pellet's ballistic coefficient (typical .22 pellet ≈ 0.030, slug ≈ 0.060+).</p>
+<div class="calc" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+<div><label class="opt" for="trFps">Velocity (FPS)</label><input type="number" id="trFps" min="0" step="1" value="900" inputmode="decimal"></div>
+<div><label class="opt" for="trGr">Weight (grains)</label><input type="number" id="trGr" min="0" step="0.1" value="18.1" inputmode="decimal"></div>
+<div><label class="opt" for="trBc">BC</label><input type="number" id="trBc" min="0.005" step="0.001" value="0.030" inputmode="decimal"></div>
+<div><label class="opt" for="trZero">Zero (yards)</label><input type="number" id="trZero" min="5" step="1" value="30" inputmode="decimal"></div>
+<div><label class="opt" for="trScope">Scope height (in)</label><input type="number" id="trScope" min="0" step="0.1" value="2.0" inputmode="decimal"></div>
+<div><label class="opt" for="trMax">Max range (yards)</label><input type="number" id="trMax" min="20" step="10" value="100" inputmode="decimal"></div>
+</div>
+<div class="traj-wrap"><table class="traj"><thead><tr><th>Range</th><th>Drop (in)</th><th>Holdover</th><th>Velocity</th><th>Energy</th></tr></thead><tbody id="trBody"></tbody></table></div>
+<p style="color:var(--muted);font-size:13px;margin-bottom:0">Estimate only — confirm holdovers on paper at your distances.</p>
+</div>
+
+<div class="panel" style="margin-top:18px">
+<h3>Air Efficiency Calculator</h3>
+<p style="color:var(--muted);margin-top:0">How much power you're getting per unit of air — higher FPE/in³ means a more efficient tune.</p>
+<div class="calc" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+<div><label class="opt" for="aeTank">Tank size (cc)</label><input type="number" id="aeTank" min="0" step="1" value="250" inputmode="decimal"></div>
+<div><label class="opt" for="aeStart">Start pressure (PSI)</label><input type="number" id="aeStart" min="0" step="50" value="3000" inputmode="decimal"></div>
+<div><label class="opt" for="aeEnd">End pressure (PSI)</label><input type="number" id="aeEnd" min="0" step="50" value="2000" inputmode="decimal"></div>
+<div><label class="opt" for="aeShots">Shots taken</label><input type="number" id="aeShots" min="1" step="1" value="40" inputmode="decimal"></div>
+<div><label class="opt" for="aeFpe">Avg energy (FPE)</label><input type="number" id="aeFpe" min="0" step="0.1" value="32.6" inputmode="decimal"></div>
+</div>
+<div class="stat-row">
+<div class="stat"><div class="v" id="aeEff">—</div><div class="k">FPE / in³</div></div>
+<div class="stat"><div class="v" id="aePerShot">—</div><div class="k">PSI / Shot</div></div>
+<div class="stat"><div class="v" id="aeTotal">—</div><div class="k">Total FPE</div></div>
+</div>
+</div>
+
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -645,6 +719,79 @@ render();renderOrder();loadFromGitHub();
   fpsEl.addEventListener("input",calcAll);grEl.addEventListener("input",calcAll);targetEl.addEventListener("input",calcAll);
   document.querySelectorAll("[data-gr]").forEach(b=>b.onclick=()=>{grEl.value=b.dataset.gr;calcAll();});
   calcAll();
+})();
+
+/* ---------- Shot string / clicks / trajectory / air efficiency ---------- */
+(function(){
+  const $=id=>document.getElementById(id);
+  /* shot string */
+  function shotString(){
+    const vals=($("ssInput").value.match(/\d+(\.\d+)?/g)||[]).map(Number).filter(v=>v>0);
+    const gr=parseFloat($("ssGr").value);
+    if(!vals.length){["ssAvg","ssEs","ssSd","ssFpe","ssCount"].forEach(id=>$(id).textContent="—");return;}
+    const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+    const es=Math.max(...vals)-Math.min(...vals);
+    const sd=vals.length>1?Math.sqrt(vals.reduce((a,v)=>a+(v-avg)**2,0)/(vals.length-1)):0;
+    $("ssAvg").textContent=avg.toFixed(1);
+    $("ssEs").textContent=es.toFixed(0);
+    $("ssSd").textContent=sd.toFixed(1);
+    $("ssFpe").textContent=gr>0?(gr*avg*avg/450240).toFixed(1):"—";
+    $("ssCount").textContent=vals.length;
+  }
+  $("ssInput").addEventListener("input",shotString);$("ssGr").addEventListener("input",shotString);shotString();
+  /* scope clicks */
+  function clicks(){
+    const off=parseFloat($("clickOffset").value),dist=parseFloat($("clickDist").value),type=$("clickValue").value;
+    if(!(off>=0)||!(dist>0)){$("clickOut").textContent="—";$("clickDetail").textContent="";return;}
+    const moa=off/(dist*36)*3437.75, mrad=off/(dist*36)*1000;
+    const per=type.endsWith("moa")?parseFloat(type):parseFloat(type);
+    const n=type.endsWith("moa")?moa/per:mrad/per;
+    $("clickOut").textContent=Math.round(n);
+    $("clickDetail").textContent=moa.toFixed(2)+" MOA · "+mrad.toFixed(2)+" MRAD";
+  }
+  ["clickOffset","clickDist","clickValue"].forEach(id=>$(id).addEventListener("input",clicks));clicks();
+  /* trajectory: exponential velocity decay from BC, numeric integration */
+  function trajectory(){
+    const v0=parseFloat($("trFps").value),gr=parseFloat($("trGr").value),bc=parseFloat($("trBc").value),
+      zeroYd=parseFloat($("trZero").value),scopeIn=parseFloat($("trScope").value),maxYd=parseFloat($("trMax").value);
+    const body=$("trBody");
+    if(!(v0>0&&gr>0&&bc>0&&zeroYd>0&&maxYd>=20)){body.innerHTML="";return;}
+    const k=0.0000576/bc; /* per foot */
+    const velAt=ft=>v0*Math.exp(-k*ft);
+    function dropInches(yd,angle){
+      /* integrate time and vertical position in 1-yard steps */
+      let t=0;const steps=Math.max(1,Math.round(yd));
+      for(let i=0;i<steps;i++){const ft=(i+.5)*3;t+=3/velAt(ft);}
+      const yFt=-scopeIn/12+Math.tan(angle)*yd*3-16.087*t*t;
+      return {yIn:yFt*12,t};
+    }
+    /* solve launch angle for zero (bisection) */
+    let lo=-0.01,hi=0.05;
+    for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(dropInches(zeroYd,mid).yIn<0)lo=mid;else hi=mid;}
+    const angle=(lo+hi)/2;
+    let rows="";
+    for(let yd=10;yd<=maxYd;yd+=10){
+      const {yIn}=dropInches(yd,angle);
+      const v=velAt(yd*3),fpe=gr*v*v/450240;
+      const holdMoa=-yIn/(yd*36)*3437.75,holdMil=-yIn/(yd*36)*1000;
+      rows+="<tr><td>"+yd+" yd</td><td>"+(yIn>=0?"+":"")+yIn.toFixed(1)+"</td><td>"+
+        (Math.abs(yIn)<0.05?"—":holdMoa.toFixed(1)+" MOA / "+holdMil.toFixed(1)+" MIL")+
+        "</td><td>"+Math.round(v)+" FPS</td><td>"+fpe.toFixed(1)+" FPE</td></tr>";
+    }
+    body.innerHTML=rows;
+  }
+  ["trFps","trGr","trBc","trZero","trScope","trMax"].forEach(id=>$(id).addEventListener("input",trajectory));trajectory();
+  /* air efficiency */
+  function airEff(){
+    const cc=parseFloat($("aeTank").value),start=parseFloat($("aeStart").value),end=parseFloat($("aeEnd").value),
+      shots=parseFloat($("aeShots").value),fpe=parseFloat($("aeFpe").value);
+    if(!(cc>0&&start>end&&shots>0&&fpe>0)){["aeEff","aePerShot","aeTotal"].forEach(id=>$(id).textContent="—");return;}
+    const airIn3=(cc/16.387)*((start-end)/14.696);
+    $("aeEff").textContent=(fpe*shots/airIn3).toFixed(2);
+    $("aePerShot").textContent=((start-end)/shots).toFixed(1);
+    $("aeTotal").textContent=Math.round(fpe*shots);
+  }
+  ["aeTank","aeStart","aeEnd","aeShots","aeFpe"].forEach(id=>$(id).addEventListener("input",airEff));airEff();
 })();
 /* ---------- Seasonal overlay: auto holiday themes ---------- */
 (function(){
