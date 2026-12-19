@@ -34,7 +34,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(13,14,16,.94);backdrop-f
 #sideMenu{position:fixed;top:0;left:0;height:100dvh;width:min(300px,86vw);background:var(--panel);border-right:1px solid var(--line);z-index:100;transform:translateX(-105%);transition:transform .25s;overflow-y:auto;padding:20px 0 90px}
 #sideMenu.open{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.5)}
 #sideMenu .menu-head{display:flex;align-items:center;justify-content:space-between;padding:0 20px 14px;border-bottom:1px solid var(--line)}
-#sideMenu .menu-head b{font-family:"Barlow Condensed";font-size:24px;letter-spacing:.06em}
+#sideMenu .menu-head b{font-family:"Barlow Condensed";font-size:24px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+#sideMenu .menu-head img{height:38px;width:auto;border-radius:6px}
 #sideMenu .menu-head b span{color:var(--gold2)}
 #sideMenu h4{margin:20px 20px 6px;color:var(--gold2);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 #sideMenu a{display:block;padding:11px 20px;color:var(--text);text-decoration:none;font-weight:600;font-size:16px}
@@ -295,6 +296,19 @@ body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
 <div><label class="opt" for="calcGr">Pellet weight (grains)</label><input type="number" id="calcGr" min="0" step="0.1" value="18.1" inputmode="decimal"></div>
 <div class="calc-result"><div class="num" id="calcFpe">—</div><div class="unit">FPE (FT-LBS)</div><div class="unit" id="calcJoules" style="letter-spacing:0;text-transform:none"></div></div>
 </div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+<button type="button" class="filter" data-gr="7.9">.177 · 7.9 gr</button>
+<button type="button" class="filter" data-gr="14.3">.22 · 14.3 gr</button>
+<button type="button" class="filter" data-gr="18.1">.22 · 18.1 gr</button>
+<button type="button" class="filter" data-gr="25.4">.25 · 25.4 gr</button>
+<button type="button" class="filter" data-gr="33.95">.25 · 33.95 gr</button>
+<button type="button" class="filter" data-gr="44.75">.30 · 44.75 gr</button>
+</div>
+<div class="calc" style="margin-top:18px">
+<div><label class="opt" for="calcTargetFpe">Target energy (FPE)</label><input type="number" id="calcTargetFpe" min="0" step="1" value="50" inputmode="decimal"></div>
+<div><label class="opt">Uses pellet weight above</label><p style="color:var(--muted);margin:10px 0 0;font-size:14px">Velocity needed to hit your target FPE with the selected pellet.</p></div>
+<div class="calc-result"><div class="num" id="calcNeedFps">—</div><div class="unit">FPS NEEDED</div></div>
+</div>
 <p style="color:var(--muted);font-size:13px;margin-bottom:0">Formula: FPE = (grains × FPS²) ÷ 450,240. Energy at the muzzle — downrange energy will be lower.</p>
 </div>
 </div></section>
@@ -330,7 +344,7 @@ body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
 </div></footer>
 
 <nav id="sideMenu" aria-label="Site menu">
-<div class="menu-head"><b>EAG<span>3D</span></b><button class="close" id="closeMenu" style="position:static" aria-label="Close menu">×</button></div>
+<div class="menu-head"><b><img src="/media/grok_1786308239597.jpg" alt="EAG3D eagle and crosshair logo">EAG<span>3D</span></b><button class="close" id="closeMenu" style="position:static" aria-label="Close menu">×</button></div>
 <h4>Shop</h4>
 <a href="#featured">⭐ New &amp; Featured</a>
 <a href="#shop" data-menu-cat="All">🛒 Shop All Parts</a>
@@ -622,7 +636,15 @@ render();renderOrder();loadFromGitHub();
     out.textContent=fpe.toFixed(1);
     jOut.textContent="≈ "+(fpe*1.35582).toFixed(1)+" joules";
   }
-  fpsEl.addEventListener("input",calc);grEl.addEventListener("input",calc);calc();
+  const targetEl=document.getElementById("calcTargetFpe"),needOut=document.getElementById("calcNeedFps");
+  function calcReverse(){
+    const target=parseFloat(targetEl.value),gr=parseFloat(grEl.value);
+    needOut.textContent=(target>0&&gr>0)?Math.round(Math.sqrt(target*450240/gr)):"—";
+  }
+  function calcAll(){calc();calcReverse();}
+  fpsEl.addEventListener("input",calcAll);grEl.addEventListener("input",calcAll);targetEl.addEventListener("input",calcAll);
+  document.querySelectorAll("[data-gr]").forEach(b=>b.onclick=()=>{grEl.value=b.dataset.gr;calcAll();});
+  calcAll();
 })();
 /* ---------- Seasonal overlay: auto holiday themes ---------- */
 (function(){
