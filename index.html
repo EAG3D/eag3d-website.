@@ -74,7 +74,7 @@ nav.links a:hover{color:var(--gold2)}
 .chip b{color:var(--text)}
 .hero-photo{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);cursor:pointer}
 .hero-photo img{width:100%;height:520px;object-fit:contain;object-position:center;background:#f4f1ea}
-.badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#141310;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;z-index:2}
+.stockbadge{position:absolute;top:12px;right:12px;background:#1d3a24;color:#7ee2a0;border:1px solid #2f6b3f;font-weight:700;font-size:11px;letter-spacing:.05em;padding:4px 8px;border-radius:999px;z-index:2}.badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#141310;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;z-index:2}
 .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
 .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:16px;padding-bottom:16px;text-align:center}
 .trust div b{display:block;font-family:"Barlow Condensed";font-size:19px;text-transform:uppercase;letter-spacing:.04em;color:var(--gold2)}
@@ -692,7 +692,7 @@ function priceText(p){return p.price_label?esc(p.price_label):money(+p.price||0)
 function badgeHtml(p){return p.badge&&p.badge!=="none"?'<span class="badge">'+esc(p.badge)+'</span>':"";}
 function sizeLine(p){const m=String(p.specs||"").match(/^Size: (.+)$/m);return m?'<p class="size">'+esc(m[1])+'</p>':"";}
 function cardHtml(p){
-  return '<article class="card"><div class="ph" data-open="'+esc(p.slug)+'" role="button" aria-label="View '+esc(p.title)+'">'+badgeHtml(p)+'<img src="'+esc(p.image)+'" alt="'+esc(p.title)+' in black PETG carbon fiber on an off-white background" loading="lazy"></div>'
+  return '<article class="card"><div class="ph" data-open="'+esc(p.slug)+'" role="button" aria-label="View '+esc(p.title)+'">'+badgeHtml(p)+'<span class="stockbadge">● In Stock · Print to Order</span><img src="'+esc(p.image)+'" alt="'+esc(p.title)+' in black PETG carbon fiber on an off-white background" loading="lazy"></div>'
   +'<div class="body"><h3 data-open="'+esc(p.slug)+'">'+esc(p.title)+'</h3><p class="hook">'+esc(p.hook||"")+'</p>'+sizeLine(p)
   +'<div class="price">'+priceText(p)+' <small>shipped · lifetime warranty</small></div>'
   +'<button class="btn" data-open="'+esc(p.slug)+'">View &amp; order</button></div></article>';
