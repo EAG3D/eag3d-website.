@@ -150,15 +150,19 @@ select,input[type=number]{width:100%;background:var(--panel2);color:var(--text);
 #snowCanvas{position:fixed;top:0;left:0;width:100vw;height:100lvh;pointer-events:none;z-index:90}
 .lights{display:flex;justify-content:space-between;padding:2px 6px 0;overflow:hidden}
 .lights i{width:11px;height:11px;border-radius:50%;flex:none;animation:blink .9s steps(1,end) infinite}
-.lights i:nth-child(4n+1){background:#ff4d4d;box-shadow:0 0 8px #ff4d4d}
-.lights i:nth-child(4n+2){background:#ffd24d;box-shadow:0 0 8px #ffd24d;animation-delay:.22s}
-.lights i:nth-child(4n+3){background:#4dff88;box-shadow:0 0 8px #4dff88;animation-delay:.45s}
-.lights i:nth-child(4n){background:#4db8ff;box-shadow:0 0 8px #4db8ff;animation-delay:.67s}
+.lights i:nth-child(4n+1){background:var(--l1,#ff4d4d);box-shadow:0 0 8px var(--l1,#ff4d4d)}
+.lights i:nth-child(4n+2){background:var(--l2,#ffd24d);box-shadow:0 0 8px var(--l2,#ffd24d);animation-delay:.22s}
+.lights i:nth-child(4n+3){background:var(--l3,#4dff88);box-shadow:0 0 8px var(--l3,#4dff88);animation-delay:.45s}
+.lights i:nth-child(4n){background:var(--l4,#4db8ff);box-shadow:0 0 8px var(--l4,#4db8ff);animation-delay:.67s}
+
+body.theme-newyear{--l1:#ffd24d;--l2:#ffffff;--l3:#c0c8d8;--l4:#ffb84d}
+body.theme-valentine{--l1:#ff4d6d;--l2:#ff8fab;--l3:#ffffff;--l4:#c9184a}
+body.theme-patrick{--l1:#2ecc71;--l2:#ffd24d;--l3:#ffffff;--l4:#27ae60}
+body.theme-easter{--l1:#ffb3d9;--l2:#a8e6ff;--l3:#fff3a3;--l4:#b8f1cc}
+body.theme-july{--l1:#ff4d4d;--l2:#ffffff;--l3:#4d7cff;--l4:#ffd24d}
+body.theme-halloween{--l1:#ff8c1a;--l2:#9b59ff;--l3:#7ee23c;--l4:#ff4d4d}
+body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
 @keyframes blink{0%,49%{opacity:1;transform:scale(1.15)}50%,100%{opacity:.12;transform:scale(.8)}}
-body.theme-newyear .lights i:nth-child(4n+1){background:#ffd24d;box-shadow:0 0 8px #ffd24d}
-body.theme-newyear .lights i:nth-child(4n+2){background:#ffffff;box-shadow:0 0 8px #ffffff}
-body.theme-newyear .lights i:nth-child(4n+3){background:#c0c8d8;box-shadow:0 0 8px #c0c8d8}
-body.theme-newyear .lights i:nth-child(4n){background:#ffb84d;box-shadow:0 0 8px #ffb84d}
 #musicBtn{position:fixed;left:14px;bottom:88px;z-index:110;background:rgba(20,22,26,.92);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer}
 #musicBtn:hover{border-color:var(--gold)}
 #presentBtn{position:fixed;right:14px;bottom:88px;z-index:110;background:rgba(20,22,26,.92);border:1px solid var(--gold);border-radius:999px;padding:9px 14px;font-size:20px;cursor:pointer;animation:presentBounce 1.8s infinite}
@@ -565,61 +569,95 @@ render();renderOrder();loadFromGitHub();
   }
   fpsEl.addEventListener("input",calc);grEl.addEventListener("input",calc);calc();
 })();
-/* ---------- Seasonal overlay: Christmas, then New Year, then off ---------- */
+/* ---------- Seasonal overlay: auto holiday themes ---------- */
 (function(){
-  const now=new Date(),m=now.getMonth(),d=now.getDate();
-  const theme=(m===11&&d<=25)?"christmas":((m===11&&d>=26)||(m===0&&d===1))?"newyear":null;
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
+  function easterSunday(yr){const a=yr%19,b=Math.floor(yr/100),c=yr%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return new Date(yr,mo-1,da);}
+  const easter=easterSunday(y),easterStart=new Date(easter);easterStart.setDate(easter.getDate()-7);
+  const thanksgiving=(()=>{const nov1=new Date(y,10,1);const offset=(4-nov1.getDay()+7)%7;return new Date(y,10,1+offset+21);})();
+  const thanksStart=new Date(thanksgiving);thanksStart.setDate(thanksgiving.getDate()-3);
+  const thanksEnd=new Date(thanksgiving);thanksEnd.setDate(thanksgiving.getDate()+3);
+  const today=new Date(y,m,d);
+  let theme=null;
+  if(m===11&&d<=25)theme="christmas";
+  else if((m===11&&d>=26)||(m===0&&d===1))theme="newyear";
+  else if(m===1&&d>=1&&d<=14)theme="valentine";
+  else if(m===2&&d>=10&&d<=17)theme="patrick";
+  else if(today>=easterStart&&today<=easter)theme="easter";
+  else if((m===5&&d>=28)||(m===6&&d<=4))theme="july";
+  else if(m===9&&d>=17)theme="halloween";
+  else if(today>=thanksStart&&today<=thanksEnd)theme="thanksgiving";
   if(!theme){["lights","snowCanvas","musicBtn","presentBtn","presentPop"].forEach(id=>{const el=document.getElementById(id);if(el)el.remove();});return;}
-  if(theme==="newyear")document.body.classList.add("theme-newyear");
+  document.body.classList.add("theme-"+theme);
   const lights=document.getElementById("lights");
   for(let i=0;i<60;i++)lights.appendChild(document.createElement("i"));
+  /* falling particles, shape per theme */
+  const SHAPES={christmas:"snow",newyear:"confetti",valentine:"heart",patrick:"clover",easter:"egg",july:"confetti",halloween:"pumpkin",thanksgiving:"leaf"};
+  const COLORS={newyear:["#ffd24d","#ffffff","#c0c8d8","#ffb84d"],valentine:["#ff4d6d","#ff8fab","#ffffff","#c9184a"],
+    patrick:["#2ecc71","#ffd24d","#ffffff","#27ae60"],easter:["#ffb3d9","#a8e6ff","#fff3a3","#b8f1cc"],
+    july:["#ff4d4d","#ffffff","#4d7cff","#ffd24d"],halloween:["#ff8c1a","#9b59ff","#7ee23c","#ff4d4d"],
+    thanksgiving:["#e67e22","#ffd24d","#c0392b","#a8b545"]};
   {
     const cv=document.getElementById("snowCanvas"),ctx=cv.getContext("2d");
-    let W,H,flakes=[];
+    let W=0,H=0,flakes=[];
     function size(force){if(!force&&Math.abs(innerWidth-W)<2)return;W=cv.width=innerWidth;H=cv.height=Math.max(innerHeight,document.documentElement.clientHeight);
       flakes=Array.from({length:Math.min(110,Math.max(60,W/12))},()=>({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.2,s:.45+Math.random()*1.0,drift:Math.random()*1.0-.5,ph:Math.random()*6.28}));}
     size(true);let rzT;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>size(false),250);});
+    function drawShape(f,i,t){
+      const shape=SHAPES[theme],col=(COLORS[theme]||[])[i%4];
+      ctx.save();ctx.translate(f.x,f.y);
+      if(shape==="snow"){ctx.fillStyle="rgba(255,255,255,.8)";ctx.beginPath();ctx.arc(0,0,f.r,0,6.29);ctx.fill();}
+      else if(shape==="confetti"){ctx.rotate(t/700+f.ph);ctx.fillStyle=col;ctx.fillRect(-f.r*1.4,-f.r*.7,f.r*2.8,f.r*1.4);}
+      else if(shape==="heart"){const r=f.r*2.2;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,r*.9);ctx.bezierCurveTo(-r*1.4,0,-r*.7,-r*1.1,0,-r*.35);ctx.bezierCurveTo(r*.7,-r*1.1,r*1.4,0,0,r*.9);ctx.fill();}
+      else if(shape==="clover"){ctx.fillStyle=col;for(let k=0;k<3;k++){const a=k*2.09+f.ph;ctx.beginPath();ctx.arc(Math.cos(a)*f.r*1.3,Math.sin(a)*f.r*1.3,f.r*1.5,0,6.29);ctx.fill();}}
+      else if(shape==="egg"){ctx.rotate(Math.sin(t/900+f.ph)*.5);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,0,f.r*1.7,f.r*2.3,0,0,6.29);ctx.fill();}
+      else if(shape==="pumpkin"){ctx.fillStyle="#ff8c1a";ctx.beginPath();ctx.ellipse(0,0,f.r*2.4,f.r*2,0,0,6.29);ctx.fill();ctx.fillStyle="#2e7d32";ctx.fillRect(-f.r*.35,-f.r*2.7,f.r*.7,f.r*.9);}
+      else if(shape==="leaf"){ctx.rotate(t/800+f.ph);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,0,f.r*1.2,f.r*2.4,0,0,6.29);ctx.fill();}
+      ctx.restore();
+    }
     let lastT=0;
-    (function snow(t){
+    (function fall(t){
       const dt=Math.min(50,t-lastT||16.7)/16.7;lastT=t;
       ctx.clearRect(0,0,W,H);
-      const confetti=["#ffd24d","#ffffff","#c0c8d8","#ffb84d"];
       flakes.forEach((f,i)=>{
         f.y+=f.s*dt;f.x+=(f.drift+Math.sin(t/900+f.ph)*.35)*dt;
-        if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}
-        if(f.x>W+4)f.x=-4; if(f.x<-4)f.x=W+4;
-        if(theme==="newyear"){
-          ctx.save();ctx.translate(f.x,f.y);ctx.rotate(t/700+f.ph);
-          ctx.fillStyle=confetti[i%4];ctx.fillRect(-f.r*1.4,-f.r*.7,f.r*2.8,f.r*1.4);ctx.restore();
-        }else{
-          ctx.fillStyle="rgba(255,255,255,.8)";
-          ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill();
-        }
+        if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
+        if(f.x>W+6)f.x=-6; if(f.x<-6)f.x=W+6;
+        drawShape(f,i,t);
       });
-      requestAnimationFrame(snow);
+      requestAnimationFrame(fall);
     })(0);
   }
-  /* Jingle Bells (public domain), synthesized, low volume, off until tapped */
-  const NOTES={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
-  const JINGLE=[["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
-    ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],
-    ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
-    ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]];
-  const AULD=[["C4",1],["F4",1.5],["F4",.5],["F4",1],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["F4",1],["F4",1],["A4",1],["C5",2],
-    ["D5",1],["C5",1.5],["A4",.5],["F4",1],["G4",1],["A4",1],["F4",1],["D4",1],["D4",1],["C4",1],["F4",3]];
+  /* music: public-domain melodies, synthesized, off until tapped */
+  const NOTES={G3:196,C4:261.63,D4:293.66,E4:329.63,F4:349.23,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
+  const JINGLE=[["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]];
   const WE_WISH=[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["B4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["A4",.5],["B4",.5],["A4",1],["G4",2]];
   const DECK=[["C5",1],["A4",.5],["G4",.5],["F4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",2],["B4",1],["C5",1],["A4",.5],["G4",.5],["F4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",2]];
   const TREE=[["C4",1],["F4",1.5],["F4",.5],["F4",1],["G4",1],["A4",1],["A4",1],["A4",1],["B4",1],["B4",1],["C5",1],["C5",1],["C5",1],["D5",1],["D5",1],["E5",1],["F5",2],["C5",1],["C5",1],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["G4",1],["F4",2]];
   const SILENT=[["G4",1.5],["A4",.5],["G4",1],["E4",3],["G4",1.5],["A4",.5],["G4",1],["E4",3],["D5",2],["D5",1],["B4",3],["C5",2],["C5",1],["G4",3],["A4",2],["A4",1],["C5",1.5],["B4",.5],["A4",1],["G4",1.5],["A4",.5],["G4",1],["E4",3]];
   const JOY=[["C5",1.5],["B4",.5],["A4",1],["G4",1],["F4",1],["E4",1],["D4",1],["C4",2],["G4",1],["A4",1],["A4",.5],["B4",.5],["B4",1],["C5",2],["C5",1],["B4",.5],["A4",.5],["G4",.5],["F4",.5],["E4",1],["F4",1],["G4",1],["F4",.5],["E4",.5],["D4",1],["C4",3]];
-  const SONGS=theme==="newyear"?[{name:"Auld Lang Syne",notes:AULD}]
-    :[{name:"Jingle Bells",notes:JINGLE},{name:"We Wish You a Merry Christmas",notes:WE_WISH},
-      {name:"Deck the Halls",notes:DECK},{name:"O Christmas Tree",notes:TREE},{name:"Silent Night",notes:SILENT},{name:"Joy to the World",notes:JOY}];
-  let songIdx=0;
+  const AULD=[["C4",1],["F4",1.5],["F4",.5],["F4",1],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["F4",1],["F4",1],["A4",1],["C5",2],["D5",1],["C5",1.5],["A4",.5],["F4",1],["G4",1],["A4",1],["F4",1],["D4",1],["D4",1],["C4",1],["F4",3]];
+  const SWEETHEART=[["C4",1],["E4",1],["G4",2],["G4",1],["A4",1],["G4",1],["E4",2],["C4",1],["E4",1],["G4",2],["A4",1],["G4",1],["E4",1],["D4",2],["E4",1],["G4",1],["C5",2],["B4",1],["A4",1],["G4",1],["E4",1],["D4",1],["E4",1],["C4",3]];
+  const DANNY=[["E4",1],["G4",1],["A4",1],["B4",1],["C5",1.5],["B4",.5],["A4",1],["G4",1],["E4",1],["G4",1],["A4",2],["B4",1],["C5",1],["D5",1],["C5",1],["B4",1],["A4",1],["G4",1],["E4",1],["G4",1],["A4",3]];
+  const SPRING=[["C4",1],["E4",1],["G4",1],["C5",1],["B4",1],["G4",1],["A4",1],["E4",1],["F4",1],["A4",1],["C5",1],["B4",1],["G4",1],["E4",1],["D4",1],["C4",2]];
+  const YANKEE=[["C4",1],["C4",1],["D4",1],["E4",1],["C4",1],["E4",1],["D4",1],["G3",2],["C4",1],["C4",1],["D4",1],["E4",1],["C4",2],["B4",1],["B4",1],["C5",1],["C5",1],["D5",1],["E5",1],["F5",1],["E5",1],["D5",1],["C5",1],["B4",1],["G4",1],["A4",1],["B4",1],["C5",1],["C5",1],["C5",2]];
+  const MOUNTAIN=[["E4",1],["Fs4",1],["G4",1],["A4",1],["B4",1],["G4",1],["B4",2],["A4",1],["Fs4",1],["A4",2],["G4",1],["E4",1],["G4",2],["E4",1],["Fs4",1],["G4",1],["A4",1],["B4",1],["G4",1],["B4",2],["B4",1],["C5",1],["D5",1],["B4",1],["A4",1],["Fs4",1],["G4",2]];
+  const RIVER=[["G4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["E5",2],["D5",1],["C5",1],["B4",1],["A4",1],["G4",1],["A4",1],["B4",1],["G4",2],["G4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["E5",2],["D5",1],["B4",1],["A4",1],["G4",1],["A4",1],["B4",1],["G4",2]];
+  const THEME_SONGS={
+    christmas:[{name:"Jingle Bells",notes:JINGLE},{name:"We Wish You a Merry Christmas",notes:WE_WISH},{name:"Deck the Halls",notes:DECK},{name:"O Christmas Tree",notes:TREE},{name:"Silent Night",notes:SILENT},{name:"Joy to the World",notes:JOY}],
+    newyear:[{name:"Auld Lang Syne",notes:AULD}],
+    valentine:[{name:"Let Me Call You Sweetheart",notes:SWEETHEART}],
+    patrick:[{name:"Danny Boy",notes:DANNY}],
+    easter:[{name:"Spring theme",notes:SPRING}],
+    july:[{name:"Yankee Doodle",notes:YANKEE}],
+    halloween:[{name:"In the Hall of the Mountain King",notes:MOUNTAIN}],
+    thanksgiving:[{name:"Over the River",notes:RIVER}]
+  };
+  const SONGS=THEME_SONGS[theme];let songIdx=0;
   let audio=null,playing=false,timer=null;
   const btn=document.getElementById("musicBtn");
-  const playLabel=theme==="newyear"?"🎆 Play New Year music":"🎄 Play Christmas music";
-  btn.textContent=playLabel;
+  const LABELS={christmas:"🎄 Play Christmas music",newyear:"🎆 Play New Year music",valentine:"💘 Play Valentine music",patrick:"☘️ Play Irish music",easter:"🐰 Play Easter music",july:"🎆 Play July 4th music",halloween:"🎃 Play Halloween music",thanksgiving:"🦃 Play Thanksgiving music"};
+  const playLabel=LABELS[theme];btn.textContent=playLabel;
   function playLoop(){
     if(!playing)return;
     const song=SONGS[songIdx%SONGS.length];songIdx++;
@@ -639,7 +677,7 @@ render();renderOrder();loadFromGitHub();
   btn.onclick=()=>{
     if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
     playing=!playing;
-    if(playing){audio.resume();/* label set by playLoop with song name */playLoop();}
+    if(playing){audio.resume();playLoop();}
     else{clearTimeout(timer);audio.suspend();btn.textContent=playLabel;}
   };
   /* Christmas present coupon (through Dec 25) */
@@ -647,9 +685,7 @@ render();renderOrder();loadFromGitHub();
   if(theme!=="christmas"){pop.remove();pBtn.remove();}
   else{
     const claimBtn=document.getElementById("presentClaim"),codeEl=document.getElementById("presentCode");
-    function refreshPresent(){
-      if(couponClaimed){codeEl.style.display="block";claimBtn.textContent="Applied — keep shopping 🎄";}
-    }
+    function refreshPresent(){if(couponClaimed){codeEl.style.display="block";claimBtn.textContent="Applied — keep shopping 🎄";}}
     refreshPresent();
     pBtn.onclick=()=>{pop.classList.add("open");};
     document.getElementById("presentClose").onclick=()=>{pop.classList.remove("open");try{sessionStorage.setItem("eag3d_present_seen","1");}catch(e){}};
