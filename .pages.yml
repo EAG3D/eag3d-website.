@@ -71,7 +71,7 @@ content:
         label: Options type
         type: select
         options:
-          values: [moderator, monocore, buster, boxmag, none]
+          values: [moderator, monocore, modular, buster, boxmag, none]
       - name: sort
         label: Sort order
         type: number

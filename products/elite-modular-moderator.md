@@ -1,22 +1,23 @@
 ---
 title: "Elite Modular Moderator"
-price: 35
+price: 40
 category: Moderators
 badge: Featured
 featured: true
 hero: false
 image: "/media/elite-modular-moderator.jpg"
 hook: "Threaded baffles you can add or remove."
-description: "Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Printed to order in black PETG carbon fiber (PETG-CF)."
+description: "Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Add extra long baffles ($7 each), short baffles ($5 each), or additional threaded end caps in other thread sizes ($10 each) below. Printed to order in black PETG carbon fiber (PETG-CF)."
 specs: |
   Material: Black PETG carbon fiber (PETG-CF)
   Calibers: .177 to .357
   Threads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1
+  Add-ons: long baffle $7 / short baffle $5 / threaded end cap $10
   Free shipping and lifetime warranty
 includes: |
   Elite Modular Moderator
-options_type: moderator
+options_type: modular
 sort: 2
 ---
 
-Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Printed to order in black PETG carbon fiber (PETG-CF).
+Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Add extra long baffles ($7 each), short baffles ($5 each), or additional threaded end caps in other thread sizes ($10 each) below. Printed to order in black PETG carbon fiber (PETG-CF).
