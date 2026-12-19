@@ -755,7 +755,7 @@ function openProduct(slug){try{fetch("/.netlify/functions/stats",{method:"POST",
     +opts
     +((p.category==="Moderators"||p.slug==="elite-moderator-bic-lighter-case"||p.slug==="box-mag-cover-c88-air-14cc-plenum")?'<label class="checkline"><input type="checkbox" id="engraveAdd"> Add custom engraving (image or text, printed into the part) — +$10</label>'
     +'<div id="engraveFields" style="display:none"><input type="text" id="engraveText" maxlength="60" placeholder="Engraving text (or write: image — I will text/email it)"></div>':"")
-    +'<div class="qty-row"><div><label class="opt" for="qty">Qty</label><input type="number" id="qty" min="1" max="99" value="1" list="qtyList" inputmode="numeric"><datalist id="qtyList">'+[1,2,3,4,5,6,7,8,9,10,15,20].map(n=>'<option value="'+n+'">').join("")+'</datalist></div>'
+    +'<div class="qty-row"><div style="position:relative"><label class="opt" for="qty">Qty</label><input type="text" id="qty" value="1" inputmode="numeric" autocomplete="off" style="width:100%"><div id="qtyMenu" style="display:none;position:absolute;left:0;right:0;top:100%;max-height:220px;overflow-y:auto;background:#1c1e22;border:1px solid var(--gold);border-radius:10px;z-index:99"></div></div>'
     +'<button class="btn" id="addBtn">Add to order</button></div>'
     +'<button class="btn ghost" id="shareBtn" style="width:100%;margin-top:10px">🔗 Copy link to this product</button>'
     +'<p style="text-align:center;margin-top:10px"><a href="/parts/'+p.slug+'.html">Open the full details page →</a></p>'
