@@ -759,8 +759,9 @@ render();renderOrder();loadFromGitHub();
 /* ---------- Donation goal progress (auto-updated via PayPal IPN) ---------- */
 (function(){
   const fill=document.getElementById("goalFill"),text=document.getElementById("goalText");
-  fetch("/.netlify/functions/goal").then(r=>r.json()).then(d=>{
-    const raised=+d.raised||0,goal=+d.goal||2000;
+  fetch("/goal.md?t="+Date.now()).then(r=>r.text()).then(txt=>{
+    const raised=parseFloat((txt.match(/raised:\s*([\d.]+)/)||[])[1])||0;
+    const goal=parseFloat((txt.match(/goal:\s*([\d.]+)/)||[])[1])||2000;
     const pct=Math.min(100,raised/goal*100);
     fill.style.width=pct+"%";
     text.innerHTML="<span>$"+raised.toLocaleString(undefined,{maximumFractionDigits:2})+"</span> raised of $"+goal.toLocaleString()+" goal ("+pct.toFixed(0)+"%) — every order and donation counts";

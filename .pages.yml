@@ -3,6 +3,20 @@ media:
   output: /media
 
 content:
+  - name: goal
+    label: Donation Goal
+    type: file
+    path: goal.md
+    fields:
+      - name: raised
+        label: Amount raised so far (USD)
+        type: number
+      - name: goal
+        label: Goal amount (USD)
+        type: number
+      - name: body
+        label: Notes
+        type: rich-text
   - name: products
     label: Products
     type: collection
