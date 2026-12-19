@@ -1,13 +1,22 @@
 ---
-title: "Elite Modular Moderator "
-price: $35.00
-description: This is a fully modular airgun moderator that is designed with
-  threaded baffles to add or remove baffles as you see fit for your setup.
-  Multiple colors available shoot me a text or email for a list of all available
-  colors. Calibers from .177-.357 thread sizes are 1/2x20 UNF (steel threads)
-  M14X1, M14x1.25, M18X1. Free shipping and Lifetime Warranty. Deals to be had
-  on multiple items. Send me a text or email with your colors, caliber size, and
-  thread size when placing an order!
-image: /media/3847-removebg-preview.png
+title: "Elite Modular Moderator"
+price: 35
+category: Moderators
+badge: Featured
 featured: true
+hero: false
+image: "/media/elite-modular-moderator.jpg"
+hook: "Threaded baffles you can add or remove."
+description: "Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Printed to order in black PETG carbon fiber (PETG-CF)."
+specs: |
+  Material: Black PETG carbon fiber (PETG-CF)
+  Calibers: .177 to .357
+  Threads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1
+  Free shipping and lifetime warranty
+includes: |
+  Elite Modular Moderator
+options_type: moderator
+sort: 2
 ---
+
+Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Printed to order in black PETG carbon fiber (PETG-CF).
