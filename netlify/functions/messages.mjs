@@ -1,0 +1,42 @@
+import { getStore } from "@netlify/blobs";
+// Supporter wall: public approved messages; submissions wait for Ben's approval.
+const ADMIN_HASH = "d15e5574c0664f072b5f30e31f5ce412b350716021a062d1f587d32e878388bf";
+async function isAdmin(req) {
+  const token = req.headers.get("x-admin-token") || "";
+  if (!token) return false;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  const hex = [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, "0")).join("");
+  return hex === ADMIN_HASH;
+}
+const clean = (s, max) => String(s || "").replace(/<[^>]*>/g, "").trim().slice(0, max);
+export default async (req) => {
+  const store = getStore("eag3d-messages");
+  const data = (await store.get("wall", { type: "json" })) || { approved: [], pending: [] };
+  if (req.method === "GET") return Response.json({ messages: data.approved.slice(-50).reverse() });
+  if (req.method === "POST") {
+    let b; try { b = await req.json(); } catch { return new Response("Bad request", { status: 400 }); }
+    // Admin approve/reject (token checked against env-free shared secret header set by owner tooling)
+    if (b.action === "moderate") {
+      if (!(await isAdmin(req))) return new Response("Unauthorized", { status: 401 });
+      const idx = data.pending.findIndex(m => m.id === b.id);
+      if (idx < 0) return new Response("Not found", { status: 404 });
+      const [msg] = data.pending.splice(idx, 1);
+      if (b.decision === "approve") data.approved.push(msg);
+      await store.setJSON("wall", data);
+      return Response.json({ ok: true, pending: data.pending.length });
+    }
+    if (b.action === "pending") {
+      if (!(await isAdmin(req))) return new Response("Unauthorized", { status: 401 });
+      return Response.json({ pending: data.pending });
+    }
+    const anon = !!b.anonymous;
+    const name = anon ? "Anonymous" : clean(b.name, 40);
+    const message = clean(b.message, 100);
+    if (!name) return new Response("Name required", { status: 400 });
+    if (data.pending.length > 200) return new Response("Queue full", { status: 429 });
+    data.pending.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name, message, amount: Math.max(0, Math.min(100000, +b.amount || 0)), kind: b.kind === "order" ? "order" : "donation", at: new Date().toISOString() });
+    await store.setJSON("wall", data);
+    return Response.json({ ok: true });
+  }
+  return new Response("Method not allowed", { status: 405 });
+};

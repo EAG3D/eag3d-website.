@@ -204,6 +204,17 @@ body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
 .goal-fill{height:100%;width:0%;background:linear-gradient(90deg,#b8860b,var(--gold2));border-radius:999px;transition:width .8s}
 .goal-text{font-weight:700}
 .goal-text span{color:var(--gold2)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+.wall-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.wall-card .who{font-weight:800;color:var(--gold2)}
+.wall-card .amt{color:var(--muted);font-size:13px;font-weight:700}
+.wall-card p{margin:6px 0 0}
+.support-form{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.support-form .row{display:flex;gap:10px;flex-wrap:wrap}
+.support-form .row>div{flex:1;min-width:180px}
+.char-count{color:var(--muted);font-size:12px;text-align:right}
+.checkline{display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:600}
+.checkline input{width:auto}
 @media(max-width:860px){.donate-grid{grid-template-columns:1fr}}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 @media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
@@ -251,8 +262,21 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <a class="btn" id="donateBtn" href="https://www.paypal.me/BennyLo420" target="_blank" rel="noopener">❤️ Donate with PayPal</a>
 </div>
 <p style="color:var(--muted);font-size:13px;margin-bottom:0">Donations go through PayPal to BennyLo420. Thank you.</p>
+<div class="support-form">
+<h3 style="margin:0 0 4px">Leave your name on our supporter wall</h3>
+<p style="color:var(--muted);font-size:14px;margin:0 0 12px">Donating or ordering? Add your name and a short message (100 characters or less) and we'll post it publicly below after a quick review — or stay anonymous.</p>
+<div class="row">
+<div><label class="opt" for="supportName">Your name</label><input type="text" id="supportName" maxlength="40" placeholder="e.g. Mike from Ohio"></div>
+<div><label class="opt" for="supportMsg">Message (optional)</label><input type="text" id="supportMsg" maxlength="100" placeholder="Stay strong, you got this!"><div class="char-count"><span id="supportCount">0</span>/100</div></div>
+</div>
+<label class="checkline"><input type="checkbox" id="supportAnon"> Post anonymously</label>
+<button type="button" class="btn secondary" id="supportSubmit">Add me to the supporter wall</button>
+<p id="supportStatus" style="color:var(--muted);font-size:13px"></p>
 </div>
 </div>
+</div>
+<h3 style="margin:22px 0 0">❤️ Our Supporters</h3>
+<div class="wall" id="supportWall"><p style="color:var(--muted)">Be the first name on the wall.</p></div>
 </div></section>
 <section class="hero"><div class="wrap hero-grid">
 <div>
@@ -767,6 +791,31 @@ render();renderOrder();loadFromGitHub();
     fill.style.width=pct+"%";
     text.innerHTML="<span>$"+raised.toLocaleString(undefined,{maximumFractionDigits:2})+"</span> raised of $"+goal.toLocaleString()+" goal ("+pct.toFixed(0)+"%) — every order and donation counts";
   }).catch(()=>{text.textContent="Goal: $2,000 — every order and donation counts";});
+})();
+/* ---------- Supporter wall ---------- */
+(function(){
+  const wall=document.getElementById("supportWall");
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  fetch("/.netlify/functions/messages").then(r=>r.json()).then(d=>{
+    if(d.messages&&d.messages.length){
+      wall.innerHTML=d.messages.map(m=>'<div class="wall-card"><span class="who">'+esc(m.name)+'</span>'+(m.amount?' <span class="amt">· $'+(+m.amount).toLocaleString()+'</span>':'')+(m.message?'<p>'+esc(m.message)+'</p>':'')+'</div>').join("");
+    }
+  }).catch(()=>{});
+  const msg=document.getElementById("supportMsg"),count=document.getElementById("supportCount");
+  msg.addEventListener("input",()=>count.textContent=msg.value.length);
+  const anon=document.getElementById("supportAnon"),name=document.getElementById("supportName");
+  anon.addEventListener("change",()=>{name.disabled=anon.checked;name.placeholder=anon.checked?"Anonymous":"e.g. Mike from Ohio";});
+  document.getElementById("supportSubmit").addEventListener("click",()=>{
+    const status=document.getElementById("supportStatus");
+    if(!anon.checked&&!name.value.trim()){status.textContent="Add your name, or check \"Post anonymously.\"";return;}
+    const amtBtn=document.querySelector("[data-donate].active");
+    const custom=parseFloat(document.getElementById("donateCustom").value);
+    const amount=custom>0?custom:(amtBtn?+amtBtn.dataset.donate:0);
+    status.textContent="Sending…";
+    fetch("/.netlify/functions/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.value,message:msg.value,anonymous:anon.checked,amount:amount,kind:"donation"})})
+      .then(r=>{if(!r.ok)throw 0;status.textContent="Thank you! Your message will appear on the wall after a quick review.";name.value="";msg.value="";count.textContent="0";})
+      .catch(()=>status.textContent="Couldn't send just now — please try again in a bit.");
+  });
 })();
 /* ---------- Donate buttons ---------- */
 (function(){
