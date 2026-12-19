@@ -619,7 +619,7 @@ render();renderOrder();loadFromGitHub();
       const o=audio.createOscillator(),g=audio.createGain();
       o.type="triangle";o.frequency.value=NOTES[n];
       g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(.055,t+.03);
+      g.gain.linearRampToValueAtTime(.17,t+.03);
       g.gain.exponentialRampToValueAtTime(.001,t+beat*d*.95);
       o.connect(g).connect(audio.destination);o.start(t);o.stop(t+beat*d);
       t+=beat*d;
