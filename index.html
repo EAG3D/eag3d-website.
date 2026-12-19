@@ -798,7 +798,7 @@ render();renderOrder();loadFromGitHub();
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   fetch("/.netlify/functions/messages").then(r=>r.json()).then(d=>{
     if(d.messages&&d.messages.length){
-      wall.innerHTML=d.messages.map(m=>'<div class="wall-card"><span class="who">'+esc(m.name)+'</span>'+(m.amount?' <span class="amt">· $'+(+m.amount).toLocaleString()+'</span>':'')+(m.message?'<p>'+esc(m.message)+'</p>':'')+'</div>').join("");
+      wall.innerHTML=d.messages.map(m=>'<div class="wall-card"><div class="who">'+esc(m.name)+'</div>'+(m.amount?'<div class="amt">$'+(+m.amount).toLocaleString()+' '+(m.kind==="order"?"order":"donation")+'</div>':'')+(m.message?'<p>'+esc(m.message)+'</p>':'')+'</div>').join("");
     }
   }).catch(()=>{});
   const msg=document.getElementById("supportMsg"),count=document.getElementById("supportCount");
