@@ -13,7 +13,7 @@ specs: |
   Size: 1.41" OD x 6" long
   Material: Black PETG carbon fiber (PETG-CF)
   Threads: 1/2x20 UNF steel threads only
-  Calibers: .177, .22, .25, .30 (up to .30 cal)
+  Calibers: .177, .22, .25 (up to .25 cal)
   Design: monocore baffle section with X-groove outer tube
   Free shipping and lifetime warranty
 includes: |

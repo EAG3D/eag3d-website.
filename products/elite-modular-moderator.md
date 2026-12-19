@@ -12,7 +12,7 @@ specs: |
   Size: 1.41" OD x 6.25" long in stock configuration (length varies with baffles installed)
   Included baffles: 3 baffles (2 short, 1 long) plus 2 caps (1 threaded, 1 muzzle exit)
   Material: Black PETG carbon fiber (PETG-CF)
-  Calibers: .177 to .357
+  Calibers: .177 to .25
   Threads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1
   Add-ons: long baffle $7 / short baffle $5 / threaded end cap $10
   Free shipping and lifetime warranty
