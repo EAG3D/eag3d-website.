@@ -159,6 +159,17 @@ body.theme-newyear .lights i:nth-child(4n+3){background:#c0c8d8;box-shadow:0 0 8
 body.theme-newyear .lights i:nth-child(4n){background:#ffb84d;box-shadow:0 0 8px #ffb84d}
 #musicBtn{position:fixed;left:14px;bottom:88px;z-index:110;background:rgba(20,22,26,.92);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer}
 #musicBtn:hover{border-color:var(--gold)}
+#presentBtn{position:fixed;right:14px;bottom:88px;z-index:110;background:rgba(20,22,26,.92);border:1px solid var(--gold);border-radius:999px;padding:9px 14px;font-size:20px;cursor:pointer;animation:presentBounce 1.8s infinite}
+@keyframes presentBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#presentPop{position:fixed;inset:0;z-index:130;display:none;place-items:center;background:rgba(0,0,0,.62);padding:18px}
+#presentPop.open{display:grid}
+.present-card{background:linear-gradient(160deg,#1d2a1e,#14161a 60%);border:2px solid var(--gold);border-radius:20px;max-width:380px;width:100%;padding:30px 24px;text-align:center;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.present-card .big{font-size:72px;line-height:1;animation:presentBounce 1.6s infinite}
+.present-card h2{font-size:34px;margin:12px 0 6px}
+.present-card p{color:var(--muted);margin:0 0 18px}
+.present-card .code{font-family:"Barlow Condensed";font-size:26px;letter-spacing:.14em;color:var(--gold2);border:1px dashed var(--gold);border-radius:10px;padding:8px;margin:0 0 18px}
+.present-close{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer}
+#discountLine{color:#7ee2a0;font-weight:700;font-size:14px;display:none}
 
 </style>
 </head>
@@ -284,6 +295,7 @@ body.theme-newyear .lights i:nth-child(4n){background:#ffb84d;box-shadow:0 0 8px
 <div class="drawer-head"><h2>Your Order</h2><button class="close" id="closeDrawer" style="position:static" aria-label="Close order">×</button></div>
 <div class="drawer-items" id="drawerItems"></div>
 <div class="drawer-foot">
+<div id="discountLine"></div>
 <div class="total"><span>Total</span><span id="orderTotal">$0</span></div>
 <p>Free shipping included. <b>Step 1:</b> send your order by text or email so we know your options. <b>Step 2:</b> pay the exact total with PayPal — it unlocks after step 1.</p>
 <a class="btn" id="smsLink" href="#">1 · Send order by text</a>
@@ -292,6 +304,16 @@ body.theme-newyear .lights i:nth-child(4n){background:#ffb84d;box-shadow:0 0 8px
 </div></aside>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <button id="musicBtn" type="button">🎄 Play Christmas music</button>
+<button id="presentBtn" type="button" aria-label="Open Christmas present">🎁</button>
+<div id="presentPop" role="dialog" aria-modal="true" aria-label="Christmas present offer">
+<div class="present-card">
+<button class="present-close" id="presentClose" aria-label="Close">×</button>
+<div class="big">🎁</div>
+<h2>Merry Christmas!</h2>
+<p>A present from EAG3D: <b style="color:var(--text)">50% off your order of $200 or more</b>. Claim it and the discount applies automatically in your order — no code to type at checkout.</p>
+<div class="code" id="presentCode" style="display:none">MERRY50</div>
+<button class="btn" id="presentClaim" type="button" style="width:100%">Claim 50% off</button>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
 const FALLBACK_PRODUCTS=[{"slug": "elite-monocore-moderator", "title": "Elite Monocore Moderator", "price": 50, "price_label": "", "category": "Moderators", "badge": "New", "featured": true, "hero": true, "image": "/media/elite-monocore-moderator.jpg", "image2": "/media/elite-monocore-moderator-disassembled.jpg", "hook": "Single baffle core, felt layer included.", "description": "Our newest moderator. A single monocore baffle section inside an X-groove outer tube, with a layer of felt included to wrap around the baffle section. Comes apart for cleaning, as shown in the second photo. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Material: Black PETG carbon fiber (PETG-CF)\nThreads: 1/2x20 UNF steel threads only\nCalibers: .177, .22, .25, .30 (up to .30 cal)\nDesign: monocore baffle section with X-groove outer tube\nFree shipping and lifetime warranty", "includes": "Elite Monocore Moderator\nLayer of felt to wrap around the baffle section", "options_type": "monocore", "sort": 1}, {"slug": "elite-modular-moderator", "title": "Elite Modular Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "Featured", "featured": true, "hero": false, "image": "/media/elite-modular-moderator.jpg", "image2": "", "hook": "Threaded baffles you can add or remove.", "description": "Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Material: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .357\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Modular Moderator", "options_type": "moderator", "sort": 2}, {"slug": "elite-hexagon-pattern-rifle-moderator", "title": "Elite Hexagon Pattern Rifle Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-rifle-moderator.jpg", "image2": "", "hook": "Solid-body hexagon pattern, sized for rifles.", "description": "Solid-body hexagon pattern moderator made for rifle-size airguns. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Material: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .357\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Hexagon Pattern Rifle Moderator", "options_type": "moderator", "sort": 3}, {"slug": "elite-hexagon-pattern-carbine-moderator", "title": "Elite Hexagon Pattern Carbine Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-carbine-moderator.jpg", "image2": "", "hook": "Solid-body hexagon pattern for carbines.", "description": "Solid-body hexagon pattern moderator, best suited to carbine-size airguns. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Material: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .357\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Hexagon Pattern Carbine Moderator", "options_type": "moderator", "sort": 4}, {"slug": "elite-hexagon-pattern-pistol-moderator", "title": "Elite Hexagon Pattern Pistol Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-pistol-moderator.jpg", "image2": "", "hook": "Solid-body hexagon pattern for pistols.", "description": "Solid-body hexagon pattern moderator made for airgun pistols. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Material: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .357\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Hexagon Pattern Pistol Moderator", "options_type": "moderator", "sort": 5}, {"slug": "elite-buster-kit", "title": "Elite Buster Kit", "price": 75, "price_label": "", "category": "Kits", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-buster-kit.jpg", "image2": "", "hook": "Moderator, tri-rail handguard and stock for the Pinty Buster.", "description": "The complete kit for the Pinty Buster: Elite Carbine Moderator, Elite Buster Tri-Rail Picatinny Handguard and Elite Buster Stock. Parts are also sold individually \u2014 text or email to ask. Optics, bipod and other accessories pictured are not included. Printed to order in black PETG carbon fiber (PETG-CF). Choose the caliber and thread for the included moderator.", "specs": "Fits: Pinty Buster\nMaterial: Black PETG carbon fiber (PETG-CF)\nModerator calibers: .177 to .357\nModerator threads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Carbine Moderator\nElite Buster Tri-Rail Picatinny Handguard\nElite Buster Stock", "options_type": "moderator", "sort": 6}, {"slug": "box-mag-cover-c88-air-14cc-plenum", "title": "Box Mag Cover for C88 Air 14cc Plenum", "price": 40, "price_label": "From $40", "category": "Accessories", "badge": "New", "featured": true, "hero": false, "image": "/media/box-mag-cover-overview.jpg", "image2": "/media/box-mag-cover-close-up.jpg", "hook": "Diamond plate, plain black or custom engraved.", "description": "Box mag cover made only for the 14cc plenum from C88 Air on the Barra 250z \u2014 it does not fit other plenums or rifles. Choose diamond plate, plain black, or custom engraved with your own design: text or email your photo and it gets turned into an SVG for the engraving. No hardware included \u2014 reuse your stock hardware. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fits: C88 Air 14cc plenum on Barra 250z only\nStyles: Diamond Plate $45 / Plain Black $40 / Custom Engraved $50\nMaterial: Black PETG carbon fiber (PETG-CF)\nHardware: none included \u2014 reuse stock hardware\nFree shipping and lifetime warranty", "includes": "Box Mag Cover in your chosen style", "options_type": "boxmag", "sort": 7}, {"slug": "skeletonized-ar-compatible-grip", "title": "Skeletonized AR Compatible Grip", "price": 30, "price_label": "", "category": "Accessories", "badge": "New", "featured": true, "hero": false, "image": "/media/skeletonized-ar-grip.jpg", "image2": "", "hook": "Lightweight skeletonized grip, AR-compatible.", "description": "Skeletonized AR-compatible grip, shown installed on a Barra 250z. No hardware included \u2014 reuse your stock hardware. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fit: AR-compatible\nMaterial: Black PETG carbon fiber (PETG-CF)\nHardware: none included \u2014 reuse stock hardware\nFree shipping and lifetime warranty", "includes": "Skeletonized AR Compatible Grip", "options_type": "none", "sort": 8}, {"slug": "elite-moderator-bic-lighter-case", "title": "Elite Moderator Bic Lighter Case", "price": 15, "price_label": "", "category": "Accessories", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-bic-lighter-case.jpg", "image2": "", "hook": "Hexagon moderator styling for a full-size Bic.", "description": "Case for a full-size Bic lighter, styled after our hexagon pattern moderators. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fits: full-size Bic lighter\nMaterial: Black PETG carbon fiber (PETG-CF)\nFree shipping and lifetime warranty", "includes": "Elite Moderator Bic Lighter Case", "options_type": "none", "sort": 9}];
@@ -403,7 +425,10 @@ function addCurrent(){
   closeModal();renderOrder();toast(p.title+" added to your order");openDrawer();
 }
 /* ---------- order drawer ---------- */
-function orderTotal(){return order.reduce((s,l)=>s+l.unit*l.qty,0);}
+function orderSubtotal(){return order.reduce((s,l)=>s+l.unit*l.qty,0);}
+let couponClaimed=false;try{couponClaimed=localStorage.getItem("eag3d_merry50")==="1";}catch(e){}
+function orderDiscount(){const sub=orderSubtotal();return (couponClaimed&&sub>=200)?sub*.5:0;}
+function orderTotal(){return orderSubtotal()-orderDiscount();}
 function orderText(){
   const linesOut=["Hi EAG3D! I'd like to order:",""];
   order.forEach(l=>{
@@ -411,6 +436,7 @@ function orderText(){
     l.options.forEach(o=>linesOut.push("  "+o));
     if(l.note)linesOut.push("  "+l.note);
   });
+  if(orderDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()),"Christmas coupon MERRY50 (50% off $200+): -"+money(orderDiscount()));
   linesOut.push("","Total: "+money(orderTotal())+" (free shipping included)","","Name:","Shipping address:");
   return linesOut.join("\n");
 }
@@ -418,6 +444,10 @@ function renderOrder(){
   const n=order.reduce((s,l)=>s+l.qty,0),total=orderTotal();
   $("#orderCount").textContent=n;
   $("#orderTotal").textContent=money(total);
+  const dl=$("#discountLine"),disc=orderDiscount(),sub=orderSubtotal();
+  if(disc>0){dl.style.display="block";dl.textContent="🎁 MERRY50 applied: -"+money(disc)+" (subtotal "+money(sub)+")";}
+  else if(couponClaimed&&sub>0&&sub<200){dl.style.display="block";dl.textContent="🎁 Add "+money(200-sub)+" more to unlock 50% off with MERRY50";}
+  else dl.style.display="none";
   $("#drawerItems").innerHTML=order.length?order.map((l,i)=>
     '<div class="line"><b>'+esc(l.title)+'</b>'
     +(l.options.length?'<div class="opts">'+l.options.map(esc).join("<br>")+'</div>':"")
@@ -506,7 +536,7 @@ render();renderOrder();loadFromGitHub();
 (function(){
   const now=new Date(),m=now.getMonth(),d=now.getDate();
   const theme=(m===11&&d<=25)?"christmas":((m===11&&d>=26)||(m===0&&d===1))?"newyear":null;
-  if(!theme){document.getElementById("lights").remove();document.getElementById("snowCanvas").remove();document.getElementById("musicBtn").remove();return;}
+  if(!theme){["lights","snowCanvas","musicBtn","presentBtn","presentPop"].forEach(id=>{const el=document.getElementById(id);if(el)el.remove();});return;}
   if(theme==="newyear")document.body.classList.add("theme-newyear");
   const lights=document.getElementById("lights");
   for(let i=0;i<60;i++)lights.appendChild(document.createElement("i"));
@@ -567,6 +597,27 @@ render();renderOrder();loadFromGitHub();
     if(playing){audio.resume();btn.textContent="🔇 Stop music";playLoop();}
     else{clearTimeout(timer);audio.suspend();btn.textContent=playLabel;}
   };
+  /* Christmas present coupon (through Dec 25) */
+  const pop=document.getElementById("presentPop"),pBtn=document.getElementById("presentBtn");
+  if(theme!=="christmas"){pop.remove();pBtn.remove();}
+  else{
+    const claimBtn=document.getElementById("presentClaim"),codeEl=document.getElementById("presentCode");
+    function refreshPresent(){
+      if(couponClaimed){codeEl.style.display="block";claimBtn.textContent="Applied — keep shopping 🎄";}
+    }
+    refreshPresent();
+    pBtn.onclick=()=>{pop.classList.add("open");};
+    document.getElementById("presentClose").onclick=()=>{pop.classList.remove("open");try{sessionStorage.setItem("eag3d_present_seen","1");}catch(e){}};
+    pop.addEventListener("click",e=>{if(e.target===pop)pop.classList.remove("open");});
+    claimBtn.onclick=()=>{
+      if(!couponClaimed){
+        couponClaimed=true;try{localStorage.setItem("eag3d_merry50","1");}catch(e){}
+        refreshPresent();renderOrder();toast("🎁 MERRY50 claimed — 50% off orders $200+");
+      }else pop.classList.remove("open");
+    };
+    let seen=false;try{seen=sessionStorage.getItem("eag3d_present_seen")==="1";}catch(e){}
+    if(!couponClaimed&&!seen)setTimeout(()=>pop.classList.add("open"),1400);
+  }
 })();
 </script>
 </body>
