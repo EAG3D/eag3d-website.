@@ -670,7 +670,7 @@ const CALIBERS=[".177",".22",".25",".30",".357"];
 const THREADS=["1/2x20 UNF (steel threads)","M14x1","M14x1.25","M18x1"];
 const BOXMAG_STYLES=[{name:"Diamond Plate",price:45},{name:"Plain Black",price:40},{name:"Custom Engraved",price:50}];
 let PRODUCTS=FALLBACK_PRODUCTS.slice();
-let order=[]; // {slug,title,options:[],unit,qty,note}
+let order=[];try{order=JSON.parse(localStorage.getItem("eag3d-cart")||"[]")}catch(e){order=[]}
 let orderSentFor=""; // cart signature the buyer has sent by text/email
 function cartSignature(){return order.map(l=>[l.slug,l.unit,l.qty,l.options.join("|"),l.note||""].join(":")).join(";");}
 const $=s=>document.querySelector(s);
@@ -833,8 +833,9 @@ function multiDiscount(){const units=[];order.forEach(l=>{if(l.slug==='engraving
 function orderDiscount(){const sub=orderSubtotal()-multiDiscount();
   const active=(couponClaimed&&!couponUsed)||(couponUsedSig&&cartSignature()===couponUsedSig);
   return (active&&sub>=200)?sub*.5:0;}
-function orderTotal(){return orderSubtotal()-multiDiscount()-orderDiscount();}
-function giftTier(){const t=orderSubtotal()-multiDiscount();return t>=150?"FREE custom engraving or Buster Grips":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
+function orderTotal(){return Math.max(0,orderSubtotal()-multiDiscount()-giftDiscount()-orderDiscount());}
+function giftTier(){const t=orderSubtotal()-multiDiscount();return t>=150?"FREE custom engraving or grips":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
+function giftDiscount(){const t=orderSubtotal()-multiDiscount();if(t<150)return 0;const cands=order.filter(l=>/grip/i.test(l.slug)||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.min.apply(null,cands.map(l=>l.unit));}
 function orderText(){
   const linesOut=["Hi EAG3D! I'd like to order:",""];
   order.forEach(l=>{
@@ -844,17 +845,19 @@ function orderText(){
   });
   if(multiDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()),"Multi-item discount: -"+money(multiDiscount()));
   if(orderDiscount()>0)linesOut.push("Coupon "+couponCode+" (50% off $200+): -"+money(orderDiscount()));
-  if(giftTier())linesOut.push("🎁 "+giftTier()+" (free gift unlocked)");
+  if(giftDiscount()>0)linesOut.push("🎁 Free gift discount: -"+money(giftDiscount()));
+  else if(giftTier())linesOut.push("🎁 "+giftTier()+" (free gift unlocked — add grips/engraving or lighter case ships free)");
   linesOut.push("","Total: "+money(orderTotal())+" (free shipping included)","","Name:","Shipping address:");
   return linesOut.join("\n");
 }
 function renderOrder(){
+  try{localStorage.setItem("eag3d-cart",JSON.stringify(order))}catch(e){}
   const n=order.reduce((s,l)=>s+l.qty,0),total=orderTotal();
   $("#orderCount").textContent=n;
   $("#orderTotal").textContent=money(total);
   const dl=$("#discountLine"),disc=orderDiscount(),sub=orderSubtotal();
   const md=multiDiscount();
-  if(md>0||disc>0){dl.style.display="block";dl.textContent=(md>0?"Multi-item discount: -"+money(md)+" ":"")+(disc>0?"🎁 "+couponCode+" applied: -"+money(disc):"")+" (subtotal "+money(sub)+")";}
+  if(md>0||disc>0){dl.style.display="block";dl.textContent=(giftDiscount()>0?"🎁 Free gift: -"+money(giftDiscount())+" ":"")+(md>0?"Multi-item discount: -"+money(md)+" ":"")+(disc>0?"🎁 "+couponCode+" applied: -"+money(disc):"")+" (subtotal "+money(sub)+")";}
   else if(couponClaimed&&sub>0&&sub<200){dl.style.display="block";dl.textContent="🎁 Add "+money(200-sub)+" more to unlock 50% off with "+couponCode;}
   else dl.style.display="none";
   $("#drawerItems").innerHTML=order.length?order.map((l,i)=>
@@ -1405,5 +1408,5 @@ var calc=$('#calculator .wrap');if(calc){var pb=document.createElement('button')
 var rf=$('#revSubmit');if(rf){var lab=document.createElement('label');lab.className='opt';lab.textContent='Photo (optional — or text it to us and we will add it)';var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.id='revPhoto';rf.parentNode.insertBefore(lab,rf);rf.parentNode.insertBefore(inp,rf)}
 })();
 </script>
-</body>
+<script>try{if(typeof renderOrder==="function")renderOrder()}catch(e){}</script></body>
 </html>
