@@ -6,7 +6,7 @@ category: "Accessories"
 badge: "New"
 featured: true
 hero: false
-image: "/media/custom-lithophane-4x6-v2.jpg"
+image: "/media/custom-lithophane-4x6-v3.jpg"
 image2: "/media/custom-lithophane-4x6-2-v2.jpg"
 hook: "Your photo, 3D printed — glows when backlit."
 description: "Send us your favorite photo and we will 3D print it as a 4x6 lithophane. Hold it up to a window or light and the image appears in stunning detail. Perfect for gifts, memorials, pets, and family photos."
