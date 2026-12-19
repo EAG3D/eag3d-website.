@@ -1,12 +1,22 @@
 ---
-title: "Elite Hexagon Pattern Pistol Moderator "
-price: $35.00
-description: This is a Hexagon Pattern Solid Body Airgun Moderator. Multiple
-  colors available shoot me a text or email for a list of all available colors.
-  Calibers from .177-.357 thread sizes are 1/2x20 UNF (steel threads) M14X1,
-  M14x1.25, M18X1. Free shipping and Lifetime Warranty. Deals to be had on
-  multiple items. Send me a text or email with your colors, caliber size, and
-  thread size when placing an order!
-image: /media/grok_1795255477063-1.png
+title: "Elite Hexagon Pattern Pistol Moderator"
+price: 35
+category: Moderators
+badge: none
 featured: false
+hero: false
+image: "/media/elite-pistol-moderator.jpg"
+hook: "Solid-body hexagon pattern for pistols."
+description: "Solid-body hexagon pattern moderator made for airgun pistols. Printed to order in black PETG carbon fiber (PETG-CF)."
+specs: |
+  Material: Black PETG carbon fiber (PETG-CF)
+  Calibers: .177 to .357
+  Threads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1
+  Free shipping and lifetime warranty
+includes: |
+  Elite Hexagon Pattern Pistol Moderator
+options_type: moderator
+sort: 5
 ---
+
+Solid-body hexagon pattern moderator made for airgun pistols. Printed to order in black PETG carbon fiber (PETG-CF).
