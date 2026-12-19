@@ -836,9 +836,9 @@ function orderDiscount(){const sub=orderSubtotal()-multiDiscount();
   const active=(couponClaimed&&!couponUsed)||(couponUsedSig&&cartSignature()===couponUsedSig);
   return (active&&sub>=200)?sub*.5:0;}
 function orderTotal(){return Math.max(0,orderSubtotal()-Math.max(multiDiscount(),modFreeDiscount())-giftDiscount()-orderDiscount());}
-function giftTier(){const t=orderSubtotal()-multiDiscount();return t>=150?"FREE custom engraving, Elite Buster Grips, or Skeletonized AR Grip":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
+function giftTier(){const t=orderSubtotal();return t>=150?"FREE custom engraving, Elite Buster Grips, or Skeletonized AR Grip":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
 function modFreeDiscount(){const units=dealUnits();units.sort((a,b)=>a-b);return units.length>=4?units[0]:0;}
-function giftDiscount(){const t=orderSubtotal()-multiDiscount();if(t<150)return 0;const cands=order.filter(l=>l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.min.apply(null,cands.map(l=>l.unit));}
+function giftDiscount(){const t=orderSubtotal();if(t<150)return 0;const cands=order.filter(l=>l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.min.apply(null,cands.map(l=>l.unit));}
 function orderText(){
   const linesOut=["Hi EAG3D! I'd like to order:",""];
   order.forEach(l=>{
