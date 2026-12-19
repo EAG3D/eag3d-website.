@@ -600,22 +600,31 @@ render();renderOrder();loadFromGitHub();
     })(0);
   }
   /* Jingle Bells (public domain), synthesized, low volume, off until tapped */
-  const NOTES={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33};
+  const NOTES={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
   const JINGLE=[["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
     ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],
     ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
     ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]];
   const AULD=[["C4",1],["F4",1.5],["F4",.5],["F4",1],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["F4",1],["F4",1],["A4",1],["C5",2],
     ["D5",1],["C5",1.5],["A4",.5],["F4",1],["G4",1],["A4",1],["F4",1],["D4",1],["D4",1],["C4",1],["F4",3]];
-  const MELODY=theme==="newyear"?AULD:JINGLE;
+  const WE_WISH=[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["B4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["A4",.5],["B4",.5],["A4",1],["G4",2]];
+  const DECK=[["C5",1],["A4",.5],["G4",.5],["F4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",2],["B4",1],["C5",1],["A4",.5],["G4",.5],["F4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",2]];
+  const TREE=[["C4",1],["F4",1.5],["F4",.5],["F4",1],["G4",1],["A4",1],["A4",1],["A4",1],["B4",1],["B4",1],["C5",1],["C5",1],["C5",1],["D5",1],["D5",1],["E5",1],["F5",2],["C5",1],["C5",1],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["G4",1],["F4",2]];
+  const SILENT=[["G4",1.5],["A4",.5],["G4",1],["E4",3],["G4",1.5],["A4",.5],["G4",1],["E4",3],["D5",2],["D5",1],["B4",3],["C5",2],["C5",1],["G4",3],["A4",2],["A4",1],["C5",1.5],["B4",.5],["A4",1],["G4",1.5],["A4",.5],["G4",1],["E4",3]];
+  const SONGS=theme==="newyear"?[{name:"Auld Lang Syne",notes:AULD}]
+    :[{name:"Jingle Bells",notes:JINGLE},{name:"We Wish You a Merry Christmas",notes:WE_WISH},
+      {name:"Deck the Halls",notes:DECK},{name:"O Christmas Tree",notes:TREE},{name:"Silent Night",notes:SILENT}];
+  let songIdx=0;
   let audio=null,playing=false,timer=null;
   const btn=document.getElementById("musicBtn");
   const playLabel=theme==="newyear"?"🎆 Play New Year music":"🎄 Play Christmas music";
   btn.textContent=playLabel;
   function playLoop(){
     if(!playing)return;
+    const song=SONGS[songIdx%SONGS.length];songIdx++;
+    btn.textContent="🔇 Stop music · "+song.name;
     const beat=.34;let t=audio.currentTime+.05;
-    for(const [n,d] of MELODY){
+    for(const [n,d] of song.notes){
       const o=audio.createOscillator(),g=audio.createGain();
       o.type="triangle";o.frequency.value=NOTES[n];
       g.gain.setValueAtTime(0,t);
@@ -629,7 +638,7 @@ render();renderOrder();loadFromGitHub();
   btn.onclick=()=>{
     if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
     playing=!playing;
-    if(playing){audio.resume();btn.textContent="🔇 Stop music";playLoop();}
+    if(playing){audio.resume();/* label set by playLoop with song name */playLoop();}
     else{clearTimeout(timer);audio.suspend();btn.textContent=playLabel;}
   };
   /* Christmas present coupon (through Dec 25) */
