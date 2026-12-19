@@ -1026,7 +1026,7 @@ render();renderOrder();loadFromGitHub();
     const goal=parseFloat((txt.match(/goal:\s*([\d.]+)/)||[])[1])||2000;
     const pct=Math.min(100,raised/goal*100);
     fill.style.width=pct+"%";
-    text.innerHTML="<span>$"+raised.toLocaleString(undefined,{maximumFractionDigits:2})+"</span> raised of $"+goal.toLocaleString()+" goal ("+pct.toFixed(0)+"%) — every order and donation counts";
+    text.innerHTML="<span>$"+raised.toLocaleString(undefined,{maximumFractionDigits:2})+"</span> raised of $"+goal.toLocaleString()+" goal ("+pct.toFixed(2)+"%) — every order and donation counts";
   }).catch(()=>{text.textContent="Goal: $2,000 — every order and donation counts";});
 })();
 /* ---------- Supporter wall ---------- */
