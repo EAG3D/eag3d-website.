@@ -143,10 +143,23 @@ select,input[type=number]{width:100%;background:var(--panel2);color:var(--text);
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.grid.shop{grid-template-columns:repeat(2,1fr)}.hero-grid,.two{grid-template-columns:1fr}.trust .wrap{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr}.modal-grid{grid-template-columns:1fr}.modal-photo img.main{height:340px}nav.links{display:none}.hero-photo img{height:400px}}
 @media(max-width:560px){.grid,.grid.shop{grid-template-columns:1fr}.card .ph{aspect-ratio:16/10}.hero{padding-top:28px}}
+
+/* Christmas overlay */
+#snowCanvas{position:fixed;inset:0;pointer-events:none;z-index:90}
+.lights{display:flex;justify-content:space-between;padding:2px 6px 0;overflow:hidden}
+.lights i{width:9px;height:9px;border-radius:50%;flex:none;animation:twinkle 1.6s infinite alternate}
+.lights i:nth-child(4n+1){background:#ff4d4d;box-shadow:0 0 8px #ff4d4d}
+.lights i:nth-child(4n+2){background:#ffd24d;box-shadow:0 0 8px #ffd24d;animation-delay:.4s}
+.lights i:nth-child(4n+3){background:#4dff88;box-shadow:0 0 8px #4dff88;animation-delay:.8s}
+.lights i:nth-child(4n){background:#4db8ff;box-shadow:0 0 8px #4db8ff;animation-delay:1.2s}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+#musicBtn{position:fixed;left:14px;bottom:88px;z-index:110;background:rgba(20,22,26,.92);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer}
+#musicBtn:hover{border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.lights i{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
+<header><div class="lights" id="lights" aria-hidden="true"></div><div class="wrap nav">
 <a class="logo" href="#top" aria-label="EAG3D home"><img src="/media/grok_1786308239597.jpg" alt="EAG3D eagle and crosshair logo"></a>
 <nav class="links"><a href="#featured">Featured</a><a href="#shop">Shop</a><a href="#custom">Custom</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 <button class="btn order-btn" id="openDrawer" style="margin-left:auto">Your Order<span class="count" id="orderCount">0</span></button>
@@ -273,6 +286,8 @@ select,input[type=number]{width:100%;background:var(--panel2);color:var(--text);
 <a class="btn ghost" id="mailLink" href="#">1 · Send order by email</a>
 <a class="btn ghost locked" id="paypalLink" href="https://www.paypal.me/BennyLo420" target="_blank" rel="noopener" aria-disabled="true">2 · Pay with PayPal (send order first)</a>
 </div></aside>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<button id="musicBtn" type="button">🎄 Play Christmas music</button>
 <div class="toast" id="toast"></div>
 <script>
 const FALLBACK_PRODUCTS=[{"slug": "elite-monocore-moderator", "title": "Elite Monocore Moderator", "price": 50, "price_label": "", "category": "Moderators", "badge": "New", "featured": true, "hero": true, "image": "/media/elite-monocore-moderator.jpg", "image2": "/media/elite-monocore-moderator-disassembled.jpg", "hook": "Single baffle core, felt layer included.", "description": "Our newest moderator. A single monocore baffle section inside an X-groove outer tube, with a layer of felt included to wrap around the baffle section. Comes apart for cleaning, as shown in the second photo. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Material: Black PETG carbon fiber (PETG-CF)\nThreads: 1/2x20 UNF steel threads only\nCalibers: .177, .22, .25, .30 (up to .30 cal)\nDesign: monocore baffle section with X-groove outer tube\nFree shipping and lifetime warranty", "includes": "Elite Monocore Moderator\nLayer of felt to wrap around the baffle section", "options_type": "monocore", "sort": 1}, {"slug": "elite-modular-moderator", "title": "Elite Modular Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "Featured", "featured": true, "hero": false, "image": "/media/elite-modular-moderator.jpg", "image2": "", "hook": "Threaded baffles you can add or remove.", "description": "Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Material: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .357\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Modular Moderator", "options_type": "moderator", "sort": 2}, {"slug": "elite-hexagon-pattern-rifle-moderator", "title": "Elite Hexagon Pattern Rifle Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-rifle-moderator.jpg", "image2": "", "hook": "Solid-body hexagon pattern, sized for rifles.", "description": "Solid-body hexagon pattern moderator made for rifle-size airguns. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Material: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .357\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Hexagon Pattern Rifle Moderator", "options_type": "moderator", "sort": 3}, {"slug": "elite-hexagon-pattern-carbine-moderator", "title": "Elite Hexagon Pattern Carbine Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-carbine-moderator.jpg", "image2": "", "hook": "Solid-body hexagon pattern for carbines.", "description": "Solid-body hexagon pattern moderator, best suited to carbine-size airguns. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Material: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .357\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Hexagon Pattern Carbine Moderator", "options_type": "moderator", "sort": 4}, {"slug": "elite-hexagon-pattern-pistol-moderator", "title": "Elite Hexagon Pattern Pistol Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-pistol-moderator.jpg", "image2": "", "hook": "Solid-body hexagon pattern for pistols.", "description": "Solid-body hexagon pattern moderator made for airgun pistols. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Material: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .357\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Hexagon Pattern Pistol Moderator", "options_type": "moderator", "sort": 5}, {"slug": "elite-buster-kit", "title": "Elite Buster Kit", "price": 75, "price_label": "", "category": "Kits", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-buster-kit.jpg", "image2": "", "hook": "Moderator, tri-rail handguard and stock for the Pinty Buster.", "description": "The complete kit for the Pinty Buster: Elite Carbine Moderator, Elite Buster Tri-Rail Picatinny Handguard and Elite Buster Stock. Parts are also sold individually \u2014 text or email to ask. Optics, bipod and other accessories pictured are not included. Printed to order in black PETG carbon fiber (PETG-CF). Choose the caliber and thread for the included moderator.", "specs": "Fits: Pinty Buster\nMaterial: Black PETG carbon fiber (PETG-CF)\nModerator calibers: .177 to .357\nModerator threads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Carbine Moderator\nElite Buster Tri-Rail Picatinny Handguard\nElite Buster Stock", "options_type": "moderator", "sort": 6}, {"slug": "box-mag-cover-c88-air-14cc-plenum", "title": "Box Mag Cover for C88 Air 14cc Plenum", "price": 40, "price_label": "From $40", "category": "Accessories", "badge": "New", "featured": true, "hero": false, "image": "/media/box-mag-cover-overview.jpg", "image2": "/media/box-mag-cover-close-up.jpg", "hook": "Diamond plate, plain black or custom engraved.", "description": "Box mag cover made only for the 14cc plenum from C88 Air on the Barra 250z \u2014 it does not fit other plenums or rifles. Choose diamond plate, plain black, or custom engraved with your own design: text or email your photo and it gets turned into an SVG for the engraving. No hardware included \u2014 reuse your stock hardware. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fits: C88 Air 14cc plenum on Barra 250z only\nStyles: Diamond Plate $45 / Plain Black $40 / Custom Engraved $50\nMaterial: Black PETG carbon fiber (PETG-CF)\nHardware: none included \u2014 reuse stock hardware\nFree shipping and lifetime warranty", "includes": "Box Mag Cover in your chosen style", "options_type": "boxmag", "sort": 7}, {"slug": "skeletonized-ar-compatible-grip", "title": "Skeletonized AR Compatible Grip", "price": 30, "price_label": "", "category": "Accessories", "badge": "New", "featured": true, "hero": false, "image": "/media/skeletonized-ar-grip.jpg", "image2": "", "hook": "Lightweight skeletonized grip, AR-compatible.", "description": "Skeletonized AR-compatible grip, shown installed on a Barra 250z. No hardware included \u2014 reuse your stock hardware. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fit: AR-compatible\nMaterial: Black PETG carbon fiber (PETG-CF)\nHardware: none included \u2014 reuse stock hardware\nFree shipping and lifetime warranty", "includes": "Skeletonized AR Compatible Grip", "options_type": "none", "sort": 8}, {"slug": "elite-moderator-bic-lighter-case", "title": "Elite Moderator Bic Lighter Case", "price": 15, "price_label": "", "category": "Accessories", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-bic-lighter-case.jpg", "image2": "", "hook": "Hexagon moderator styling for a full-size Bic.", "description": "Case for a full-size Bic lighter, styled after our hexagon pattern moderators. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fits: full-size Bic lighter\nMaterial: Black PETG carbon fiber (PETG-CF)\nFree shipping and lifetime warranty", "includes": "Elite Moderator Bic Lighter Case", "options_type": "none", "sort": 9}];
@@ -482,6 +497,58 @@ async function loadFromGitHub(){
   }catch(e){/* keep fallback */}
 }
 render();renderOrder();loadFromGitHub();
+
+/* ---------- Christmas overlay: lights, snow, jingle ---------- */
+(function(){
+  const lights=document.getElementById("lights");
+  for(let i=0;i<60;i++)lights.appendChild(document.createElement("i"));
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduced){
+    const cv=document.getElementById("snowCanvas"),ctx=cv.getContext("2d");
+    let W,H,flakes=[];
+    function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+      flakes=Array.from({length:Math.min(140,W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,drift:Math.random()*1.4-.7,ph:Math.random()*6.28}));}
+    size();addEventListener("resize",size);
+    (function snow(t){
+      ctx.clearRect(0,0,W,H);ctx.fillStyle="rgba(255,255,255,.85)";
+      for(const f of flakes){
+        f.y+=f.s;f.x+=f.drift+Math.sin(t/900+f.ph)*.35;
+        if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}
+        if(f.x>W+4)f.x=-4; if(f.x<-4)f.x=W+4;
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill();
+      }
+      requestAnimationFrame(snow);
+    })(0);
+  }
+  /* Jingle Bells (public domain), synthesized, low volume, off until tapped */
+  const NOTES={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25};
+  const MELODY=[["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
+    ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],
+    ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
+    ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]];
+  let audio=null,playing=false,timer=null;
+  const btn=document.getElementById("musicBtn");
+  function playLoop(){
+    if(!playing)return;
+    const beat=.34;let t=audio.currentTime+.05;
+    for(const [n,d] of MELODY){
+      const o=audio.createOscillator(),g=audio.createGain();
+      o.type="triangle";o.frequency.value=NOTES[n];
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(.055,t+.03);
+      g.gain.exponentialRampToValueAtTime(.001,t+beat*d*.95);
+      o.connect(g).connect(audio.destination);o.start(t);o.stop(t+beat*d);
+      t+=beat*d;
+    }
+    timer=setTimeout(playLoop,(t-audio.currentTime+1.2)*1000);
+  }
+  btn.onclick=()=>{
+    if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+    playing=!playing;
+    if(playing){audio.resume();btn.textContent="🔇 Stop Christmas music";playLoop();}
+    else{clearTimeout(timer);audio.suspend();btn.textContent="🎄 Play Christmas music";}
+  };
+})();
 </script>
 </body>
 </html>
