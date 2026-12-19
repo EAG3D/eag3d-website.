@@ -139,8 +139,8 @@ select,input[type=number]{width:100%;background:var(--panel2);color:var(--text);
 .total{display:flex;justify-content:space-between;font-size:19px;font-weight:700}
 .drawer-foot p{color:var(--muted);font-size:13px}
 .empty{color:var(--muted);text-align:center;padding:30px 0}
-.toast{position:fixed;top:78px;left:50%;transform:translate(-50%,-90px);background:var(--gold);color:#141310;font-weight:700;padding:12px 20px;border-radius:999px;z-index:120;transition:transform .25s;max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;top:78px;left:50%;transform:translate(-50%,-90px);opacity:0;visibility:hidden;pointer-events:none;background:var(--gold);color:#141310;font-weight:700;padding:12px 20px;border-radius:999px;z-index:120;transition:transform .25s,opacity .25s,visibility .25s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.grid.shop{grid-template-columns:repeat(2,1fr)}.hero-grid,.two{grid-template-columns:1fr}.trust .wrap{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr}.modal-grid{grid-template-columns:1fr}.modal-photo img.main{height:340px}nav.links{display:none}.hero-photo img{height:400px}}
 @media(max-width:560px){.grid,.grid.shop{grid-template-columns:1fr}.card .ph{aspect-ratio:16/10}.hero{padding-top:28px}}
 
@@ -170,13 +170,18 @@ body.theme-newyear .lights i:nth-child(4n){background:#ffb84d;box-shadow:0 0 8px
 .present-card .code{font-family:"Barlow Condensed";font-size:26px;letter-spacing:.14em;color:var(--gold2);border:1px dashed var(--gold);border-radius:10px;padding:8px;margin:0 0 18px}
 .present-close{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer}
 #discountLine{color:#7ee2a0;font-weight:700;font-size:14px;display:none}
+.calc{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end}
+.calc-result{background:var(--panel2);border:1px solid var(--gold);border-radius:14px;padding:14px 22px;text-align:center;min-width:170px}
+.calc-result .num{font-family:"Barlow Condensed";font-size:44px;line-height:1;color:var(--gold2)}
+.calc-result .unit{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em}
+@media(max-width:700px){.calc{grid-template-columns:1fr 1fr}.calc-result{grid-column:1/-1}}
 
 </style>
 </head>
 <body>
 <header><div class="lights" id="lights" aria-hidden="true"></div><div class="wrap nav">
 <a class="logo" href="#top" aria-label="EAG3D home"><img src="/media/grok_1786308239597.jpg" alt="EAG3D eagle and crosshair logo"></a>
-<nav class="links"><a href="#featured">Featured</a><a href="#shop">Shop</a><a href="#custom">Custom</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<nav class="links"><a href="#featured">Featured</a><a href="#shop">Shop</a><a href="#custom">Custom</a><a href="#calculator">Calculator</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 <button class="btn order-btn" id="openDrawer" style="margin-left:auto">Your Order<span class="count" id="orderCount">0</span></button>
 </div></header>
 
@@ -257,6 +262,19 @@ body.theme-newyear .lights i:nth-child(4n){background:#ffb84d;box-shadow:0 0 8px
 <p>Free shipping on every product. Orders are print to order — allow up to 1 week for completion — and ship the same week they are completed via USPS Ground Advantage with tracking.</p></div>
 <div class="panel"><h3>Lifetime warranty</h3>
 <p>Every EAG3D product is covered by our lifetime warranty. If a part fails in normal use, text or email us and we will make it right.</p></div>
+</div></section>
+
+<section id="calculator"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Know your power</div><h2>Ballistics Calculator</h2></div></div>
+<div class="panel">
+<p style="color:var(--muted);margin-top:0">Enter your pellet or slug weight and chronograph velocity to get muzzle energy in foot-pounds (FPE).</p>
+<div class="calc">
+<div><label class="opt" for="calcFps">Velocity (FPS)</label><input type="number" id="calcFps" min="0" step="1" value="900" inputmode="decimal"></div>
+<div><label class="opt" for="calcGr">Pellet weight (grains)</label><input type="number" id="calcGr" min="0" step="0.1" value="18.1" inputmode="decimal"></div>
+<div class="calc-result"><div class="num" id="calcFpe">—</div><div class="unit">FPE (FT-LBS)</div><div class="unit" id="calcJoules" style="letter-spacing:0;text-transform:none"></div></div>
+</div>
+<p style="color:var(--muted);font-size:13px;margin-bottom:0">Formula: FPE = (grains × FPS²) ÷ 450,240. Energy at the muzzle — downrange energy will be lower.</p>
+</div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -482,7 +500,7 @@ $("#closeDrawer").onclick=closeDrawer;
 $("#overlay").onclick=()=>{closeModal();closeDrawer();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDrawer();}});
 let toastTimer;
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.classList.remove("show");},2600);}
 /* ---------- load products from GitHub (Pages CMS source of truth) ---------- */
 function parseFrontmatter(text){
   const m=text.match(/^---\r?\n([\s\S]*?)\r?\n---/); if(!m)return null;
@@ -532,6 +550,19 @@ async function loadFromGitHub(){
 }
 render();renderOrder();loadFromGitHub();
 
+/* ---------- Ballistics calculator: FPS + grains -> FPE ---------- */
+(function(){
+  const fpsEl=document.getElementById("calcFps"),grEl=document.getElementById("calcGr");
+  const out=document.getElementById("calcFpe"),jOut=document.getElementById("calcJoules");
+  function calc(){
+    const fps=parseFloat(fpsEl.value),gr=parseFloat(grEl.value);
+    if(!(fps>0)||!(gr>0)){out.textContent="—";jOut.textContent="";return;}
+    const fpe=(gr*fps*fps)/450240;
+    out.textContent=fpe.toFixed(1);
+    jOut.textContent="≈ "+(fpe*1.35582).toFixed(1)+" joules";
+  }
+  fpsEl.addEventListener("input",calc);grEl.addEventListener("input",calc);calc();
+})();
 /* ---------- Seasonal overlay: Christmas, then New Year, then off ---------- */
 (function(){
   const now=new Date(),m=now.getMonth(),d=now.getDate();
