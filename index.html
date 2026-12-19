@@ -503,6 +503,12 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <div id="discountLine"></div>
 <div class="total"><span>Total</span><span id="orderTotal">$0</span></div>
 <p>Free shipping included. <b>Step 1:</b> send your order by text or email so we know your options. <b>Step 2:</b> pay the exact total with PayPal — it unlocks after step 1.</p>
+<label class="checkline" style="margin:0"><input type="checkbox" id="wallOptIn"> Put me on the supporter wall</label>
+<div id="wallFields" style="display:none">
+<input type="text" id="wallName" maxlength="40" placeholder="Your name for the wall" style="margin-bottom:8px">
+<input type="text" id="wallMsg" maxlength="100" placeholder="Message (100 characters or less, optional)">
+<label class="checkline"><input type="checkbox" id="wallAnon"> Post anonymously</label>
+</div>
 <a class="btn" id="smsLink" href="#">1 · Send order by text</a>
 <a class="btn ghost" id="mailLink" href="#">1 · Send order by email</a>
 <a class="btn ghost locked" id="paypalLink" href="https://www.paypal.me/BennyLo420" target="_blank" rel="noopener" aria-disabled="true">2 · Pay with PayPal (send order first)</a>
@@ -679,8 +685,19 @@ function renderOrder(){
 }
 function openDrawer(){$("#drawer").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";}
 function closeDrawer(){$("#drawer").classList.remove("open");if(!$("#modal").classList.contains("open")){$("#overlay").classList.remove("open");document.body.style.overflow="";}}
+document.getElementById("wallOptIn").addEventListener("change",e=>{document.getElementById("wallFields").style.display=e.target.checked?"block":"none";});
+let wallSubmittedSig="";
+function submitWallOrder(){
+  if(!document.getElementById("wallOptIn").checked)return;
+  const sig=cartSignature(); if(wallSubmittedSig===sig)return; wallSubmittedSig=sig;
+  const anon=document.getElementById("wallAnon").checked;
+  const name=document.getElementById("wallName").value.trim();
+  if(!anon&&!name)return;
+  fetch("/.netlify/functions/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,message:document.getElementById("wallMsg").value,anonymous:anon,amount:orderTotal(),kind:"order"})}).catch(()=>{});
+}
 function markOrderSent(){
   if(!order.length)return;
+  submitWallOrder();
   orderSentFor=cartSignature();
   if(orderDiscount()>0&&!couponUsed){
     couponUsed=true;couponUsedSig=orderSentFor;
