@@ -28,7 +28,17 @@ a{color:var(--gold2)}
 h1,h2,h3,.cond{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 header{position:sticky;top:0;z-index:50;background:rgba(13,14,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:18px;padding:10px 0}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+#menuBtn{background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:22px;line-height:1;padding:8px 12px;cursor:pointer;flex:none}
+#menuBtn:hover{border-color:var(--gold);color:var(--gold2)}
+#sideMenu{position:fixed;top:0;left:0;height:100dvh;width:min(300px,86vw);background:var(--panel);border-right:1px solid var(--line);z-index:100;transform:translateX(-105%);transition:transform .25s;overflow-y:auto;padding:20px 0 90px}
+#sideMenu.open{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.5)}
+#sideMenu .menu-head{display:flex;align-items:center;justify-content:space-between;padding:0 20px 14px;border-bottom:1px solid var(--line)}
+#sideMenu .menu-head b{font-family:"Barlow Condensed";font-size:24px;letter-spacing:.06em}
+#sideMenu .menu-head b span{color:var(--gold2)}
+#sideMenu h4{margin:20px 20px 6px;color:var(--gold2);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+#sideMenu a{display:block;padding:11px 20px;color:var(--text);text-decoration:none;font-weight:600;font-size:16px}
+#sideMenu a:hover,#sideMenu a:active{background:var(--panel2);color:var(--gold2)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
 .logo img{height:48px;width:auto;border-radius:8px}
 .logo b{font-family:"Barlow Condensed";font-size:28px;letter-spacing:.06em}
@@ -191,6 +201,7 @@ body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
 </head>
 <body>
 <header><div class="lights" id="lights" aria-hidden="true"></div><div class="wrap nav">
+<button id="menuBtn" type="button" aria-label="Open menu">☰</button>
 <a class="logo" href="#top" aria-label="EAG3D home"><img src="/media/grok_1786308239597.jpg" alt="EAG3D eagle and crosshair logo"></a>
 <nav class="links"><a href="#featured">Featured</a><a href="#shop">Shop</a><a href="#custom">Custom</a><a href="#calculator">Calculator</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 <button class="btn order-btn" id="openDrawer" style="margin-left:auto">Your Order<span class="count" id="orderCount">0</span></button>
@@ -318,6 +329,23 @@ body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
 </ul></div>
 </div></footer>
 
+<nav id="sideMenu" aria-label="Site menu">
+<div class="menu-head"><b>EAG<span>3D</span></b><button class="close" id="closeMenu" style="position:static" aria-label="Close menu">×</button></div>
+<h4>Shop</h4>
+<a href="#featured">⭐ New &amp; Featured</a>
+<a href="#shop" data-menu-cat="All">🛒 Shop All Parts</a>
+<a href="#shop" data-menu-cat="Moderators">🔇 Moderators</a>
+<a href="#shop" data-menu-cat="Kits">🧰 Kits</a>
+<a href="#shop" data-menu-cat="Accessories">🎯 Accessories</a>
+<h4>Tools &amp; Info</h4>
+<a href="#calculator">🎯 Ballistics Calculator</a>
+<a href="#custom">✒️ Custom Orders &amp; Engraving</a>
+<a href="#how">📦 How Ordering Works</a>
+<a href="#why">🦅 Why EAG3D</a>
+<a href="#shipping">🚚 Shipping &amp; Warranty</a>
+<a href="#faq">❓ FAQ</a>
+<a href="#contact">📞 Contact</a>
+</nav>
 <div class="overlay" id="overlay"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
 <aside class="drawer" id="drawer" aria-label="Your order">
@@ -517,10 +545,21 @@ $("#mailLink").addEventListener("click",markOrderSent);
 $("#paypalLink").addEventListener("click",e=>{
   if(!order.length||orderSentFor!==cartSignature()){e.preventDefault();toast("Send your order by text or email first — then PayPal unlocks.");}
 });
+function openMenu(){$("#sideMenu").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";}
+function closeMenu(){$("#sideMenu").classList.remove("open");if(!$("#drawer").classList.contains("open")&&!$("#modal").classList.contains("open")){$("#overlay").classList.remove("open");document.body.style.overflow="";}}
+$("#menuBtn").onclick=openMenu;
+$("#closeMenu").onclick=closeMenu;
+document.querySelectorAll("#sideMenu a").forEach(a=>a.addEventListener("click",()=>{
+  if(a.dataset.menuCat){
+    document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===a.dataset.menuCat));
+    renderShop(a.dataset.menuCat);
+  }
+  closeMenu();
+}));
 $("#openDrawer").onclick=openDrawer;
 $("#closeDrawer").onclick=closeDrawer;
-$("#overlay").onclick=()=>{closeModal();closeDrawer();};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDrawer();}});
+$("#overlay").onclick=()=>{closeModal();closeDrawer();closeMenu();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDrawer();closeMenu();}});
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.classList.remove("show");},2600);}
 /* ---------- load products from GitHub (Pages CMS source of truth) ---------- */
