@@ -877,7 +877,7 @@ function renderOrder(){
   document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{order.splice(+b.dataset.remove,1);renderOrder();});
   const gw=$("#giftBarWrap"),gt=orderSubtotal()-multiDiscount();
   if(gw){gw.style.display=order.length?"block":"none";const pct=Math.min(100,gt/150*100);$("#giftBar").style.width=pct+"%";
-  $("#giftMsg").textContent=gt>=150?"🎁 Free engraving, Elite Buster Grips, or Skeletonized AR Grip unlocked! Add one and it\u2019s free.":gt>=100?"🎁 Free Bic lighter case unlocked! Add "+money(150-gt)+" more for free engraving, Buster Grips, or Skeletonized AR Grip":"🎁 Add "+money(100-gt)+" more for a FREE Bic lighter case";}
+  $("#giftMsg").textContent=(modFreeDiscount()>0?"🎁 4th item FREE applied! ":"")+ (gt>=150?"🎁 Free engraving, Elite Buster Grips, or Skeletonized AR Grip unlocked! Add one and it\u2019s free.":gt>=100?"🎁 Free Bic lighter case unlocked! Add "+money(150-gt)+" more for free engraving, Buster Grips, or Skeletonized AR Grip":"🎁 Add "+money(100-gt)+" more for a FREE Bic lighter case");}
   const eu=$("#engraveUpsell");if(eu)eu.style.display=(order.length&&!order.find(l=>l.slug==="engraving-upsell"))?"block":"none";
   const text=encodeURIComponent(orderText());
   $("#smsLink").href="sms:"+PHONE+"?&body="+text;
