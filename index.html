@@ -1317,5 +1317,7 @@ fetch("/.netlify/functions/subscribe",{method:"POST",headers:{"Content-Type":"ap
 </script>
 <!-- deploy: off-white photos -->
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/guides/*"},"eagerness":"moderate"},{"where":{"href_matches":"/parts/*"},"eagerness":"moderate"}]}</script>
+<button id="toTop" aria-label="Back to top" title="Back to top" style="position:fixed;right:16px;bottom:16px;z-index:90;width:48px;height:48px;border-radius:50%;border:1px solid #d4af37;background:#111;color:#d4af37;font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 4px 14px rgba(0,0,0,.45)">↑</button>
+<script>(function(){var b=document.getElementById('toTop');function t(){var s=window.scrollY>600;b.style.opacity=s?'1':'0';b.style.pointerEvents=s?'auto':'none';}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script>
 </body>
 </html>
