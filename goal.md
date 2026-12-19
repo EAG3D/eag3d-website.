@@ -1,5 +1,5 @@
 ---
-raised: 0
+raised: 5
 goal: 2000
 ---
 
