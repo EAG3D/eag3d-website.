@@ -737,7 +737,7 @@ render();renderOrder();loadFromGitHub();
   const holidayDate={christmas:new Date(y,11,25),newyear:new Date(y+(m===11?1:0),0,1),
     valentine:new Date(y,1,14),patrick:new Date(y,2,17),easter:easter,
     july:new Date(y,6,4),halloween:new Date(y,9,31),thanksgiving:thanksgiving}[theme];
-  const couponStart=new Date(holidayDate);couponStart.setDate(holidayDate.getDate()-6);
+  const couponStart=new Date(holidayDate);couponStart.setDate(holidayDate.getDate()-(theme==="christmas"?7:6));
   const couponActive=today>=couponStart&&today<=holidayDate;
   const pop0=document.getElementById("presentPop"),pBtn0=document.getElementById("presentBtn");
   if(!couponActive){pop0.remove();pBtn0.remove();return;}
