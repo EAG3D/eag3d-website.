@@ -36,6 +36,7 @@ nav.links a:hover{color:var(--gold2)}
 .btn:hover{background:var(--gold2)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.locked{opacity:.45;cursor:not-allowed}
 .order-btn{position:relative;white-space:nowrap}
 .count{background:#141310;color:var(--gold2);border-radius:999px;padding:0 7px;font-size:12px;margin-left:4px}
 .hero{padding:44px 0 30px;background:radial-gradient(900px 420px at 80% 0%,#23201a 0%,var(--bg) 60%)}
@@ -263,10 +264,10 @@ select,input[type=number]{width:100%;background:var(--panel2);color:var(--text);
 <div class="drawer-items" id="drawerItems"></div>
 <div class="drawer-foot">
 <div class="total"><span>Total</span><span id="orderTotal">$0</span></div>
-<p>Free shipping included. Send your order by text or email first, wait for confirmation, then pay the exact total with PayPal.</p>
-<a class="btn" id="smsLink" href="#">Send order by text</a>
-<a class="btn ghost" id="mailLink" href="#">Send order by email</a>
-<a class="btn ghost" id="paypalLink" href="https://www.paypal.me/BennyLo420" target="_blank" rel="noopener">Pay with PayPal</a>
+<p>Free shipping included. <b>Step 1:</b> send your order by text or email so we know your options. <b>Step 2:</b> pay the exact total with PayPal — it unlocks after step 1.</p>
+<a class="btn" id="smsLink" href="#">1 · Send order by text</a>
+<a class="btn ghost" id="mailLink" href="#">1 · Send order by email</a>
+<a class="btn ghost locked" id="paypalLink" href="https://www.paypal.me/BennyLo420" target="_blank" rel="noopener" aria-disabled="true">2 · Pay with PayPal (send order first)</a>
 </div></aside>
 <div class="toast" id="toast"></div>
 <script>
@@ -277,6 +278,8 @@ const THREADS=["1/2x20 UNF (steel threads)","M14x1","M14x1.25","M18x1"];
 const BOXMAG_STYLES=[{name:"Diamond Plate",price:45},{name:"Plain Black",price:40},{name:"Custom Engraved",price:50}];
 let PRODUCTS=FALLBACK_PRODUCTS.slice();
 let order=[]; // {slug,title,options:[],unit,qty,note}
+let orderSentFor=""; // cart signature the buyer has sent by text/email
+function cartSignature(){return order.map(l=>[l.slug,l.unit,l.qty,l.options.join("|"),l.note||""].join(":")).join(";");}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+(Number.isInteger(n)?n:n.toFixed(2));
@@ -407,11 +410,20 @@ function renderOrder(){
   const text=encodeURIComponent(orderText());
   $("#smsLink").href="sms:"+PHONE+"?&body="+text;
   $("#mailLink").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("EAG3D order — "+money(total))+"&body="+text;
-  $("#paypalLink").href=total>0?PAYPAL+"/"+total:PAYPAL;
-  $("#paypalLink").textContent=total>0?"Pay "+money(total)+" with PayPal":"Pay with PayPal";
+  const sent=order.length>0&&orderSentFor===cartSignature();
+  const pp=$("#paypalLink");
+  pp.href=total>0?PAYPAL+"/"+total:PAYPAL;
+  pp.classList.toggle("locked",!sent);
+  pp.setAttribute("aria-disabled",sent?"false":"true");
+  pp.textContent=sent?("2 · Pay "+money(total)+" with PayPal"):"2 · Pay with PayPal (send order first)";
 }
 function openDrawer(){$("#drawer").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";}
 function closeDrawer(){$("#drawer").classList.remove("open");if(!$("#modal").classList.contains("open")){$("#overlay").classList.remove("open");document.body.style.overflow="";}}
+$("#smsLink").addEventListener("click",()=>{if(order.length){orderSentFor=cartSignature();setTimeout(renderOrder,300);}});
+$("#mailLink").addEventListener("click",()=>{if(order.length){orderSentFor=cartSignature();setTimeout(renderOrder,300);}});
+$("#paypalLink").addEventListener("click",e=>{
+  if(!order.length||orderSentFor!==cartSignature()){e.preventDefault();toast("Send your order by text or email first — then PayPal unlocks.");}
+});
 $("#openDrawer").onclick=openDrawer;
 $("#closeDrawer").onclick=closeDrawer;
 $("#overlay").onclick=()=>{closeModal();closeDrawer();};
