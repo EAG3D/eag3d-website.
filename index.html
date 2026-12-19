@@ -638,7 +638,14 @@ function openProduct(slug){try{fetch("/.netlify/functions/stats",{method:"POST",
     opts+='<div style="display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:end;margin-top:8px"><div><label class="opt" for="addCap">Additional threaded end caps — $10 each</label><select id="addCapThread">'+THREADS.map(c=>'<option>'+esc(c)+'</option>').join("")+'</select></div><input type="number" id="addCap" min="0" max="20" value="0"></div>';
     opts+='<p id="addonTotal" style="color:var(--muted);font-size:14px;margin-top:10px"></p>';
   }else if(p.options_type==="buster"){
-    opts+='<label class="opt" for="optCaliber">Caliber</label><select id="optCaliber"><option>.177</option><option>.22</option></select>';
+    opts+='<label class="opt" for="optBusterPart">Choose kit or individual part</label><select id="optBusterPart">'
+      +'<option value="Elite Buster Kit (full kit)" data-price="75">Full Kit — moderator, handguard, stock — $75 shipped</option>'
+      +'<option value="Elite Buster Stock" data-price="35">Buster Stock only — $35 shipped</option>'
+      +'<option value="Elite Buster Tri-Rail Picatinny Handguard" data-price="35">Buster Handguard only — $35 shipped</option>'
+      +'<option value="Elite Buster Grips" data-price="15">Buster Grips only — $15 shipped</option>'
+      +'<option value="Elite Carbine Moderator" data-price="35">Elite Carbine Moderator only — $35 shipped</option>'
+      +'</select>';
+    opts+='<label class="opt" for="optCaliber">Caliber (kit / moderator)</label><select id="optCaliber"><option>.177</option><option>.22</option></select>';
     opts+='<p style="color:var(--muted);font-size:14px;margin-top:10px">Threads: <b style="color:var(--text)">1/2x20</b> (the Buster only comes in .177 or .22 with 1/2x20 threads)</p>';
   }else if(p.options_type==="boxmag"){
     opts+='<label class="opt" for="optStyle">Style</label><select id="optStyle">'+BOXMAG_STYLES.map(s=>'<option value="'+esc(s.name)+'" data-price="'+s.price+'">'+esc(s.name)+' — '+money(s.price)+' shipped</option>').join("")+'</select>';
@@ -689,6 +696,8 @@ function openProduct(slug){try{fetch("/.netlify/functions/stats",{method:"POST",
     };
     addonIds.forEach(id=>document.getElementById(id).oninput=upd);upd();
   }
+  const bp=$("#optBusterPart");
+  if(bp){const syncB=()=>{$("#modalPrice").innerHTML=money(+bp.selectedOptions[0].dataset.price)+' <small>shipped · free shipping · lifetime warranty</small>';};bp.onchange=syncB;syncB();}
   const eng=$("#engraveAdd");
   if(eng)eng.onchange=()=>{$("#engraveFields").style.display=eng.checked?"block":"none";};
   $("#addBtn").onclick=addCurrent;
@@ -709,7 +718,11 @@ function addCurrent(){
     if(sh>0){options.push("Add-on: "+sh+"x short baffle — "+money(sh*5));unit+=sh*5;}
     if(cp>0){options.push("Add-on: "+cp+"x threaded end cap ("+$("#addCapThread").value+") — "+money(cp*10));unit+=cp*10;}
   }
-  else if(p.options_type==="buster"){options.push("Caliber: "+$("#optCaliber").value,"Thread: 1/2x20");}
+  else if(p.options_type==="buster"){
+    const bp=$("#optBusterPart");unit=+bp.selectedOptions[0].dataset.price;
+    options.push("Selection: "+bp.value);
+    if(bp.value.includes("Kit")||bp.value.includes("Moderator"))options.push("Caliber: "+$("#optCaliber").value,"Thread: 1/2x20");
+  }
   else if(p.options_type==="boxmag"){
     const s=BOXMAG_STYLES.find(x=>x.name===$("#optStyle").value)||BOXMAG_STYLES[0];
     unit=s.price;options.push("Style: "+s.name);
