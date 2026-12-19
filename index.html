@@ -369,7 +369,7 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <p>Want your own design engraved on a part? Send us your photo by text or email and we will turn it into an SVG for the engraving.</p>
 <ul style="margin-top:12px">
 <li>Custom engraved Box Mag Covers are $50 shipped.</li>
-<li>Custom engraving is available on any part for $10 — it is 3D printed right into the item during printing (image or text). Add it on any product, then text or email your image or wording.</li>
+<li>Custom engraving is available on moderators, the Bic lighter case, and the Box Mag Cover for $10 — it is 3D printed right into the item during printing (image or text). Add it on any product, then text or email your image or wording.</li>
 <li>Have a part idea or a fitment question? Text <a href="sms:+15743347562">(574) 334-7562</a> or email <a href="mailto:eliteairgunneryt@protonmail.com">eliteairgunneryt@protonmail.com</a>.</li>
 </ul></div>
 </div></section>
@@ -471,6 +471,17 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 
 
 
+<section id="custom-orders"><div class="wrap">
+<div class="panel" style="text-align:center;padding:34px 22px">
+<div class="kicker">Custom orders available</div>
+<h2 style="margin:8px 0">Not seeing something you need?<br>Send me a text or email for custom orders!</h2>
+<p style="color:var(--muted);max-width:640px;margin:10px auto 18px">Have a part idea, a different fitment, or something one-of-a-kind in mind? Custom orders are available — text or email for questions, pricing, and more.</p>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+<a class="btn" href="sms:+15743347562">📱 Text (574) 334-7562</a>
+<a class="btn ghost" href="mailto:eliteairgunneryt@protonmail.com">✉️ Email eliteairgunneryt@protonmail.com</a>
+</div>
+</div>
+</div></section>
 <section id="reviews"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Customer reviews</div><h2>What Shooters Say</h2></div><p id="reviewSummary" style="color:var(--muted)"></p></div>
 <div class="wall" id="reviewList"><p style="color:var(--muted)">No reviews yet — be the first!</p></div>
@@ -496,7 +507,7 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <details><summary>How long until my order ships?</summary><p>Everything is print to order. Allow up to 1 week for completion; orders ship the same week they are completed, via USPS Ground Advantage with tracking. Shipping is free.</p></details>
 <details><summary>Does the Box Mag Cover fit my rifle?</summary><p>It fits only the 14cc plenum from C88 Air on the Barra 250z. It does not fit other plenums or rifles. No hardware is included — reuse your stock hardware.</p></details>
 <details><summary>Is hardware included with the grip or box mag cover?</summary><p>No hardware is included with the Skeletonized AR Compatible Grip or the Box Mag Cover. Your stock hardware is reused.</p></details>
-<details><summary>How does custom engraving work?</summary><p>Choose Custom Engraved on the Box Mag Cover ($50 shipped), then text or email us your photo. We turn it into an SVG and engrave your design. Custom engraving is also available on any other part for $10, printed right into the item during printing — add it in the product options and text/email your image or text.</p></details>
+<details><summary>How does custom engraving work?</summary><p>Choose Custom Engraved on the Box Mag Cover ($50 shipped), then text or email us your photo. We turn it into an SVG and engrave your design. Custom engraving is also available on any other part for $10, printed right into the item during printing — add it in the product options on moderators, the lighter case, or the mag cover.</p></details>
 <details><summary>What does the lifetime warranty cover?</summary><p>Every product we sell, for life. If a part fails in normal use, contact us by text or email and we will make it right.</p></details>
 </div></section>
 </main>
@@ -534,6 +545,7 @@ table.traj td:first-child,table.traj th:first-child{text-align:left}
 <a href="#how">📦 How Ordering Works</a>
 <a href="#why">🦅 Why EAG3D</a>
 <a href="#shipping">🚚 Shipping &amp; Warranty</a>
+<a href="#custom-orders">🛠️ Custom Orders</a>
 <a href="#reviews">⭐ Reviews</a>
 <a href="#faq">❓ FAQ</a>
 <a href="#donate">❤️ Donate to Our Cause</a>
@@ -663,8 +675,8 @@ function openProduct(slug){try{fetch("/.netlify/functions/stats",{method:"POST",
     +(lines(p.specs).length?'<h4>Specs</h4><ul>'+lines(p.specs).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>':"")
     +(lines(p.includes).length?'<h4>What\'s included</h4><ul>'+lines(p.includes).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>':"")
     +opts
-    +'<label class="checkline"><input type="checkbox" id="engraveAdd"> Add custom engraving (image or text, printed into the part) — +$10</label>'
-    +'<div id="engraveFields" style="display:none"><input type="text" id="engraveText" maxlength="60" placeholder="Engraving text (or write: image — I will text/email it)"></div>'
+    +((p.category==="Moderators"||p.slug==="elite-moderator-bic-lighter-case"||p.slug==="box-mag-cover-c88-air-14cc-plenum")?'<label class="checkline"><input type="checkbox" id="engraveAdd"> Add custom engraving (image or text, printed into the part) — +$10</label>'
+    +'<div id="engraveFields" style="display:none"><input type="text" id="engraveText" maxlength="60" placeholder="Engraving text (or write: image — I will text/email it)"></div>':"")
     +'<div class="qty-row"><div><label class="opt" for="qty">Qty</label><input type="number" id="qty" min="1" max="99" value="1"></div>'
     +'<button class="btn" id="addBtn">Add to order</button></div>'
     +'<p style="color:var(--muted);font-size:13px;margin-top:12px">Black PETG carbon fiber (PETG-CF). Print to order — allow up to 1 week. Ships same week completed, USPS Ground Advantage with tracking.</p>'
