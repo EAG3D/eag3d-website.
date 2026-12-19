@@ -834,7 +834,7 @@ function multiDiscount(){const units=[];order.forEach(l=>{if(l.slug==='engraving
 function orderDiscount(){const sub=orderSubtotal()-multiDiscount();
   const active=(couponClaimed&&!couponUsed)||(couponUsedSig&&cartSignature()===couponUsedSig);
   return (active&&sub>=200)?sub*.5:0;}
-function orderTotal(){return Math.max(0,orderSubtotal()-multiDiscount()-giftDiscount()-modFreeDiscount()-orderDiscount());}
+function orderTotal(){return Math.max(0,orderSubtotal()-Math.max(multiDiscount(),modFreeDiscount())-giftDiscount()-orderDiscount());}
 function giftTier(){const t=orderSubtotal()-multiDiscount();return t>=150?"FREE custom engraving, Elite Buster Grips, or Skeletonized AR Grip":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
 function modFreeDiscount(){const units=[];order.forEach(l=>{if(l.slug!=="engraving-upsell")for(let i=0;i<l.qty;i++)units.push(l.unit)});units.sort((a,b)=>a-b);const free=Math.floor(units.length/4);return units.slice(0,free).reduce((s,u)=>s+u,0);}
 function giftDiscount(){const t=orderSubtotal()-multiDiscount();if(t<150)return 0;const cands=order.filter(l=>l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.min.apply(null,cands.map(l=>l.unit));}
@@ -845,7 +845,7 @@ function orderText(){
     l.options.forEach(o=>linesOut.push("  "+o));
     if(l.note)linesOut.push("  "+l.note);
   });
-  if(multiDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()),"Multi-item discount: -"+money(multiDiscount()));
+  if(multiDiscount()>modFreeDiscount())linesOut.push("","Subtotal: "+money(orderSubtotal()),"Multi-item discount: -"+money(multiDiscount()));else if(modFreeDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()));
   if(orderDiscount()>0)linesOut.push("Coupon "+couponCode+" (50% off $200+): -"+money(orderDiscount()));
   if(modFreeDiscount()>0)linesOut.push("🔇 Buy any 3, get 4th free (equal/lesser value): -"+money(modFreeDiscount()));
   if(giftDiscount()>0)linesOut.push("🎁 Free gift discount: -"+money(giftDiscount()));
@@ -860,7 +860,7 @@ function renderOrder(){
   $("#orderTotal").textContent=money(total);
   const dl=$("#discountLine"),disc=orderDiscount(),sub=orderSubtotal();
   const md=multiDiscount();
-  if(md>0||disc>0){dl.style.display="block";dl.textContent=(modFreeDiscount()>0?"🎁 4th item FREE: -"+money(modFreeDiscount())+" ":"")+(giftDiscount()>0?"🎁 Free gift: -"+money(giftDiscount())+" ":"")+(md>0?"Multi-item discount: -"+money(md)+" ":"")+(disc>0?"🎁 "+couponCode+" applied: -"+money(disc):"")+" (subtotal "+money(sub)+")";}
+  if(md>0||disc>0){dl.style.display="block";dl.textContent=(modFreeDiscount()>=md&&modFreeDiscount()>0?"🎁 4th item FREE: -"+money(modFreeDiscount())+" ":"")+(giftDiscount()>0?"🎁 Free gift: -"+money(giftDiscount())+" ":"")+(md>modFreeDiscount()?"Multi-item discount: -"+money(md)+" ":"")+(disc>0?"🎁 "+couponCode+" applied: -"+money(disc):"")+" (subtotal "+money(sub)+")";}
   else if(couponClaimed&&sub>0&&sub<200){dl.style.display="block";dl.textContent="🎁 Add "+money(200-sub)+" more to unlock 50% off with "+couponCode;}
   else dl.style.display="none";
   $("#drawerItems").innerHTML=order.length?order.map((l,i)=>
