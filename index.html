@@ -455,8 +455,10 @@ function addCurrent(){
 }
 /* ---------- order drawer ---------- */
 function orderSubtotal(){return order.reduce((s,l)=>s+l.unit*l.qty,0);}
-let couponClaimed=false,couponCode="MERRY50";
-function orderDiscount(){const sub=orderSubtotal();return (couponClaimed&&sub>=200)?sub*.5:0;}
+let couponClaimed=false,couponCode="MERRY50",couponUsed=false,couponUsedSig="";
+function orderDiscount(){const sub=orderSubtotal();
+  const active=(couponClaimed&&!couponUsed)||(couponUsedSig&&cartSignature()===couponUsedSig);
+  return (active&&sub>=200)?sub*.5:0;}
 function orderTotal(){return orderSubtotal()-orderDiscount();}
 function orderText(){
   const linesOut=["Hi EAG3D! I'd like to order:",""];
@@ -501,8 +503,17 @@ function renderOrder(){
 }
 function openDrawer(){$("#drawer").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";}
 function closeDrawer(){$("#drawer").classList.remove("open");if(!$("#modal").classList.contains("open")){$("#overlay").classList.remove("open");document.body.style.overflow="";}}
-$("#smsLink").addEventListener("click",()=>{if(order.length){orderSentFor=cartSignature();setTimeout(renderOrder,300);}});
-$("#mailLink").addEventListener("click",()=>{if(order.length){orderSentFor=cartSignature();setTimeout(renderOrder,300);}});
+function markOrderSent(){
+  if(!order.length)return;
+  orderSentFor=cartSignature();
+  if(orderDiscount()>0&&!couponUsed){
+    couponUsed=true;couponUsedSig=orderSentFor;
+    try{localStorage.setItem("eag3d_coupon_used_"+couponCode,couponUsedSig);}catch(e){}
+  }
+  setTimeout(renderOrder,300);
+}
+$("#smsLink").addEventListener("click",markOrderSent);
+$("#mailLink").addEventListener("click",markOrderSent);
 $("#paypalLink").addEventListener("click",e=>{
   if(!order.length||orderSentFor!==cartSignature()){e.preventDefault();toast("Send your order by text or email first — then PayPal unlocks.");}
 });
@@ -722,27 +733,43 @@ render();renderOrder();loadFromGitHub();
   };
   const cp=COUPONS[theme];
   couponCode=cp.code;
-  try{couponClaimed=localStorage.getItem("eag3d_coupon_"+cp.code)==="1"||(cp.code==="MERRY50"&&localStorage.getItem("eag3d_merry50")==="1");}catch(e){}
+  /* coupon active for the 7-day span ending on the holiday itself */
+  const holidayDate={christmas:new Date(y,11,25),newyear:new Date(y+(m===11?1:0),0,1),
+    valentine:new Date(y,1,14),patrick:new Date(y,2,17),easter:easter,
+    july:new Date(y,6,4),halloween:new Date(y,9,31),thanksgiving:thanksgiving}[theme];
+  const couponStart=new Date(holidayDate);couponStart.setDate(holidayDate.getDate()-6);
+  const couponActive=today>=couponStart&&today<=holidayDate;
+  const pop0=document.getElementById("presentPop"),pBtn0=document.getElementById("presentBtn");
+  if(!couponActive){pop0.remove();pBtn0.remove();return;}
+  try{
+    couponClaimed=localStorage.getItem("eag3d_coupon_"+cp.code)==="1"||(cp.code==="MERRY50"&&localStorage.getItem("eag3d_merry50")==="1");
+    couponUsedSig=localStorage.getItem("eag3d_coupon_used_"+cp.code)||"";
+    couponUsed=!!couponUsedSig;
+  }catch(e){}
   const pop=document.getElementById("presentPop"),pBtn=document.getElementById("presentBtn");
   pBtn.textContent=cp.emoji;pBtn.setAttribute("aria-label","Open "+cp.title+" present");
   pop.querySelector(".big").textContent=cp.emoji;
   pop.querySelector("h2").textContent=cp.title;
-  pop.querySelector("p").innerHTML=cp.from+': <b style="color:var(--text)">50% off your order of $200 or more</b>. Claim it and the discount applies automatically in your order — no code to type at checkout.';
+  pop.querySelector("p").innerHTML=cp.from+': <b style="color:var(--text)">50% off your order of $200 or more</b>. Claim it and the discount applies automatically in your order — no code to type at checkout. One use per customer, this week only.';
   const claimBtn=document.getElementById("presentClaim"),codeEl=document.getElementById("presentCode");
   codeEl.textContent=cp.code;
-  function refreshPresent(){if(couponClaimed){codeEl.style.display="block";claimBtn.textContent="Applied — keep shopping "+cp.emoji;}}
+  function refreshPresent(){
+    if(couponUsed){codeEl.style.display="block";claimBtn.textContent="Already used — thanks for ordering!";}
+    else if(couponClaimed){codeEl.style.display="block";claimBtn.textContent="Applied — keep shopping "+cp.emoji;}
+  }
   refreshPresent();renderOrder();
   pBtn.onclick=()=>{pop.classList.add("open");};
   document.getElementById("presentClose").onclick=()=>{pop.classList.remove("open");try{sessionStorage.setItem("eag3d_present_seen_"+cp.code,"1");}catch(e){}};
   pop.addEventListener("click",e=>{if(e.target===pop)pop.classList.remove("open");});
   claimBtn.onclick=()=>{
-    if(!couponClaimed){
+    if(couponUsed){pop.classList.remove("open");}
+    else if(!couponClaimed){
       couponClaimed=true;try{localStorage.setItem("eag3d_coupon_"+cp.code,"1");}catch(e){}
       refreshPresent();renderOrder();toast(cp.emoji+" "+cp.code+" claimed — 50% off orders $200+");
     }else pop.classList.remove("open");
   };
   let seen=false;try{seen=sessionStorage.getItem("eag3d_present_seen_"+cp.code)==="1";}catch(e){}
-  if(!couponClaimed&&!seen)setTimeout(()=>pop.classList.add("open"),1400);
+  if(!couponClaimed&&!couponUsed&&!seen)setTimeout(()=>pop.classList.add("open"),1400);
 })();
 </script>
 </body>
