@@ -1224,9 +1224,32 @@ document.addEventListener('click',function(e){var m=document.getElementById('qty
 var rf=$('#revSubmit');if(rf){var lab=document.createElement('label');lab.className='opt';lab.textContent='Photo (optional — or text it to us and we will add it)';var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.id='revPhoto';rf.parentNode.insertBefore(lab,rf);rf.parentNode.insertBefore(inp,rf)}
 })();
 </script>
-<script>try{if(typeof renderOrder==="function")renderOrder()}catch(e){}</script><script>(function(){var c=new URLSearchParams(location.search).get('cat');if(c){var b=document.querySelector('.filter[data-filter="'+c+'"]');if(b)b.click();}})();</script><script>/* present/music robust handlers */
-(function(){function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
-ready(function(){var p=document.getElementById('presentBtn'),pop=document.getElementById('presentPop');
-if(p&&pop){p.style.zIndex=140;p.style.pointerEvents='auto';p.addEventListener('click',function(){pop.classList.add('open')});}
-var m=document.getElementById('musicBtn');if(m){m.style.zIndex=140;m.style.pointerEvents='auto';}})})();
+<script>try{if(typeof renderOrder==="function")renderOrder()}catch(e){}</script><script>(function(){var c=new URLSearchParams(location.search).get('cat');if(c){var b=document.querySelector('.filter[data-filter="'+c+'"]');if(b)b.click();}})();</script><script>/* present/music permanent fix v2 */
+(function(){
+var pop=document.getElementById('presentPop'),pBtn=document.getElementById('presentBtn'),mBtn=document.getElementById('musicBtn');
+if(pop){pop.style.zIndex=200;
+ var close=function(){pop.classList.remove('open');pop.style.display='none';};
+ var open=function(){pop.style.display='grid';pop.classList.add('open');};
+ if(pBtn)pBtn.addEventListener('click',function(e){e.preventDefault();open();},true);
+ var c=document.getElementById('presentClose');if(c)c.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();close();},true);
+ pop.addEventListener('click',function(e){if(e.target===pop)close();},true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ var claim=document.getElementById('presentClaim');
+ if(claim)claim.addEventListener('click',function(){setTimeout(close,600);},true);
+}
+if(mBtn){var ctx=null,playing=false,timer=null,idx=0;
+ var songs=[[[659,1],[659,1],[659,2],[659,1],[659,1],[659,2],[659,1],[784,1],[523,1.5],[587,.5],[659,4]],[[784,1],[1047,1],[1047,.5],[1175,.5],[1047,.5],[988,.5],[880,2]],[[1047,1],[880,.5],[784,.5],[698,1],[784,1],[880,1],[988,1],[1047,2]]];
+ function loop(){if(!playing)return;var s=songs[idx++%songs.length],t=ctx.currentTime+.05,beat=.34;
+  s.forEach(function(n){var o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=n[0];
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+beat*n[1]*.95);
+   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+beat*n[1]);t+=beat*n[1];});
+  timer=setTimeout(loop,(t-ctx.currentTime+1)*1000);}
+ mBtn.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();
+  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+  playing=!playing;
+  if(playing){ctx.resume();mBtn.textContent='🔇 Stop Christmas music';loop();}
+  else{clearTimeout(timer);ctx.suspend();mBtn.textContent='🎄 Play Christmas music';}
+ },true);
+}
+})();
 </script></body></html>
