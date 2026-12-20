@@ -5,7 +5,7 @@ category: Kits
 badge: none
 featured: false
 hero: false
-image: "/media/elite-buster-kit.jpg"
+image: "/media/elite-buster-kit-v3.jpg"
 hook: "Moderator, tri-rail handguard and stock for the Pinty Buster."
 description: "The complete kit for the Pinty Buster: Elite Carbine Moderator, Elite Buster Tri-Rail Picatinny Handguard and Elite Buster Stock, including the hardware needed to install the stock. Parts are also sold individually \u2014 text or email to ask. Optics, bipod and other accessories pictured are not included. Printed to order in black PETG carbon fiber (PETG-CF). Choose the caliber and thread for the included moderator."
 specs: |

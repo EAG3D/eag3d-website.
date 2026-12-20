@@ -5,7 +5,7 @@ category: Moderators
 badge: none
 featured: false
 hero: false
-image: "/media/elite-carbine-moderator.jpg"
+image: "/media/elite-carbine-moderator-v3.jpg"
 hook: "Solid-body hexagon pattern for carbines."
 description: "Solid-body hexagon pattern moderator, best suited to carbine-size airguns. Printed to order in black PETG carbon fiber (PETG-CF)."
 specs: |

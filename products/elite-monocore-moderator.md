@@ -5,8 +5,8 @@ category: Moderators
 badge: New
 featured: true
 hero: true
-image: "/media/elite-monocore-moderator.jpg"
-image2: "/media/elite-monocore-moderator-disassembled.jpg"
+image: "/media/elite-monocore-moderator-v3.jpg"
+image2: "/media/elite-monocore-moderator-disassembled-v3.jpg"
 hook: "Single baffle core, felt layer included."
 description: "Our newest moderator. A single monocore baffle section inside an X-groove outer tube, with a layer of felt included to wrap around the baffle section. Comes apart for cleaning, as shown in the second photo. Printed to order in black PETG carbon fiber (PETG-CF)."
 specs: |

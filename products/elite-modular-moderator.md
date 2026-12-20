@@ -5,7 +5,7 @@ category: Moderators
 badge: Featured
 featured: true
 hero: false
-image: "/media/elite-modular-moderator.jpg"
+image: "/media/elite-modular-moderator-v3.jpg"
 hook: "Threaded baffles you can add or remove."
 description: "Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Add extra long baffles ($7 each), short baffles ($5 each), or additional threaded end caps in other thread sizes ($10 each) below. Printed to order in black PETG carbon fiber (PETG-CF)."
 specs: |

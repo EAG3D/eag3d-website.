@@ -5,7 +5,7 @@ category: Moderators
 badge: none
 featured: false
 hero: false
-image: "/media/elite-pistol-moderator.jpg"
+image: "/media/elite-pistol-moderator-v3.jpg"
 hook: "Solid-body hexagon pattern for pistols."
 description: "Solid-body hexagon pattern moderator made for airgun pistols. Printed to order in black PETG carbon fiber (PETG-CF)."
 specs: |

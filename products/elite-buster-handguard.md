@@ -5,7 +5,7 @@ category: Accessories
 badge: New
 featured: false
 hero: false
-image: "/media/elite-buster-handguard-v2.jpg"
+image: "/media/elite-buster-handguard-v3.jpg"
 hook: "Tri-rail Picatinny handguard for the Pinty Buster."
 description: "Tri-rail Picatinny handguard for the Pinty Buster, shown installed in the Elite Buster Kit photo. Printed to order in black PETG carbon fiber (PETG-CF)."
 specs: |

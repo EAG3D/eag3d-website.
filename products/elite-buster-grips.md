@@ -5,7 +5,7 @@ category: Accessories
 badge: New
 featured: false
 hero: false
-image: "/media/elite-buster-grips.jpg"
+image: "/media/elite-buster-grips-v3.jpg"
 hook: "Replacement grips for the Pinty Buster."
 description: "Grips for the Pinty Buster, shown installed in the Elite Buster Kit photo. Printed to order in black PETG carbon fiber (PETG-CF)."
 specs: |
