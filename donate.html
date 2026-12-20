@@ -265,7 +265,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .tabbar a{flex:none;color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .tabbar a:hover{color:var(--gold2);border-color:var(--gold)}
 .tabbar a.active{background:var(--gold);color:#141310;border-color:var(--gold)}
-</style></head><body>
+</style></head><body><script>window.__eagSrc=function(){try{var u=new URLSearchParams(location.search).get('utm_source');if(u){u=u.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,60);if(u){sessionStorage.setItem('eag3d-src',u);return u;}}var s=sessionStorage.getItem('eag3d-src');if(s)return s;if(document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!=='eag3d.com'&&!h.endsWith('.netlify.app')){var m={'google.com':'google','youtube.com':'youtube','youtu.be':'youtube','facebook.com':'facebook','m.facebook.com':'facebook','instagram.com':'instagram','tiktok.com':'tiktok','pinterest.com':'pinterest','reddit.com':'reddit','bing.com':'bing'};s=m[h]||h;sessionStorage.setItem('eag3d-src',s);return s;}}}catch(e){}return 'direct';};</script>
 <a href="/shop.html" style="position:absolute;left:-9999px;top:0;background:#c9a227;color:#141414;padding:10px 16px;z-index:200" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">Skip to shop</a>
 <header><div class="lights" id="lights" aria-hidden="true"></div><div class="wrap nav">
 <button id="menuBtn" type="button" aria-label="Open menu">☰</button>
@@ -443,7 +443,7 @@ document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{
 /* ---------- product modal ---------- */
 let current=null;
 function lines(s){return String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);}
-function openProduct(slug){try{fetch("/.netlify/functions/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"product",slug:slug})});}catch(e){}
+function openProduct(slug){try{fetch("/.netlify/functions/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"product",slug:slug,source:window.__eagSrc()})});}catch(e){}
   const p=PRODUCTS.find(x=>x.slug===slug); if(!p)return; current=p;
   const imgs=[p.image,p.image2].filter(Boolean);
   let opts="";
@@ -784,7 +784,7 @@ render();renderOrder();loadFromGitHub();
   });
 })();
 /* ---------- Analytics (counts only, no personal data) ---------- */
-(function(){try{fetch("/.netlify/functions/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"view"})});}catch(e){}})();
+(function(){try{fetch("/.netlify/functions/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"view",source:window.__eagSrc()})});}catch(e){}})();
 /* ---------- Notify signup ---------- */
 (function(){const btn=document.getElementById("notifyBtn");if(!btn)return;
 btn.addEventListener("click",()=>{const st=document.getElementById("notifyStatus");
