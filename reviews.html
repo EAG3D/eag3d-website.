@@ -1179,4 +1179,70 @@ if(mBtn){var ctx=null,playing=false,timer=null,idx=0;
  },true);
 }
 })();
-</script></body></html>
+</script>
+<!-- EAG3D maximize: exit-intent + cart reminder -->
+<style>
+#exitPop{position:fixed;inset:0;z-index:140;display:none;place-items:center;background:rgba(0,0,0,.66);padding:18px}
+#exitPop.open{display:grid}
+.exit-card{background:#17191d;border:2px solid #c9a227;border-radius:18px;max-width:420px;width:100%;padding:28px 24px;text-align:center;position:relative;color:#ece9e2;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.exit-card h2{font-family:'Barlow Condensed',sans-serif;font-size:34px;margin:0 0 8px;text-transform:uppercase}
+.exit-card p{color:#a7a49b;margin:0 0 16px}
+.exit-card input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #2a2e36;background:#0d0e10;color:#ece9e2;margin-bottom:10px}
+.exit-card button.go{width:100%;padding:14px;border:0;border-radius:10px;background:#c9a227;color:#141414;font-weight:800;cursor:pointer}
+.exit-x{position:absolute;top:8px;right:14px;background:none;border:0;color:#a7a49b;font-size:26px;cursor:pointer}
+#cartRemind{position:fixed;left:50%;transform:translate(-50%,140%);bottom:16px;z-index:135;width:min(560px,94vw);background:#17191d;border:2px solid #c9a227;border-radius:16px;padding:16px 18px;color:#ece9e2;transition:transform .3s;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#cartRemind.show{transform:translate(-50%,0)}
+#cartRemind b{font-size:17px}#cartRemind p{color:#a7a49b;margin:4px 0 12px;font-size:14px}
+#cartRemind .row{display:flex;gap:8px;flex-wrap:wrap}
+#cartRemind a,#cartRemind button{padding:11px 16px;border-radius:10px;font-weight:800;text-decoration:none;cursor:pointer;border:1px solid #c9a227}
+#cartRemind a.sms{background:#c9a227;color:#141414}#cartRemind a.view{color:#e6c34a}#cartRemind button{background:none;color:#a7a49b;border-color:#2a2e36}
+@media print{#exitPop,#cartRemind{display:none!important}}
+</style>
+<div id="exitPop" role="dialog" aria-modal="true" aria-label="Get notified of new parts"><div class="exit-card">
+<button class="exit-x" id="exitClose" aria-label="Close">×</button>
+<h2>Before you go…</h2><p>Get notified of new EAG3D parts, deals and restocks. No spam — just airgun goodies. Free shipping &amp; lifetime warranty on every product at eag3d.com.</p>
+<input type="email" id="exitEmail" autocomplete="email" placeholder="you@email.com" aria-label="Email address">
+<input type="text" id="exitWebsite" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<button class="go" id="exitBtn">Notify me of new parts</button>
+<p id="exitStatus" style="margin:12px 0 0;font-size:13px"></p></div></div>
+<div id="cartRemind" role="status"><b>Still thinking it over?</b><p id="cartRemindText">Your order is saved on this device.</p>
+<div class="row"><a class="sms" id="cartRemindSms" href="sms:+15743347562">📱 Text Ben my cart</a><a class="view" href="/shop.html">View my order</a><button id="cartRemindClose">Later</button></div></div>
+<script>
+(function(){
+var start=Date.now(),shown=false;
+function cart(){try{return JSON.parse(localStorage.getItem("eag3d-cart")||"[]")}catch(e){return[]}}
+function recent(k,days){var v=+localStorage.getItem(k)||0;return Date.now()-v<days*864e5}
+function busy(){var p=document.getElementById("presentPop");return (p&&p.classList.contains("open"))||document.querySelector(".drawer.open,.modal.open,#exitPop.open")}
+function showCart(){
+ if(shown||busy()||recent("eag3d-cart-remind",1))return;var c=cart();if(!c.length)return;shown=true;
+ var n=c.reduce(function(s,l){return s+(l.qty||1)},0);
+ document.getElementById("cartRemindText").textContent="You have "+n+" item"+(n>1?"s":"")+" saved in your order. Text Ben your cart to finish — print to order, free shipping, lifetime warranty.";
+ var lines=c.map(function(l){return "- "+l.title+" x"+(l.qty||1)+((l.options&&l.options.length)?" ("+l.options.join(", ")+")":"")}).join("\n");
+ document.getElementById("cartRemindSms").href="sms:+15743347562?&body="+encodeURIComponent("Hi Ben! Here's my EAG3D cart from eag3d.com:\n"+lines+"\nCan you confirm my total?");
+ document.getElementById("cartRemind").classList.add("show");
+}
+function showExit(){
+ if(shown||busy()||Date.now()-start<10000)return;
+ if(localStorage.getItem("eag3d-subscribed")||recent("eag3d-exit-seen",14))return;
+ if(cart().length){showCart();return}
+ shown=true;localStorage.setItem("eag3d-exit-seen",Date.now());
+ document.getElementById("exitPop").classList.add("open");
+}
+document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<8)showExit()});
+var idle;function arm(){clearTimeout(idle);idle=setTimeout(showCart,45000)}
+["click","keydown","scroll","touchstart"].forEach(function(ev){document.addEventListener(ev,arm,{passive:true})});arm();
+setTimeout(showCart,25000);
+document.getElementById("exitClose").onclick=function(){document.getElementById("exitPop").classList.remove("open")};
+document.getElementById("exitPop").addEventListener("click",function(e){if(e.target.id==="exitPop")e.target.classList.remove("open")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("exitPop").classList.remove("open")});
+document.getElementById("cartRemindClose").onclick=function(){localStorage.setItem("eag3d-cart-remind",Date.now());document.getElementById("cartRemind").classList.remove("show")};
+document.getElementById("exitBtn").onclick=function(){
+ var email=document.getElementById("exitEmail").value.trim(),st=document.getElementById("exitStatus");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){st.textContent="Enter a valid email.";return}
+ fetch("/.netlify/functions/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,website:document.getElementById("exitWebsite").value})})
+ .then(function(r){if(!r.ok)throw 0;localStorage.setItem("eag3d-subscribed","1");st.textContent="You're on the list — thank you!";setTimeout(function(){document.getElementById("exitPop").classList.remove("open")},1400)})
+ .catch(function(){st.textContent="Couldn't sign up — try the form on the homepage."});
+};
+})();
+</script>
+</body></html>
