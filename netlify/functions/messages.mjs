@@ -35,6 +35,12 @@ export default async (req) => {
       await store.setJSON("wall", data);
       return Response.json({ ok: true });
     }
+    if (b.action === "delete") {
+      if (!(await isAdmin(req))) return new Response("Unauthorized", { status: 401 });
+      data.approved = data.approved.filter(m => m.id !== b.id);
+      await store.setJSON("wall", data);
+      return Response.json({ ok: true, count: data.approved.length });
+    }
     if (b.action === "pending") {
       if (!(await isAdmin(req))) return new Response("Unauthorized", { status: 401 });
       return Response.json({ pending: data.pending });
