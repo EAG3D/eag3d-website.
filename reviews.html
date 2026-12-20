@@ -1151,4 +1151,9 @@ document.addEventListener('click',function(e){var m=document.getElementById('qty
 var rf=$('#revSubmit');if(rf){var lab=document.createElement('label');lab.className='opt';lab.textContent='Photo (optional — or text it to us and we will add it)';var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.id='revPhoto';rf.parentNode.insertBefore(lab,rf);rf.parentNode.insertBefore(inp,rf)}
 })();
 </script>
-<script>try{if(typeof renderOrder==="function")renderOrder()}catch(e){}</script><script>(function(){var c=new URLSearchParams(location.search).get('cat');if(c){var b=document.querySelector('.filter[data-filter="'+c+'"]');if(b)b.click();}})();</script></body></html>
+<script>try{if(typeof renderOrder==="function")renderOrder()}catch(e){}</script><script>(function(){var c=new URLSearchParams(location.search).get('cat');if(c){var b=document.querySelector('.filter[data-filter="'+c+'"]');if(b)b.click();}})();</script><script>/* present/music robust handlers */
+(function(){function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
+ready(function(){var p=document.getElementById('presentBtn'),pop=document.getElementById('presentPop');
+if(p&&pop){p.style.zIndex=140;p.style.pointerEvents='auto';p.addEventListener('click',function(){pop.classList.add('open')});}
+var m=document.getElementById('musicBtn');if(m){m.style.zIndex=140;m.style.pointerEvents='auto';}})})();
+</script></body></html>
