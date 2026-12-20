@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/media/grok_1786308239597.jpg">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0d0e10">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airgun Guides: Moderators, Threads, Upgrades | EAG3D</title>
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://eag3d.com/guides.html">
+<meta name="description" content="EAG3D guides: airgun moderators, dB levels, thread sizes, Barra 250z and Pinty Buster upgrades, custom 3D printing, PETG carbon fiber.">
+<meta property="og:title" content="EAG3D — Elite Airgun Parts">
+<meta property="og:description" content="Moderators and parts printed to order in black PETG carbon fiber. Free shipping, lifetime warranty. New: Elite Monocore Moderator, $50 shipped.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eag3d.com/">
+<meta property="og:image" content="https://eag3d.com/media/grok_1786308239597.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EAG3D — Elite Airgun Parts">
+<meta name="twitter:description" content="Airgun moderators and parts, printed to order in black PETG carbon fiber. Free shipping and lifetime warranty on every product. Multi-item discount auto-applied in cart: every additional item discounted (e.g. $35 moderators: 1/$35, 2/$65, 3/$95).">
+<meta name="twitter:image" content="https://eag3d.com/media/grok_1786308239597.jpg">
+<link rel="preload" as="image" href="/media/elite-monocore-moderator-v3.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://api.github.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e10;--panel:#16181c;--panel2:#1d2026;--line:#2a2e36;--text:#ece9e2;--muted:#a7a49b;--gold:#c9a227;--gold2:#e6c34a;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--gold2)}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(13,14,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+#menuBtn{background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:22px;line-height:1;padding:8px 12px;cursor:pointer;flex:none}
+#menuBtn:hover{border-color:var(--gold);color:var(--gold2)}
+#sideMenu{position:fixed;top:0;left:0;height:100dvh;width:min(300px,86vw);background:var(--panel);border-right:1px solid var(--line);z-index:100;transform:translateX(-105%);transition:transform .25s;overflow-y:auto;padding:20px 0 90px}
+#sideMenu.open{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.5)}
+#sideMenu .menu-head{display:flex;align-items:center;justify-content:space-between;padding:0 20px 14px;border-bottom:1px solid var(--line)}
+#sideMenu .menu-head b{font-family:"Barlow Condensed";font-size:24px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+#sideMenu .menu-head img,#sideMenu .menu-head video{height:52px;width:auto;border-radius:6px}
+#sideMenu .menu-head b span{color:var(--gold2)}
+#sideMenu h4{margin:20px 20px 6px;color:var(--gold2);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+#sideMenu a{display:block;padding:11px 20px;color:var(--text);text-decoration:none;font-weight:600;font-size:16px}
+#sideMenu a:hover,#sideMenu a:active{background:var(--panel2);color:var(--gold2)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo img,.logo video{height:48px;width:auto;border-radius:8px}
+.logo b{font-family:"Barlow Condensed";font-size:28px;letter-spacing:.06em}
+.logo b span{color:var(--gold2)}
+nav.links{display:flex;gap:16px;margin-left:auto}
+nav.links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+nav.links a:hover{color:var(--gold2)}
+.btn{display:inline-block;background:var(--gold);color:#141310;border:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.locked{opacity:.45;cursor:not-allowed}
+.order-btn{position:relative;white-space:nowrap}
+.count{background:#141310;color:var(--gold2);border-radius:999px;padding:0 7px;font-size:12px;margin-left:4px}
+.hero{padding:44px 0 30px;background:radial-gradient(900px 420px at 80% 0%,#23201a 0%,var(--bg) 60%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.kicker{color:var(--gold2);font-weight:700;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,6vw,68px);line-height:.98;margin:10px 0 14px}
+.hero h1 span{color:var(--gold2)}
+.hero p.lede{color:var(--muted);font-size:17px;max-width:34em}
+.hero-price{font-size:26px;font-weight:700;margin:18px 0 4px}
+.hero-price small{color:var(--muted);font-size:14px;font-weight:500}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.spec-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.chip b{color:var(--text)}
+.hero-photo{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);cursor:pointer}
+.hero-photo img{width:100%;height:520px;object-fit:contain;object-position:center;background:#f4f1ea}
+.stockbadge{position:absolute;top:12px;right:12px;background:#1d3a24;color:#7ee2a0;border:1px solid #2f6b3f;font-weight:700;font-size:11px;letter-spacing:.05em;padding:4px 8px;border-radius:999px;z-index:2}.badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#141310;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;z-index:2}
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:16px;padding-bottom:16px;text-align:center}
+.trust div b{display:block;font-family:"Barlow Condensed";font-size:19px;text-transform:uppercase;letter-spacing:.04em;color:var(--gold2)}
+.trust div span{color:var(--muted);font-size:13px}
+section{padding:46px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-size:clamp(30px,4vw,42px)}
+.sec-head p{color:var(--muted);max-width:38em}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;font-size:14px}
+.filter.active{background:var(--gold);color:#141310;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid.shop{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#f4f1ea;cursor:pointer}
+.card .ph img{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .3s}
+.card .ph:hover img{transform:scale(1.04)}
+.card h3{cursor:pointer}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:22px;line-height:1.05}
+.card .hook{color:var(--muted);font-size:14px;flex:1}
+.card .size{color:var(--gold2);font-size:13px;font-weight:700;margin-top:6px}
+.card .price{font-weight:700;font-size:18px}
+.card .price small{color:var(--muted);font-weight:500;font-size:13px}
+.card .btn{margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.panel h3{font-size:26px;margin-bottom:10px}
+.panel p,.panel li{color:var(--muted)}
+.panel ul{padding-left:18px;display:grid;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .n{font-family:"Barlow Condensed";font-size:34px;color:var(--gold2)}
+.step h3{font-size:23px;margin:6px 0}
+.step p{color:var(--muted);font-size:15px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:8px}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:36px 0 90px}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:26px}
+footer p,footer li{color:var(--muted);font-size:14px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer h3{font-size:21px;margin-bottom:10px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:80;display:none}
+.overlay.open{display:block}
+.modal{position:fixed;inset:0;z-index:90;display:none;overflow-y:auto;padding:18px}
+.modal.open{display:block}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:920px;margin:24px auto;overflow:hidden}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr}
+.modal-photo{background:#101114}
+.modal-photo img.main{width:100%;height:460px;object-fit:contain;object-position:center;background:#f4f1ea}
+.thumbs{display:flex;gap:8px;padding:10px}
+.thumbs button{border:2px solid var(--line);border-radius:8px;overflow:hidden;padding:0;cursor:pointer;background:none;width:74px;height:58px}
+.thumbs button.active{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:contain;background:#f4f1ea}
+.modal-body{padding:24px;position:relative}
+.modal-body h2{font-size:34px;line-height:1}
+.close{position:absolute;top:12px;right:12px;background:var(--panel2);color:var(--text);border:1px solid var(--line);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;z-index:3}
+.m-price{font-size:24px;font-weight:700;margin:10px 0}
+.m-price small{color:var(--muted);font-size:14px;font-weight:500}
+.modal-body p.desc{color:var(--muted)}
+.modal-body h4{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.05em;font-size:18px;margin:18px 0 8px;color:var(--gold2)}
+.modal-body ul{padding-left:18px;color:var(--muted);display:grid;gap:4px;font-size:14px}
+label.opt{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=number]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px}
+.note{background:#221e14;border:1px solid #4a3f1d;border-radius:10px;padding:12px 14px;font-size:14px;color:#e8dcc0;margin-top:12px;display:none}
+.note.show{display:block}
+.qty-row{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:end;margin-top:6px}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--panel);border-left:1px solid var(--line);z-index:95;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:28px}
+.drawer-items{flex:1 1 auto;min-height:38dvh;overflow-y:auto;padding:16px 18px;display:grid;gap:12px;align-content:start;background:rgba(255,255,255,.02)}
+.line{border:1px solid var(--gold);border-radius:12px;padding:14px;background:#1c1e22;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.line b{display:block;font-size:17px;line-height:1.25}
+.line .opts{color:var(--muted);font-size:13px;margin:4px 0}
+.line .row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.line input{width:64px;padding:7px}
+.line .amt{margin-left:auto;font-weight:700}
+.remove{background:none;border:none;color:#e08a7a;cursor:pointer;font-weight:600}
+.drawer-foot{border-top:1px solid var(--line);padding:14px 18px 84px;display:grid;gap:9px;overflow-y:auto;max-height:52dvh;flex:0 1 auto}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:700}
+.drawer-foot p{color:var(--muted);font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+.toast{position:fixed;top:78px;left:50%;transform:translate(-50%,-90px);opacity:0;visibility:hidden;pointer-events:none;background:var(--gold);color:#141310;font-weight:700;padding:12px 20px;border-radius:999px;z-index:120;transition:transform .25s,opacity .25s,visibility .25s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.grid.shop{grid-template-columns:repeat(2,1fr)}.hero-grid,.two{grid-template-columns:1fr}.trust .wrap{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr}.modal-grid{grid-template-columns:1fr}.modal-photo img.main{height:340px}nav.links{display:none}.hero-photo img{height:400px}}
+@media(max-width:560px){.grid,.grid.shop{grid-template-columns:1fr}.card .ph{aspect-ratio:16/10}.hero{padding-top:28px}}
+
+/* Christmas overlay */
+#snowCanvas{position:fixed;top:0;left:0;width:100vw;height:100lvh;pointer-events:none;z-index:90}
+.lights{display:flex;justify-content:space-between;padding:2px 6px 0;overflow:hidden}
+.lights i{width:11px;height:11px;border-radius:50%;flex:none;animation:blink .9s steps(1,end) infinite}
+.lights i:nth-child(4n+1){background:var(--l1,#ff4d4d);box-shadow:0 0 8px var(--l1,#ff4d4d)}
+.lights i:nth-child(4n+2){background:var(--l2,#ffd24d);box-shadow:0 0 8px var(--l2,#ffd24d);animation-delay:.22s}
+.lights i:nth-child(4n+3){background:var(--l3,#4dff88);box-shadow:0 0 8px var(--l3,#4dff88);animation-delay:.45s}
+.lights i:nth-child(4n){background:var(--l4,#4db8ff);box-shadow:0 0 8px var(--l4,#4db8ff);animation-delay:.67s}
+
+body.theme-newyear{--l1:#ffd24d;--l2:#ffffff;--l3:#c0c8d8;--l4:#ffb84d}
+body.theme-valentine{--l1:#ff4d6d;--l2:#ff8fab;--l3:#ffffff;--l4:#c9184a}
+body.theme-patrick{--l1:#2ecc71;--l2:#ffd24d;--l3:#ffffff;--l4:#27ae60}
+body.theme-easter{--l1:#ffb3d9;--l2:#a8e6ff;--l3:#fff3a3;--l4:#b8f1cc}
+body.theme-july{--l1:#ff4d4d;--l2:#ffffff;--l3:#4d7cff;--l4:#ffd24d}
+body.theme-halloween{--l1:#ff8c1a;--l2:#9b59ff;--l3:#7ee23c;--l4:#ff4d4d}
+body.theme-thanksgiving{--l1:#e67e22;--l2:#ffd24d;--l3:#c0392b;--l4:#a8b545}
+@keyframes blink{0%,49%{opacity:1;transform:scale(1.15)}50%,100%{opacity:.12;transform:scale(.8)}}
+#musicBtn{position:fixed;left:14px;bottom:88px;z-index:110;background:rgba(20,22,26,.92);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer}
+#musicBtn:hover{border-color:var(--gold)}
+#ballDrop{position:fixed;right:16px;top:96px;bottom:120px;width:76px;z-index:105;pointer-events:none;text-align:center}
+#ballDrop .pole{position:absolute;left:50%;top:0;bottom:34px;width:4px;margin-left:-2px;background:linear-gradient(#c0c8d8,#5a6270);border-radius:2px}
+#ballDrop .ball{position:absolute;left:50%;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8d6,#ffd24d 45%,#b8860b 85%);box-shadow:0 0 22px #ffd24d,0 0 46px rgba(255,210,77,.55);display:grid;place-items:center;font-size:22px}
+#ballDrop .count{position:absolute;left:50%;transform:translateX(-50%);bottom:0;background:rgba(20,22,26,.92);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+@media(max-width:560px){#ballDrop{right:6px;width:60px;top:110px}}
+#presentBtn{position:fixed;right:14px;bottom:88px;z-index:110;background:rgba(20,22,26,.92);border:1px solid var(--gold);border-radius:999px;padding:9px 14px;font-size:20px;cursor:pointer;animation:presentBounce 1.8s infinite}
+@keyframes presentBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#presentPop{position:fixed;inset:0;z-index:130;display:none;place-items:center;background:rgba(0,0,0,.62);padding:18px}
+#presentPop.open{display:grid}
+.present-card{background:linear-gradient(160deg,#1d2a1e,#14161a 60%);border:2px solid var(--gold);border-radius:20px;max-width:380px;width:100%;padding:30px 24px;text-align:center;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.present-card .big{font-size:72px;line-height:1;animation:presentBounce 1.6s infinite}
+.present-card h2{font-size:34px;margin:12px 0 6px}
+.present-card p{color:var(--muted);margin:0 0 18px}
+.present-card .code{font-family:"Barlow Condensed";font-size:26px;letter-spacing:.14em;color:var(--gold2);border:1px dashed var(--gold);border-radius:10px;padding:8px;margin:0 0 18px}
+.present-close{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer}
+#discountLine{color:#7ee2a0;font-weight:700;font-size:14px;display:none}
+.calc{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end}
+.calc-result{background:var(--panel2);border:1px solid var(--gold);border-radius:14px;padding:14px 22px;text-align:center;min-width:170px}
+.calc-result .num{font-family:"Barlow Condensed";font-size:44px;line-height:1;color:var(--gold2)}
+.calc-result .unit{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em}
+@media(max-width:700px){.calc{grid-template-columns:1fr 1fr}.calc-result{grid-column:1/-1}}
+.donate-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.donate-grid img{width:100%;height:100%;max-height:420px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.donate-amts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.goal-bar{background:var(--panel2);border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden;margin:14px 0 8px}
+.goal-fill{height:100%;width:0%;background:linear-gradient(90deg,#b8860b,var(--gold2));border-radius:999px;transition:width .8s}
+.goal-text{font-weight:700}
+.goal-text span{color:var(--gold2)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+.wall-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.wall-card .who{font-weight:800;color:var(--gold2)}
+.wall-card .amt{color:var(--muted);font-size:13px;font-weight:700}
+.wall-card p{margin:6px 0 0}
+.support-form{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.support-form .row{display:flex;gap:10px;flex-wrap:wrap}
+.support-form .row>div{flex:1;min-width:180px}
+.char-count{color:var(--muted);font-size:12px;text-align:right}
+.checkline{display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:600}
+.checkline input{width:auto}
+.ff-note{background:rgba(212,175,55,.12);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin:12px 0}
+.ff-note b{color:var(--gold2)}
+.stars{color:var(--gold2);letter-spacing:2px}
+.review-form .row{display:flex;gap:10px;flex-wrap:wrap}
+.review-form .row>div{flex:1;min-width:170px}
+.star-pick{display:flex;gap:4px;font-size:30px;line-height:1}
+.star-pick button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:30px;padding:2px}
+.star-pick button.on{color:var(--gold2)}
+@media(max-width:860px){.donate-grid{grid-template-columns:1fr}}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;flex:1;min-width:84px}
+.stat .v{font-family:"Barlow Condensed";font-size:28px;color:var(--gold2);line-height:1}
+.stat .k{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
+.traj-wrap{overflow-x:auto;margin-top:12px}
+table.traj{width:100%;border-collapse:collapse;font-size:14px}
+table.traj th,table.traj td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.traj th{color:var(--gold2);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+table.traj td:first-child,table.traj th:first-child{text-align:left}
+
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+::selection{background:var(--gold);color:#141414}
+html{scrollbar-color:#3a3f47 #0d0e10}
+input,select,textarea{font-size:16px}
+@media print{header,#sideMenu,.drawer,#presentPop,.present-btn{display:none!important}body{background:#fff;color:#000}}
+@view-transition{navigation:auto}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield;appearance:textfield}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "EAG3D", "url": "https://eag3d.com/", "description": "Print-to-order 3D-printed airgun accessories in black PETG carbon fiber. Free shipping and lifetime warranty.", "email": "eliteairgunneryt@protonmail.com", "telephone": "+1-574-334-7562", "sameAs": ["https://youtube.com/@eliteairgunner"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "EAG3D 3D Printed Airgun Moderators and Accessories", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "Elite Monocore Moderator", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "50", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Elite Modular Moderator", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "40", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Elite Hexagon Pattern Rifle Moderator", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "35", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "Elite Hexagon Pattern Carbine Moderator", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "35", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "Elite Hexagon Pattern Pistol Moderator", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "35", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Product", "name": "Elite Buster Kit", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "75", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Product", "name": "Box Mag Cover for C88 Air 14cc Plenum \u2014 Barra 250z Only", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "40", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Product", "name": "Skeletonized AR Compatible Grip", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "30", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Product", "name": "Elite Moderator Bic Lighter Case", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "15", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "Product", "name": "Elite Buster Stock", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "35", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 11, "item": {"@type": "Product", "name": "Elite Buster Tri-Rail Picatinny Handguard", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "35", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}}, {"@type": "ListItem", "position": 12, "item": {"@type": "Product", "name": "Elite Buster Grips", "brand": {"@type": "Brand", "name": "EAG3D"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "15", "availability": "https://schema.org/InStock", "url": "https://eag3d.com/#shop"}}},{"@type":"ListItem","position":13,"item":{"@type":"Product","name":"Custom 4x6 Lithophane","url":"https://eag3d.com/parts/custom-lithophane-4x6.html","offers":{"@type":"Offer","price":"20","priceCurrency":"USD","availability":"https://schema.org/InStock"}}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What calibers and threads do your moderators come in?", "acceptedAnswer": {"@type": "Answer", "text": "Most EAG3D moderators come in calibers .177\u2013.25 with 1/2x20 UNF steel threads, M14x1, M14x1.25 or M18x1. The Elite Monocore Moderator is the exception: 1/2x20 steel threads only, calibers up to .25."}}, {"@type": "Question", "name": "What material and color are the parts?", "acceptedAnswer": {"@type": "Answer", "text": "Black PETG carbon fiber (PETG-CF), single color. The CF stands for carbon fiber."}}, {"@type": "Question", "name": "How do I order and pay?", "acceptedAnswer": {"@type": "Answer", "text": "Build your order on this page, send it by text or email using the buttons in your order, and wait for our confirmation. Then pay the exact total with the PayPal link, choosing Friends and Family so there are no fees and we receive the full amount. Please send the order message before paying so we know your options."}}, {"@type": "Question", "name": "How long until my order ships?", "acceptedAnswer": {"@type": "Answer", "text": "Everything is print to order. Allow up to 1 week for completion; orders ship the same week they are completed, via USPS Ground Advantage with tracking. Shipping is free."}}, {"@type": "Question", "name": "Does the Box Mag Cover fit my rifle?", "acceptedAnswer": {"@type": "Answer", "text": "It fits only the 14cc plenum from C88 Air on the Barra 250z. It does not fit other plenums or rifles. No hardware is included \u2014 reuse your stock hardware."}}, {"@type": "Question", "name": "Is hardware included with the grip or box mag cover?", "acceptedAnswer": {"@type": "Answer", "text": "No hardware is included with the Skeletonized AR Compatible Grip or the Box Mag Cover. Your stock hardware is reused."}}, {"@type": "Question", "name": "How does custom engraving work?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Custom Engraved on the Box Mag Cover ($50 shipped), then text or email us your photo. We turn it into an SVG and engrave your design. Custom engraving is also available for +$10 on moderators and the Bic lighter case, printed right into the part during printing."}}, {"@type": "Question", "name": "What does the lifetime warranty cover?", "acceptedAnswer": {"@type": "Answer", "text": "Every product we sell, for life. If a part fails in normal use, contact us by text or email and we will make it right."}}, {"@type": "Question", "name": "Is an airgun moderator the same as an airgun suppressor or silencer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 moderator, suppressor, and silencer are different names for the same thing on an airgun: a muzzle device that reduces the report. EAG3D moderators are 3D printed for air rifles and air pistols only, in calibers .177\u2013.25 depending on model."}}, {"@type": "Question", "name": "Do you do custom 3D printing work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Beyond our airgun accessories, we take custom 3D printing orders \u2014 one-off parts, replacements, prototypes, and custom engraving printed into the part. Text (574) 334-7562 or email eliteairgunneryt@protonmail.com for questions and pricing."}}, {"@type": "Question", "name": "What airguns do your parts fit?", "acceptedAnswer": {"@type": "Answer", "text": "Our moderators fit most threaded air rifles and pistols (.177\u2013.25, four thread sizes; Monocore 1/2x20, up to .25). Platform-specific parts include the Barra 250z Box Mag Cover and grip, and the Pinty Buster stock, handguard, grips, and kit."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "EAG3D", "url": "https://eag3d.com/", "logo": "https://eag3d.com/media/grok_1786308239597.jpg", "email": "eliteairgunneryt@protonmail.com", "telephone": "+1-574-334-7562", "sameAs": ["https://youtube.com/@eliteairgunner"], "description": "3D printed airgun moderators, custom airgun accessories, and custom 3D printing work."}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "EAG3D", "description": "3D printed airgun moderators, custom airgun accessories, and custom 3D printing work. Print to order, sold online.", "url": "https://eag3d.com/", "telephone": "+1-574-334-7562", "email": "eliteairgunneryt@protonmail.com", "priceRange": "$15-$75", "currenciesAccepted": "USD", "paymentAccepted": "PayPal", "areaServed": [{"@type": "City", "name": "South Bend, IN"}, {"@type": "City", "name": "Mishawaka, IN"}, {"@type": "Country", "name": "United States"}], "geo": {"@type": "GeoCoordinates", "latitude": 41.6764, "longitude": -86.252}, "sameAs": ["https://youtube.com/@eliteairgunner"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "EAG3D", "url": "https://eag3d.com/", "inLanguage": "en-US"}]</script>
+</head><body>
+<a href="/shop.html" style="position:absolute;left:-9999px;top:0;background:#c9a227;color:#141414;padding:10px 16px;z-index:200" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">Skip to shop</a>
+<header><div class="lights" id="lights" aria-hidden="true"></div><div class="wrap nav">
+<button id="menuBtn" type="button" aria-label="Open menu">☰</button>
+<a class="logo" href="/" aria-label="EAG3D home"><video src="/media/eag3d-logo-animated.mp4" poster="/media/grok_1786308239597.jpg" autoplay muted loop playsinline aria-label="EAG3D eagle and crosshair logo" style=";object-fit:cover;border-radius:6px"></video></a>
+<nav class="links"><a href="/#featured">Featured</a><a href="/shop.html">Shop</a><a href="/#custom">Custom</a><a href="/calculators.html">Calculator</a><a href="/#faq">FAQ</a><a href="https://youtube.com/@eliteairgunner" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" style="height:15px;width:auto;vertical-align:-2px" aria-hidden="true"><rect width="28" height="20" rx="4.5" fill="#FF0000"/><path d="M11.2 5.8v8.4L18.5 10z" fill="#fff"/></svg> YouTube</a><a href="#contact">Contact</a></nav>
+<button class="btn order-btn" id="openDrawer" style="margin-left:auto">Your Order<span class="count" id="orderCount">0</span></button>
+</div></header>
+
+<main id="top"><section id="guides"><div class="wrap"><div class="sec-head"><div class="kicker">Guides</div><h2>EAG3D Guides</h2><p>Everything we know about moderators, threads, materials and upgrades — free.</p></div>
+<div class="grid">
+<div class="panel"><h3>Airgun Moderator Guide</h3><p>How to choose a 3D printed airgun moderator/suppressor: caliber (.177/.22/.25), thread, size and design.</p><a class="btn" href="/guides/airgun-moderator-guide.html">Read guide</a></div>
+<div class="panel"><h3>Airgun dB Levels</h3><p>Listed noise levels for 187 airguns and how much moderator you need.</p><a class="btn" href="/guides/airgun-db-levels.html">Read guide</a></div>
+<div class="panel"><h3>Airgun Thread Sizes</h3><p>1/2x20 UNF, M14x1, M14x1.25 and M18x1 explained.</p><a class="btn" href="/guides/airgun-thread-sizes.html">Read guide</a></div>
+<div class="panel"><h3>Barra 250z Upgrades</h3><p>Box Mag Cover for the C88 Air plenum, skeletonized grip and moderator picks.</p><a class="btn" href="/guides/barra-250z-upgrades.html">Read guide</a></div>
+<div class="panel"><h3>Pinty Buster Upgrades</h3><p>Elite Buster Kit: stock, tri-rail handguard, grips and carbine moderator.</p><a class="btn" href="/guides/pinty-buster-upgrades.html">Read guide</a></div>
+<div class="panel"><h3>Custom 3D Printing</h3><p>Custom parts, engraving printed into the part, and how to order.</p><a class="btn" href="/guides/custom-3d-printing.html">Read guide</a></div>
+<div class="panel"><h3>PETG Carbon Fiber</h3><p>Why EAG3D parts are black PETG carbon fiber (PETG-CF).</p><a class="btn" href="/guides/petg-carbon-fiber.html">Read guide</a></div>
+</div></div></section></main><footer id="contact"><div class="wrap cols">
+<div><a class="logo" href="/" aria-label="EAG3D home"><video src="/media/eag3d-logo-animated.mp4" poster="/media/grok_1786308239597.jpg" autoplay muted loop playsinline aria-label="EAG3D eagle and crosshair logo" style=";object-fit:cover;border-radius:6px"></video></a>
+<p style="margin-top:12px">Elite airgun parts, printed to order in black PETG carbon fiber. Free shipping and lifetime warranty on every product.</p>
+<p style="margin-top:10px">Most moderators: calibers .177–.25, four thread sizes. Elite Monocore: 1/2x20 steel threads only, calibers up to .25.</p></div>
+<div><h3>Contact</h3><ul>
+<li>Text: <a href="sms:+15743347562">(574) 334-7562</a></li>
+<li>Email: <a href="mailto:eliteairgunneryt@protonmail.com">eliteairgunneryt@protonmail.com</a></li>
+<li>YouTube: <a href="https://youtube.com/@eliteairgunner" target="_blank" rel="noopener">youtube.com/@eliteairgunner</a></li>
+<li>PayPal: <a href="https://www.paypal.me/BennyLo420" target="_blank" rel="noopener">paypal.me/BennyLo420</a></li>
+</ul></div>
+<div><h3>Shop</h3><ul>
+<li><a href="/#featured">New &amp; Featured</a></li>
+<li><a href="/shop.html">All products</a></li>
+<li><a href="/#custom">Custom engraving</a></li>
+<li><a href="/#faq">FAQ</a></li>
+</ul></div>
+</div></footer>
+
+<nav id="sideMenu" aria-label="Site menu">
+<div class="menu-head"><b><video src="/media/eag3d-logo-animated.mp4" poster="/media/grok_1786308239597.jpg" autoplay muted loop playsinline aria-label="EAG3D eagle and crosshair logo" style="height:52px;object-fit:cover;border-radius:6px"></video></b><button class="close" id="closeMenu" style="position:static" aria-label="Close menu">×</button></div>
+<h4>Shop</h4>
+<a href="/">🏠 Home</a>
+<a href="/#featured">⭐ New &amp; Featured</a>
+<a href="/shop.html?cat=All" data-menu-cat="All">🛒 Shop All Parts</a>
+<a href="/shop.html?cat=Moderators" data-menu-cat="Moderators">🔇 Moderators</a>
+<a href="/shop.html?cat=Kits" data-menu-cat="Kits">🧰 Kits</a>
+<a href="/shop.html?cat=Accessories" data-menu-cat="Accessories">🎯 Accessories</a>
+<h4>Tools &amp; Info</h4>
+<a href="/shop.html#compare">⚖️ Compare Moderators</a>
+<a href="/calculators.html">🎯 Ballistics Calculator</a>
+<a href="/#custom">✒️ Custom Orders &amp; Engraving</a>
+<a href="/#how">📦 How Ordering Works</a>
+<a href="/#why">🦅 Why EAG3D</a>
+<a href="/#shipping">🚚 Shipping &amp; Warranty</a>
+<a href="/#custom-orders">🛠️ Custom Orders</a>
+<a href="/db-levels.html">🔊 Airgun dB Levels</a><a href="/fitment.html">🔍 What Fits My Airgun?</a>
+<a href="/#videos">▶️ Videos</a>
+<a href="/#news">📰 From the Print Bench</a>
+<a href="/#extras">🎁 Gift Cards, Referrals &amp; Tracking</a>
+<a href="/#notify">✉️ Get Notified of New Parts</a>
+<a href="/#seo-about">ℹ️ About Custom 3D Printing</a>
+<a href="/#settings">⚙️ Display Settings</a>
+<a href="/reviews.html">⭐ Reviews</a>
+<a href="/#faq">❓ FAQ</a>
+<a href="/donate.html">❤️ Donate to Our Cause</a>
+<a href="https://youtube.com/@eliteairgunner" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" style="height:15px;width:auto;vertical-align:-2px" aria-hidden="true"><rect width="28" height="20" rx="4.5" fill="#FF0000"/><path d="M11.2 5.8v8.4L18.5 10z" fill="#fff"/></svg> YouTube — @eliteairgunner</a>
+<a href="#contact">📞 Contact</a>
+</nav>
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+<div class="drawer-head"><h2>Your Order</h2><button class="close" id="closeDrawer" style="position:static" aria-label="Close order">×</button></div>
+<div class="drawer-items" id="drawerItems"></div>
+<div class="drawer-foot">
+<p>🖨️ Printed to order — please allow up to 1 week. Ships USPS Ground Advantage with tracking, and we'll text/email your tracking number.</p>
+<div id="giftBarWrap" style="display:none"><div id="giftMsg" style="font-size:14px;font-weight:700;color:var(--gold2)"></div><div style="height:10px;background:#222;border-radius:999px;overflow:hidden;margin-top:6px"><div id="giftBar" style="height:100%;width:0;background:linear-gradient(90deg,#b8912f,#e8c766);transition:width .3s"></div></div></div>
+<button type="button" class="filter" id="engraveUpsell" style="display:none">✒️ Add custom engraving +$10</button>
+<div id="discountLine"></div>
+<div class="total"><span>Total</span><span id="orderTotal">$0</span></div>
+<p>Free shipping included. <b>Step 1:</b> send your order by text or email so we know your options. <b>Step 2:</b> pay the exact total with PayPal — it unlocks after step 1.</p>
+<label class="checkline" style="margin:0"><input type="checkbox" id="wallOptIn"> Put me on the supporter wall</label>
+<div id="wallFields" style="display:none">
+<input type="text" id="wallName" maxlength="40" placeholder="Your name for the wall" style="margin-bottom:8px">
+<input type="text" id="wallMsg" maxlength="100" placeholder="Message (100 characters or less, optional)">
+<label class="checkline"><input type="checkbox" id="wallAnon"> Post anonymously</label>
+</div>
+<a class="btn" id="smsLink" href="#">1 · Send order by text</a>
+<a class="btn ghost" id="mailLink" href="#">1 · Send order by email</a>
+<div class="ff-note">💛 Please use <b>Friends and Family</b> when paying through PayPal, so there are no fees and we receive the full amount. Thank you!</div>
+<a class="btn ghost locked" id="paypalLink" href="https://www.paypal.me/BennyLo420" target="_blank" rel="noopener" aria-disabled="true">2 · Pay with PayPal (send order first)</a>
+</div></aside>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<button id="musicBtn" type="button">🎄 Play Christmas music</button>
+<button id="presentBtn" type="button" aria-label="Open Christmas present">🎁</button>
+<div id="presentPop" role="dialog" aria-modal="true" aria-label="Christmas present offer">
+<div class="present-card">
+<button class="present-close" id="presentClose" aria-label="Close">×</button>
+<div class="big">🎁</div>
+<h2>Merry Christmas!</h2>
+<p>A present from EAG3D: <b style="color:var(--text)">50% off your order of $200 or more</b>. Claim it and the discount applies automatically in your order — no code to type at checkout.</p>
+<div class="code" id="presentCode" style="display:none">MERRY50</div>
+<button class="btn" id="presentClaim" type="button" style="width:100%">Claim 50% off</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<div hidden aria-hidden="true"><input id="addBtn" tabindex="-1"><input id="addCap" tabindex="-1"><input id="addCapThread" tabindex="-1"><input id="addLong" tabindex="-1"><input id="addShort" tabindex="-1"><input id="addonTotal" tabindex="-1"><input id="calcFpe" tabindex="-1"><input id="calcFps" tabindex="-1"><input id="calcGr" tabindex="-1"><input id="calcJoules" tabindex="-1"><input id="calcNeedFps" tabindex="-1"><input id="calcTargetFpe" tabindex="-1"><input id="closeModal" tabindex="-1"><input id="cmpA" tabindex="-1"><input id="cmpB" tabindex="-1"><input id="cmpOut" tabindex="-1"><input id="customNote" tabindex="-1"><input id="donateBtn" tabindex="-1"><input id="donateCustom" tabindex="-1"><input id="engraveAdd" tabindex="-1"><input id="engraveFields" tabindex="-1"><input id="engraveText" tabindex="-1"><input id="faqSearch" tabindex="-1"><input id="featuredGrid" tabindex="-1"><input id="fitCal" tabindex="-1"><input id="fitMake" tabindex="-1"><input id="fitModel" tabindex="-1"><input id="fitOut" tabindex="-1"><input id="goalFill" tabindex="-1"><input id="goalText" tabindex="-1"><input id="heroImg" tabindex="-1"><input id="modalImg" tabindex="-1"><input id="modalPrice" tabindex="-1"><input id="notifyBtn" tabindex="-1"><input id="notifyEmail" tabindex="-1"><input id="notifyStatus" tabindex="-1"><input id="notifyWebsite" tabindex="-1"><input id="optBusterPart" tabindex="-1"><input id="optCaliber" tabindex="-1"><input id="optStyle" tabindex="-1"><input id="optThread" tabindex="-1"><input id="qty" tabindex="-1"><input id="qtyMenu" tabindex="-1"><input id="recentList" tabindex="-1"><input id="recentWrap" tabindex="-1"><input id="revName" tabindex="-1"><input id="revProduct" tabindex="-1"><input id="revStatus" tabindex="-1"><input id="revSubmit" tabindex="-1"><input id="revText" tabindex="-1"><input id="revWebsite" tabindex="-1"><input id="reviewList" tabindex="-1"><input id="reviewSummary" tabindex="-1"><input id="setInstall" tabindex="-1"><input id="setLight" tabindex="-1"><input id="setText" tabindex="-1"><input id="setTheme" tabindex="-1"><input id="shareBtn" tabindex="-1"><input id="shopGrid" tabindex="-1"><input id="shopSearch" tabindex="-1"><input id="shopSort" tabindex="-1"><input id="starPick" tabindex="-1"><input id="supportAnon" tabindex="-1"><input id="supportCount" tabindex="-1"><input id="supportMsg" tabindex="-1"><input id="supportName" tabindex="-1"><input id="supportStatus" tabindex="-1"><input id="supportWall" tabindex="-1"></div><script>
+const FALLBACK_PRODUCTS=[{"slug": "elite-monocore-moderator", "title": "Elite Monocore Moderator", "price": 50, "price_label": "", "category": "Moderators", "badge": "New", "featured": true, "hero": true, "image": "/media/elite-monocore-moderator-v3.jpg", "image2": "/media/elite-monocore-moderator-disassembled-v3.jpg", "hook": "Single baffle core, felt layer included.", "description": "Our newest moderator. A single monocore baffle section inside an X-groove outer tube, with a layer of felt included to wrap around the baffle section. Comes apart for cleaning, as shown in the second photo. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Size: 1.41\" OD x 6\" long\nMaterial: Black PETG carbon fiber (PETG-CF)\nThreads: 1/2x20 UNF steel threads only\nCalibers: .177, .22, .25 (up to .25 cal)\nDesign: monocore baffle section with X-groove outer tube\nFree shipping and lifetime warranty", "includes": "Elite Monocore Moderator\nLayer of felt to wrap around the baffle section", "options_type": "monocore", "sort": 1}, {"slug": "elite-modular-moderator", "title": "Elite Modular Moderator", "price": 40, "price_label": "", "category": "Moderators", "badge": "Featured", "featured": true, "hero": false, "image": "/media/elite-modular-moderator-v3.jpg", "image2": "", "hook": "Threaded baffles you can add or remove.", "description": "Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Add extra long baffles ($7 each), short baffles ($5 each), or additional threaded end caps in other thread sizes ($10 each) below. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Size: 1.41\" OD x 6.25\" long in stock configuration (length varies with baffles installed)\nIncluded baffles: 3 baffles (2 short, 1 long) plus 2 caps (1 threaded, 1 muzzle exit)\nMaterial: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .25\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Modular Moderator (2 caps: 1 threaded + 1 muzzle exit; 3 baffles: 2 short + 1 long)", "options_type": "modular", "sort": 2}, {"slug": "elite-hexagon-pattern-rifle-moderator", "title": "Elite Hexagon Pattern Rifle Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-rifle-moderator-v3.jpg", "image2": "", "hook": "Solid-body hexagon pattern, sized for rifles.", "description": "Solid-body hexagon pattern moderator made for rifle-size airguns. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Size: 1.41\" OD x 7\" long\nMaterial: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .25\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Hexagon Pattern Rifle Moderator", "options_type": "moderator", "sort": 3}, {"slug": "elite-hexagon-pattern-carbine-moderator", "title": "Elite Hexagon Pattern Carbine Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-carbine-moderator-v3.jpg", "image2": "", "hook": "Solid-body hexagon pattern for carbines.", "description": "Solid-body hexagon pattern moderator, best suited to carbine-size airguns. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Size: 1.41\" OD x 4.6\" long\nMaterial: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .25\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Hexagon Pattern Carbine Moderator", "options_type": "moderator", "sort": 4}, {"slug": "elite-hexagon-pattern-pistol-moderator", "title": "Elite Hexagon Pattern Pistol Moderator", "price": 35, "price_label": "", "category": "Moderators", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-pistol-moderator-v3.jpg", "image2": "", "hook": "Solid-body hexagon pattern for pistols.", "description": "Solid-body hexagon pattern moderator made for airgun pistols. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Size: 1.1\" OD x 3.25\" long\nMaterial: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 to .25\nThreads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1\nFree shipping and lifetime warranty", "includes": "Elite Hexagon Pattern Pistol Moderator", "options_type": "moderator", "sort": 5}, {"slug": "elite-buster-kit", "title": "Elite Buster Kit", "price": 75, "price_label": "", "category": "Kits", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-buster-kit-v3.jpg", "image2": "", "hook": "Moderator, tri-rail handguard and stock for the Pinty Buster.", "description": "The complete kit for the Pinty Buster: Elite Carbine Moderator, Elite Buster Tri-Rail Picatinny Handguard and Elite Buster Stock, including the hardware needed to install the stock. Parts are also sold individually \u2014 text or email to ask. Optics, bipod and other accessories pictured are not included. Printed to order in black PETG carbon fiber (PETG-CF). Choose the caliber and thread for the included moderator.", "specs": "Fits: Pinty Buster\nMaterial: Black PETG carbon fiber (PETG-CF)\nCalibers: .177 or .22 only\nThreads: 1/2x20 only\nFree shipping and lifetime warranty", "includes": "Elite Carbine Moderator\nElite Buster Tri-Rail Picatinny Handguard\nElite Buster Stock\nHardware needed to install the stock", "options_type": "buster", "sort": 6}, {"slug": "box-mag-cover-c88-air-14cc-plenum", "title": "Box Mag Cover for C88 Air 14cc Plenum \u2014 Barra 250z Only", "price": 40, "price_label": "From $40", "category": "Accessories", "badge": "New", "featured": true, "hero": false, "image": "/media/box-mag-cover-overview-v3.jpg", "image2": "/media/box-mag-cover-close-up-v3.jpg", "hook": "Barra 250z only \u2014 diamond plate, plain black or custom engraved.", "description": "Barra 250z only \u2014 modeled specifically to fit the C88 Air 14cc plenum on the Barra 250z \u2014 it does not fit other plenums or rifles. Please note: the C88 Air 14cc plenum is a separate product that we do not sell \u2014 but it is required to install this mag cover on your Barra 250z. You can buy the plenum from the C88 Air eBay store (link below). Choose diamond plate, plain black, or custom engraved with your own design: text or email your photo and it gets turned into an SVG for the engraving. No hardware included \u2014 reuse your stock hardware. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fits: Barra 250z only \u2014 modeled for this rifle\nRequired: C88 Air 14cc plenum (sold separately, not by EAG3D)\nStyles: Diamond Plate $45 / Plain Black $40 / Custom Engraved $50\nMaterial: Black PETG carbon fiber (PETG-CF)\nHardware: none included \u2014 reuse stock hardware\nFit: very snug by design, zero movement once installed; light tapping with a very light mallet may be needed, or sand the bore slightly for a looser fit\nRegulator access: bore lets a tool reach down to adjust your regulator\nFree shipping and lifetime warranty", "includes": "Box Mag Cover in your chosen style\n(C88 Air 14cc plenum NOT included \u2014 required, sold separately)", "options_type": "boxmag", "sort": 7}, {"slug": "skeletonized-ar-compatible-grip", "title": "Skeletonized AR Compatible Grip", "price": 30, "price_label": "", "category": "Accessories", "badge": "New", "featured": true, "hero": false, "image": "/media/skeletonized-ar-grip-v3.jpg", "image2": "", "hook": "Lightweight skeletonized grip, AR-compatible.", "description": "Skeletonized AR-compatible grip, shown installed on a Barra 250z. No hardware included \u2014 reuse your stock hardware. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fit: AR-compatible\nMaterial: Black PETG carbon fiber (PETG-CF)\nHardware: none included \u2014 reuse stock hardware\nFree shipping and lifetime warranty", "includes": "Skeletonized AR Compatible Grip", "options_type": "none", "sort": 8}, {"slug": "elite-moderator-bic-lighter-case", "title": "Elite Moderator Bic Lighter Case", "price": 15, "price_label": "", "category": "Accessories", "badge": "none", "featured": false, "hero": false, "image": "/media/elite-bic-lighter-case-v3.jpg", "image2": "", "hook": "Hexagon moderator styling for a full-size Bic.", "description": "Case for a full-size Bic lighter, styled after our hexagon pattern moderators. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fits: full-size Bic lighter\nMaterial: Black PETG carbon fiber (PETG-CF)\nFree shipping and lifetime warranty", "includes": "Elite Moderator Bic Lighter Case", "options_type": "none", "sort": 9}, {"slug": "elite-buster-stock", "title": "Elite Buster Stock", "price": 35, "price_label": "", "category": "Accessories", "badge": "New", "featured": false, "hero": false, "image": "/media/elite-buster-stock-v3.jpg", "image2": "", "hook": "Skeletonized stock for the Pinty Buster.", "description": "Skeletonized stock for the Pinty Buster, shown installed in the Elite Buster Kit photo. Includes the hardware needed to install the stock. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fits: Pinty Buster\nMaterial: Black PETG carbon fiber (PETG-CF)\nFree shipping and lifetime warranty", "includes": "Elite Buster Stock\nHardware needed to install the stock", "options_type": "none", "sort": 10}, {"slug": "elite-buster-handguard", "title": "Elite Buster Tri-Rail Picatinny Handguard", "price": 35, "price_label": "", "category": "Accessories", "badge": "New", "featured": false, "hero": false, "image": "/media/elite-buster-handguard-v3.jpg", "image2": "", "hook": "Tri-rail Picatinny handguard for the Pinty Buster.", "description": "Tri-rail Picatinny handguard for the Pinty Buster, shown installed in the Elite Buster Kit photo. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fits: Pinty Buster\nRails: Picatinny top and sides\nMaterial: Black PETG carbon fiber (PETG-CF)\nFree shipping and lifetime warranty", "includes": "Elite Buster Tri-Rail Picatinny Handguard", "options_type": "none", "sort": 11}, {"slug": "elite-buster-grips", "title": "Elite Buster Grips", "price": 15, "price_label": "", "category": "Accessories", "badge": "New", "featured": false, "hero": false, "image": "/media/elite-buster-grips-v3.jpg", "image2": "", "hook": "Replacement grips for the Pinty Buster.", "description": "Grips for the Pinty Buster, shown installed in the Elite Buster Kit photo. Printed to order in black PETG carbon fiber (PETG-CF).", "specs": "Fits: Pinty Buster\nMaterial: Black PETG carbon fiber (PETG-CF)\nFree shipping and lifetime warranty", "includes": "Elite Buster Grips", "options_type": "none", "sort": 12}, {"slug": "custom-lithophane-4x6", "title": "Custom 4x6 Lithophane", "price": 20, "price_label": "", "category": "Accessories", "badge": "New", "featured": true, "hero": false, "image": "/media/custom-lithophane-4x6-v3.jpg", "image2": "/media/custom-lithophane-4x6-2-v2.jpg", "hook": "Your photo, 3D printed \u2014 glows when backlit.", "description": "Send us your favorite photo and we will 3D print it as a 4x6 lithophane. Hold it up to a window or light and the image appears in stunning detail. Perfect for gifts, memorials, pets, and family photos.", "specs": "Size: 4 x 6 inches\nMaterial: White PLA (for best light transmission)\nCustom: made from your photo \u2014 text or email it after ordering\nFree shipping and lifetime warranty", "includes": "One custom 4x6 lithophane made from your photo", "options_type": "none", "sort": 13}];
+const PHONE="+15743347562", EMAIL="eliteairgunneryt@protonmail.com", PAYPAL="https://www.paypal.me/BennyLo420";
+const CALIBERS=[".177",".22",".25"];
+const THREADS=["1/2x20 UNF (steel threads)","M14x1","M14x1.25","M18x1"];
+const BOXMAG_STYLES=[{name:"Diamond Plate",price:45},{name:"Plain Black",price:40},{name:"Custom Engraved",price:50}];
+let PRODUCTS=FALLBACK_PRODUCTS.slice();
+let order=[];try{order=JSON.parse(localStorage.getItem("eag3d-cart")||"[]")}catch(e){order=[]}
+let orderSentFor=""; // cart signature the buyer has sent by text/email
+function cartSignature(){return order.map(l=>[l.slug,l.unit,l.qty,l.options.join("|"),l.note||""].join(":")).join(";");}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+(Number.isInteger(n)?n:n.toFixed(2));
+function slugify(t){return String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function priceText(p){return p.price_label?esc(p.price_label):money(+p.price||0);}
+function badgeHtml(p){return p.badge&&p.badge!=="none"?'<span class="badge">'+esc(p.badge)+'</span>':"";}
+function sizeLine(p){const m=String(p.specs||"").match(/^Size: (.+)$/m);return m?'<p class="size">'+esc(m[1])+'</p>':"";}
+function cardHtml(p){
+  return '<article class="card"><div class="ph" data-open="'+esc(p.slug)+'" role="button" aria-label="View '+esc(p.title)+'">'+badgeHtml(p)+'<span class="stockbadge">● In Stock · Print to Order</span><img src="'+esc(p.image)+'" alt="'+esc(p.title)+' in black PETG carbon fiber on an off-white background" loading="lazy"></div>'
+  +'<div class="body"><h3 data-open="'+esc(p.slug)+'">'+esc(p.title)+'</h3><p class="hook">'+esc(p.hook||"")+'</p>'+sizeLine(p)
+  +'<div class="price">'+priceText(p)+' <small>shipped · lifetime warranty</small></div>'
+  +'<button class="btn" data-open="'+esc(p.slug)+'">View &amp; order</button></div></article>';
+}
+function bindOpen(root){root.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openProduct(b.dataset.open));}
+function render(){
+  PRODUCTS.sort((a,b)=>(+a.sort||99)-(+b.sort||99));
+  const feat=PRODUCTS.filter(p=>p.featured).sort((a,b)=>((a.badge==="New"?0:1)-(b.badge==="New"?0:1))||((+a.sort||99)-(+b.sort||99)));
+  $("#featuredGrid").innerHTML=feat.map(cardHtml).join("");
+  renderShop(document.querySelector(".filter.active")?.dataset.filter||"All");
+  const hero=PRODUCTS.find(p=>p.hero)||PRODUCTS[0];
+  if(hero&&hero.image)$("#heroImg").src=hero.image;
+  bindOpen(document);
+}
+function renderShop(f){
+  const list=f==="All"?PRODUCTS:PRODUCTS.filter(p=>p.category===f);
+  $("#shopGrid").innerHTML=list.map(cardHtml).join("")||'<p class="empty">No products in this category yet.</p>';
+  bindOpen($("#shopGrid"));
+}
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");renderShop(b.dataset.filter);
+});
+/* ---------- product modal ---------- */
+let current=null;
+function lines(s){return String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);}
+function openProduct(slug){try{fetch("/.netlify/functions/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"product",slug:slug})});}catch(e){}
+  const p=PRODUCTS.find(x=>x.slug===slug); if(!p)return; current=p;
+  const imgs=[p.image,p.image2].filter(Boolean);
+  let opts="";
+  if(p.options_type==="moderator"){
+    opts+='<label class="opt" for="optCaliber">Caliber</label><select id="optCaliber">'+CALIBERS.map(c=>'<option>'+c+'</option>').join("")+'</select>';
+    opts+='<label class="opt" for="optThread">Thread size</label><select id="optThread">'+THREADS.map(c=>'<option>'+esc(c)+'</option>').join("")+'</select>';
+  }else if(p.options_type==="monocore"){
+    opts+='<label class="opt" for="optCaliber">Caliber (up to .30)</label><select id="optCaliber">'+CALIBERS.map(c=>'<option>'+c+'</option>').join("")+'</select>';
+    opts+='<p style="color:var(--muted);font-size:14px;margin-top:10px">Threads: <b style="color:var(--text)">1/2x20 UNF steel threads</b> (only option for the Monocore)</p>';
+  }else if(p.options_type==="modular"){
+    opts+='<label class="opt" for="optCaliber">Caliber</label><select id="optCaliber">'+CALIBERS.map(c=>'<option>'+c+'</option>').join("")+'</select>';
+    opts+='<label class="opt" for="optThread">Thread size</label><select id="optThread">'+THREADS.map(c=>'<option>'+esc(c)+'</option>').join("")+'</select>';
+    opts+='<h4 style="margin-top:16px">Add-ons (optional)</h4>';
+    opts+='<div style="display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:end"><div><label class="opt" for="addLong">Additional long baffles — $7 each</label></div><input type="number" id="addLong" min="0" max="20" value="0"></div>';
+    opts+='<div style="display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:end;margin-top:8px"><div><label class="opt" for="addShort">Additional short baffles — $5 each</label></div><input type="number" id="addShort" min="0" max="20" value="0"></div>';
+    opts+='<div style="display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:end;margin-top:8px"><div><label class="opt" for="addCap">Additional threaded end caps — $10 each</label><select id="addCapThread">'+THREADS.map(c=>'<option>'+esc(c)+'</option>').join("")+'</select></div><input type="number" id="addCap" min="0" max="20" value="0"></div>';
+    opts+='<p id="addonTotal" style="color:var(--muted);font-size:14px;margin-top:10px"></p>';
+  }else if(p.options_type==="buster"){
+    opts+='<label class="opt" for="optBusterPart">Choose kit or individual part</label><select id="optBusterPart">'
+      +'<option value="Elite Buster Kit (full kit)" data-price="75">Full Kit — moderator, handguard, stock — $75 shipped</option>'
+      +'<option value="Elite Buster Stock" data-price="35">Buster Stock only — $35 shipped</option>'
+      +'<option value="Elite Buster Tri-Rail Picatinny Handguard" data-price="35">Buster Handguard only — $35 shipped</option>'
+      +'<option value="Elite Buster Grips" data-price="15">Buster Grips only — $15 shipped</option>'
+      +'<option value="Elite Carbine Moderator" data-price="35">Elite Carbine Moderator only — $35 shipped</option>'
+      +'</select>';
+    opts+='<label class="opt" for="optCaliber">Caliber (kit / moderator)</label><select id="optCaliber"><option>.177</option><option>.22</option></select>';
+    opts+='<p style="color:var(--muted);font-size:14px;margin-top:10px">Threads: <b style="color:var(--text)">1/2x20</b> (the Buster only comes in .177 or .22 with 1/2x20 threads)</p>';
+  }else if(p.options_type==="boxmag"){
+    opts+='<label class="opt" for="optStyle">Style</label><select id="optStyle">'+BOXMAG_STYLES.map(s=>'<option value="'+esc(s.name)+'" data-price="'+s.price+'">'+esc(s.name)+' — '+money(s.price)+' shipped</option>').join("")+'</select>';
+    opts+='<p style="font-size:14px;margin-top:12px">Need the plenum? The C88 Air 14cc plenum is required for this cover and is sold separately — <a href="https://ebay.io/m/tX4BOE" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700">buy it from the C88 Air eBay store</a>.</p>';
+    opts+='<div class="note" id="customNote">Custom engraving: after sending your order, text or email us your photo and we will turn it into an SVG for your design.</div>';
+  }
+  $("#modalBox").innerHTML='<div class="modal-grid">'
+    +'<div class="modal-photo"><img class="main" id="modalImg" src="'+esc(imgs[0])+'" alt="'+esc(p.title)+' in black PETG carbon fiber on an off-white background">'
+    +(imgs.length>1?'<div class="thumbs">'+imgs.map((im,i)=>'<button class="'+(i===0?"active":"")+'" data-img="'+esc(im)+'"><img src="'+esc(im)+'" alt=""></button>').join("")+'</div>':"")
+    +'</div><div class="modal-body"><button class="close" id="closeModal" aria-label="Close">×</button>'
+    +'<div class="kicker">'+esc(p.category||"")+(p.badge&&p.badge!=="none"?" · "+esc(p.badge):"")+'</div>'
+    +'<h2>'+esc(p.title)+'</h2>'
+    +'<div class="m-price" id="modalPrice">'+priceText(p)+' <small>shipped · free shipping · lifetime warranty</small></div>'
+    +'<p class="desc">'+esc(p.description||"")+'</p>'
+    +(lines(p.specs).length?'<h4>Specs</h4><ul>'+lines(p.specs).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>':"")
+    +(lines(p.includes).length?'<h4>What\'s included</h4><ul>'+lines(p.includes).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>':"")
+    +opts
+    +((p.category==="Moderators"||p.slug==="elite-moderator-bic-lighter-case"||p.slug==="box-mag-cover-c88-air-14cc-plenum")?'<label class="checkline"><input type="checkbox" id="engraveAdd"> Add custom engraving (image or text, printed into the part) — +$10</label>'
+    +'<div id="engraveFields" style="display:none"><input type="text" id="engraveText" maxlength="60" placeholder="Engraving text (or write: image — I will text/email it)"></div>':"")
+    +'<div class="qty-row"><div><label class="opt" for="qty">Qty</label><select id="qty" style="width:100%">'+Array.from({length:99},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join("")+'</select></div>'
+    +'<button class="btn" id="addBtn">Add to order</button></div>'
+    +'<button class="btn ghost" id="shareBtn" style="width:100%;margin-top:10px">🔗 Copy link to this product</button>'
+    +'<p style="text-align:center;margin-top:10px"><a href="/parts/'+p.slug+'.html">Open the full details page →</a></p>'
+    +'<p style="color:var(--muted);font-size:13px;margin-top:12px">Black PETG carbon fiber (PETG-CF). Print to order — allow up to 1 week. Ships same week completed, USPS Ground Advantage with tracking.</p>'
+    +'</div></div>';
+  $("#modal").classList.add("open");$("#overlay").classList.add("open");
+  document.body.style.overflow="hidden";
+  $("#closeModal").onclick=closeModal;
+  document.querySelectorAll(".thumbs button").forEach(b=>b.onclick=()=>{
+    $("#modalImg").src=b.dataset.img;
+    document.querySelectorAll(".thumbs button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+  });
+  const styleSel=$("#optStyle");
+  if(styleSel){
+    const sync=()=>{
+      const price=+styleSel.selectedOptions[0].dataset.price;
+      $("#modalPrice").innerHTML=money(price)+' <small>shipped · free shipping · lifetime warranty</small>';
+      $("#customNote").classList.toggle("show",styleSel.value==="Custom Engraved");
+    };
+    styleSel.onchange=sync;sync();
+  }
+  const addonIds=["addLong","addShort","addCap"];
+  if(document.getElementById("addLong")){
+    const upd=()=>{
+      const l=+document.getElementById("addLong").value||0,sh=+document.getElementById("addShort").value||0,cp=+document.getElementById("addCap").value||0;
+      const add=l*7+sh*5+cp*10;
+      document.getElementById("addonTotal").textContent=add>0?("Add-ons: +"+money(add)+" · Total per moderator: "+money((+p.price||0)+add)):"";
+      document.getElementById("modalPrice").innerHTML=money((+p.price||0)+add)+' <small>shipped · free shipping · lifetime warranty</small>';
+    };
+    addonIds.forEach(id=>document.getElementById(id).oninput=upd);upd();
+  }
+  const bp=$("#optBusterPart");
+  if(bp){const syncB=()=>{$("#modalPrice").innerHTML=money(+bp.selectedOptions[0].dataset.price)+' <small>shipped · free shipping · lifetime warranty</small>';};bp.onchange=syncB;syncB();}
+  const eng=$("#engraveAdd");
+  if(eng)eng.onchange=()=>{$("#engraveFields").style.display=eng.checked?"block":"none";};
+  $("#addBtn").onclick=addCurrent;
+  const sb=$("#shareBtn"); if(sb)sb.onclick=()=>{const url="https://eag3d.com/?product="+p.slug;if(navigator.share){navigator.share({title:p.title+" — EAG3D",url:url}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(url);toast("Product link copied");}};
+}
+function closeModal(){$("#modal").classList.remove("open");if(!$("#drawer").classList.contains("open")){$("#overlay").classList.remove("open");document.body.style.overflow="";}}
+function addCurrent(){
+  const p=current; if(!p)return;
+  const qty=Math.max(1,Math.min(99,parseInt($("#qty").value)||1));
+  const options=[];let unit=+p.price||0,note="";
+  if(p.options_type==="moderator"){options.push("Caliber: "+$("#optCaliber").value,"Thread: "+$("#optThread").value);}
+  else if(p.options_type==="monocore"){options.push("Caliber: "+$("#optCaliber").value,"Thread: 1/2x20 UNF steel threads","Includes felt layer for baffle section");}
+  else if(p.options_type==="modular"){
+    options.push("Caliber: "+$("#optCaliber").value,"Thread: "+$("#optThread").value);
+    const l=Math.max(0,Math.min(20,parseInt($("#addLong").value)||0));
+    const sh=Math.max(0,Math.min(20,parseInt($("#addShort").value)||0));
+    const cp=Math.max(0,Math.min(20,parseInt($("#addCap").value)||0));
+    if(l>0){options.push("Add-on: "+l+"x long baffle — "+money(l*7));unit+=l*7;}
+    if(sh>0){options.push("Add-on: "+sh+"x short baffle — "+money(sh*5));unit+=sh*5;}
+    if(cp>0){options.push("Add-on: "+cp+"x threaded end cap ("+$("#addCapThread").value+") — "+money(cp*10));unit+=cp*10;}
+  }
+  else if(p.options_type==="buster"){
+    const bp=$("#optBusterPart");unit=+bp.selectedOptions[0].dataset.price;
+    options.push("Selection: "+bp.value);
+    if(bp.value.includes("Kit")||bp.value.includes("Moderator"))options.push("Caliber: "+$("#optCaliber").value,"Thread: 1/2x20");
+  }
+  else if(p.options_type==="boxmag"){
+    const s=BOXMAG_STYLES.find(x=>x.name===$("#optStyle").value)||BOXMAG_STYLES[0];
+    unit=s.price;options.push("Style: "+s.name);
+    if(s.name==="Custom Engraved")note="Custom engraving — I'll text/email my photo";
+  }
+  if($("#engraveAdd")&&$("#engraveAdd").checked){unit+=10;options.push("Add-on: custom engraving — $10"+($("#engraveText").value.trim()?(" ("+$("#engraveText").value.trim()+")"):" — I'll text/email my image/text"));}
+  const key=p.slug+"|"+options.join("|");
+  const ex=order.find(l=>l.key===key);
+  if(ex)ex.qty+=qty; else order.push({key,slug:p.slug,title:p.title,options,unit,qty,note});
+  closeModal();renderOrder();toast(p.title+" added to your order");openDrawer();
+}
+/* ---------- order drawer ---------- */
+function orderSubtotal(){return order.reduce((s,l)=>s+l.unit*l.qty,0);}
+let couponClaimed=false,couponCode="MERRY50",couponUsed=false,couponUsedSig="";
+function dealUnits(){const units=[];let giftLeft=giftDiscount()>0?1:0;order.forEach(l=>{if(l.slug==='engraving-upsell')return;for(let i=0;i<l.qty;i++){if(giftLeft&&(l.slug==='elite-buster-grips'||l.slug==='skeletonized-ar-compatible-grip')){giftLeft--;continue}units.push(l.unit)}});return units;}
+function multiDiscount(){const units=dealUnits();units.sort((a,b)=>b-a);return units.slice(1).reduce((s,u)=>s+Math.min(15,Math.round(u*5/35)),0);}
+function couponAmt(){const sub=orderSubtotal();const active=(couponClaimed&&!couponUsed)||(couponUsedSig&&cartSignature()===couponUsedSig);return (active&&sub>=200)?sub*.5:0;}
+function dealAmt(){return Math.max(multiDiscount(),modFreeDiscount())+giftDiscount();}
+function orderDiscount(){return couponAmt()>dealAmt()?couponAmt():0;}
+function orderTotal(){return Math.max(0,orderSubtotal()-Math.max(dealAmt(),couponAmt()));}
+function giftTier(){const t=orderSubtotal();return t>=150?"FREE custom engraving, Elite Buster Grips, or Skeletonized AR Grip":t>=100?"FREE Elite Moderator Bic Lighter Case":"";}
+function modFreeDiscount(){const units=dealUnits();units.sort((a,b)=>a-b);return units.length>=4?units[0]:0;}
+function giftSlug(){const c=order.filter(l=>["elite-buster-grips","skeletonized-ar-compatible-grip","engraving-upsell"].includes(l.slug));if(!c.length||orderSubtotal()<150)return "";return c.sort((a,b)=>b.unit-a.unit)[0].slug;}
+function giftDiscount(){const t=orderSubtotal();if(t<150)return 0;const cands=order.filter(l=>l.slug==="elite-buster-grips"||l.slug==="skeletonized-ar-compatible-grip"||l.slug==="engraving-upsell");if(!cands.length)return 0;return Math.max.apply(null,cands.map(l=>l.unit));}
+function orderText(){
+  const linesOut=["Hi EAG3D! I'd like to order:",""];
+  order.forEach(l=>{
+    linesOut.push("- "+l.title+" x"+l.qty+" — "+money(l.unit*l.qty));
+    l.options.forEach(o=>linesOut.push("  "+o));
+    if(l.note)linesOut.push("  "+l.note);
+  });
+  if(orderDiscount()>0){linesOut.push("","Subtotal: "+money(orderSubtotal()),"Coupon "+couponCode+" (50% off $200+, best deal): -"+money(orderDiscount()));}
+  else{
+  if(multiDiscount()>modFreeDiscount())linesOut.push("","Subtotal: "+money(orderSubtotal()),"Multi-item discount: -"+money(multiDiscount()));else if(modFreeDiscount()>0)linesOut.push("","Subtotal: "+money(orderSubtotal()));
+  if(modFreeDiscount()>=multiDiscount()&&modFreeDiscount()>0)linesOut.push("🎁 Buy any 3, get 4th free (equal/lesser value): -"+money(modFreeDiscount()));
+  if(giftDiscount()>0)linesOut.push("🎁 Free gift discount: -"+money(giftDiscount()));}
+  if(!giftDiscount()&&giftTier())linesOut.push("🎁 "+giftTier()+" (free gift unlocked — add Buster Grips, Skeletonized AR Grip, or engraving to get it free, or lighter case ships free)");
+  linesOut.push("","Total: "+money(orderTotal())+" (free shipping included)","","Name:","Shipping address:");
+  return linesOut.join("\n");
+}
+function renderOrder(){
+  try{localStorage.setItem("eag3d-cart",JSON.stringify(order))}catch(e){}
+  const n=order.reduce((s,l)=>s+l.qty,0),total=orderTotal();
+  $("#orderCount").textContent=n;
+  $("#orderTotal").textContent=money(total);
+  const dl=$("#discountLine"),disc=orderDiscount(),sub=orderSubtotal();
+  const md=multiDiscount();
+  if(md>0||disc>0){dl.style.display="block";dl.textContent=(disc>0?"🎁 "+couponCode+" applied (best deal): -"+money(disc):(modFreeDiscount()>=md&&modFreeDiscount()>0?"🎁 4th item FREE: -"+money(modFreeDiscount())+" ":"")+(giftDiscount()>0?"🎁 Free gift: -"+money(giftDiscount())+" ":"")+(md>modFreeDiscount()?"Multi-item discount: -"+money(md):""))+" (subtotal "+money(sub)+")";}
+  else if(couponClaimed&&sub>0&&sub<200){dl.style.display="block";dl.textContent="🎁 Add "+money(200-sub)+" more to unlock 50% off with "+couponCode;}
+  else dl.style.display="none";
+  $("#drawerItems").innerHTML=order.length?order.map((l,i)=>
+    '<div class="line"><b>'+esc(l.title)+'</b>'
+    +(l.options.length?'<div class="opts">'+l.options.map(esc).join("<br>")+'</div>':"")
+    +(l.note?'<div class="opts">'+esc(l.note)+'</div>':"")
+    +'<div class="row"><label>Qty <input type="number" min="1" max="99" value="'+l.qty+'" data-qty="'+i+'"></label>'
+    +'<button class="remove" data-remove="'+i+'">Remove</button>'
+    +'<span class="amt">'+((orderDiscount()===0&&giftDiscount()>0&&l.slug===giftSlug())?(l.qty>1?money(l.unit*(l.qty-1))+' + <b style="color:#7ee2a0">1 FREE</b>':'<s style="color:var(--muted)">'+money(l.unit)+'</s> <b style="color:#7ee2a0">FREE</b>'):money(l.unit*l.qty))+'</span></div></div>').join("")
+    :'<p class="empty">Your order is empty.<br>Add a part from the shop to get started.</p>';
+  document.querySelectorAll("[data-qty]").forEach(inp=>inp.onchange=()=>{
+    order[+inp.dataset.qty].qty=Math.max(1,Math.min(99,parseInt(inp.value)||1));renderOrder();
+  });
+  document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{order.splice(+b.dataset.remove,1);renderOrder();});
+  const gw=$("#giftBarWrap"),gt=orderSubtotal()-multiDiscount();
+  if(gw){gw.style.display=order.length?"block":"none";const pct=Math.min(100,gt/150*100);$("#giftBar").style.width=pct+"%";
+  $("#giftMsg").textContent=(modFreeDiscount()>0?"🎁 4th item FREE applied! ":"")+ (gt>=150?"🎁 Free engraving, Elite Buster Grips, or Skeletonized AR Grip unlocked! Add one and it\u2019s free.":gt>=100?"🎁 Free Bic lighter case unlocked! Add "+money(150-gt)+" more for free engraving, Buster Grips, or Skeletonized AR Grip":"🎁 Add "+money(100-gt)+" more for a FREE Bic lighter case");}
+  const eu=$("#engraveUpsell");if(eu)eu.style.display=(order.length&&!order.find(l=>l.slug==="engraving-upsell"))?"block":"none";
+  const text=encodeURIComponent(orderText());
+  $("#smsLink").href="sms:"+PHONE+"?&body="+text;
+  $("#mailLink").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("EAG3D order — "+money(total))+"&body="+text;
+  const sent=order.length>0&&orderSentFor===cartSignature();
+  const pp=$("#paypalLink");
+  pp.href=total>0?PAYPAL+"/"+total:PAYPAL;
+  pp.classList.toggle("locked",!sent);
+  pp.setAttribute("aria-disabled",sent?"false":"true");
+  pp.textContent=sent?("2 · Pay "+money(total)+" with PayPal"):"2 · Pay with PayPal (send order first)";
+}
+document.addEventListener("click",e=>{if(e.target.id==="engraveUpsell"){order.push({key:"engraving-upsell",slug:"engraving-upsell",title:"Custom engraving add-on",options:["I'll text/email my image or text"],unit:10,qty:1,note:""});renderOrder();}});
+function openDrawer(){$("#drawer").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";}
+function closeDrawer(){$("#drawer").classList.remove("open");if(!$("#modal").classList.contains("open")){$("#overlay").classList.remove("open");document.body.style.overflow="";}}
+document.getElementById("wallOptIn").addEventListener("change",e=>{document.getElementById("wallFields").style.display=e.target.checked?"block":"none";});
+let wallSubmittedSig="";
+function submitWallOrder(){
+  if(!document.getElementById("wallOptIn").checked)return;
+  const sig=cartSignature(); if(wallSubmittedSig===sig)return; wallSubmittedSig=sig;
+  const anon=document.getElementById("wallAnon").checked;
+  const name=document.getElementById("wallName").value.trim();
+  if(!anon&&!name)return;
+  fetch("/.netlify/functions/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,message:document.getElementById("wallMsg").value,anonymous:anon,amount:orderTotal(),kind:"order"})}).catch(()=>{});
+}
+function markOrderSent(){
+  if(!order.length)return;
+  submitWallOrder();
+  orderSentFor=cartSignature();
+  if(orderDiscount()>0&&!couponUsed){
+    couponUsed=true;couponUsedSig=orderSentFor;
+    try{localStorage.setItem("eag3d_coupon_used_"+couponCode,couponUsedSig);}catch(e){}
+  }
+  setTimeout(renderOrder,300);
+}
+$("#smsLink").addEventListener("click",markOrderSent);
+$("#mailLink").addEventListener("click",markOrderSent);
+$("#paypalLink").addEventListener("click",e=>{
+  if(!order.length||orderSentFor!==cartSignature()){e.preventDefault();toast("Send your order by text or email first — then PayPal unlocks.");}
+});
+function openMenu(){$("#sideMenu").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";}
+function closeMenu(){$("#sideMenu").classList.remove("open");if(!$("#drawer").classList.contains("open")&&!$("#modal").classList.contains("open")){$("#overlay").classList.remove("open");document.body.style.overflow="";}}
+$("#menuBtn").onclick=openMenu;
+$("#closeMenu").onclick=closeMenu;
+document.querySelectorAll("#sideMenu a").forEach(a=>a.addEventListener("click",()=>{
+  if(a.dataset.menuCat){
+    document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===a.dataset.menuCat));
+    renderShop(a.dataset.menuCat);
+  }
+  closeMenu();
+}));
+$("#openDrawer").onclick=openDrawer;
+$("#closeDrawer").onclick=closeDrawer;
+$("#overlay").onclick=()=>{closeModal();closeDrawer();closeMenu();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDrawer();closeMenu();}});
+let toastTimer;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.classList.remove("show");},2600);}
+/* ---------- load products from GitHub (Pages CMS source of truth) ---------- */
+function parseFrontmatter(text){
+  const m=text.match(/^---\r?\n([\s\S]*?)\r?\n---/); if(!m)return null;
+  const out={};const linesArr=m[1].split(/\r?\n/);
+  for(let i=0;i<linesArr.length;i++){
+    const mm=linesArr[i].match(/^([A-Za-z0-9_]+):\s*(.*)$/); if(!mm)continue;
+    const key=mm[1];let val=mm[2].trim();
+    if(val==="|"||val===">"){
+      const buf=[];
+      while(i+1<linesArr.length&&(/^\s+/.test(linesArr[i+1])||linesArr[i+1].trim()==="")){i++;buf.push(linesArr[i].replace(/^\s{1,4}/,""));}
+      out[key]=buf.join("\n").trim();continue;
+    }
+    if(/^".*"$/.test(val)){try{val=JSON.parse(val);}catch(e){val=val.slice(1,-1);}}
+    else if(/^'.*'$/.test(val))val=val.slice(1,-1);
+    else if(val==="true")val=true;
+    else if(val==="false")val=false;
+    else if(/^-?\d+(\.\d+)?$/.test(val))val=parseFloat(val);
+    out[key]=val;
+  }
+  return out;
+}
+function detectRef(){
+  const q=new URLSearchParams(location.search).get("ref");
+  if(q)return q;
+  const m=location.hostname.match(/^(.+?)--[^.]+\.netlify\.app$/);
+  if(m&&m[1]!=="deploy-preview"&&!m[1].startsWith("deploy-preview")){try{return decodeURIComponent(m[1]);}catch(e){return m[1];}}
+  return "main";
+}
+async function loadFromGitHub(){
+  try{
+    const ref=detectRef();
+    const res=await fetch("https://api.github.com/repos/EAG3D/eag3d-website./contents/products?ref="+encodeURIComponent(ref),{headers:{Accept:"application/vnd.github+json"}});
+    if(!res.ok)return;
+    const files=await res.json();
+    if(!Array.isArray(files))return;
+    const mds=files.filter(f=>f.name.endsWith(".md")&&f.download_url);
+    const products=[];
+    for(const f of mds){
+      try{
+        const r=await fetch(f.download_url); if(!r.ok)continue;
+        const data=parseFrontmatter(await r.text());
+        if(data&&data.title){data.slug=f.name.replace(/\.md$/,"");products.push(data);}
+      }catch(e){}
+    }
+    if(products.length>=FALLBACK_PRODUCTS.length){PRODUCTS=products;render();}
+  }catch(e){/* keep fallback */}
+}
+render();renderOrder();loadFromGitHub();
+
+/* ---------- Ballistics calculator: FPS + grains -> FPE ---------- */
+(function(){
+  const fpsEl=document.getElementById("calcFps"),grEl=document.getElementById("calcGr");
+  const out=document.getElementById("calcFpe"),jOut=document.getElementById("calcJoules");
+  function calc(){
+    const fps=parseFloat(fpsEl.value),gr=parseFloat(grEl.value);
+    if(!(fps>0)||!(gr>0)){out.textContent="—";jOut.textContent="";return;}
+    const fpe=(gr*fps*fps)/450240;
+    out.textContent=fpe.toFixed(1);
+    jOut.textContent="≈ "+(fpe*1.35582).toFixed(1)+" joules";
+  }
+  const targetEl=document.getElementById("calcTargetFpe"),needOut=document.getElementById("calcNeedFps");
+  function calcReverse(){
+    const target=parseFloat(targetEl.value),gr=parseFloat(grEl.value);
+    needOut.textContent=(target>0&&gr>0)?Math.round(Math.sqrt(target*450240/gr)):"—";
+  }
+  function calcAll(){calc();calcReverse();}
+  fpsEl.addEventListener("input",calcAll);grEl.addEventListener("input",calcAll);targetEl.addEventListener("input",calcAll);
+  document.querySelectorAll("[data-gr]").forEach(b=>b.onclick=()=>{grEl.value=b.dataset.gr;calcAll();});
+  calcAll();
+})();
+
+/* ---------- Donation goal progress (auto-updated via PayPal IPN) ---------- */
+(function(){
+  const fill=document.getElementById("goalFill"),text=document.getElementById("goalText");
+  fetch("/goal.md?t="+Date.now()).then(r=>r.text()).then(txt=>{
+    const raised=parseFloat((txt.match(/raised:\s*([\d.]+)/)||[])[1])||0;
+    const goal=parseFloat((txt.match(/goal:\s*([\d.]+)/)||[])[1])||2000;
+    const pct=Math.min(100,raised/goal*100);
+    fill.style.width=pct+"%";
+    text.innerHTML="<span>$"+raised.toLocaleString(undefined,{maximumFractionDigits:2})+"</span> raised of $"+goal.toLocaleString()+" goal ("+pct.toFixed(2)+"%) — every order and donation counts";
+  }).catch(()=>{text.textContent="Goal: $2,000 — every order and donation counts";});
+})();
+/* ---------- Supporter wall ---------- */
+(function(){
+  const wall=document.getElementById("supportWall");
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  fetch("/.netlify/functions/messages").then(r=>r.json()).then(d=>{
+    if(d.messages&&d.messages.length){
+      wall.innerHTML=d.messages.map(m=>'<div class="wall-card"><div class="who">'+esc(m.name)+'</div>'+(m.amount?'<div class="amt">$'+(+m.amount).toLocaleString()+' '+(m.kind==="order"?"order":"donation")+'</div>':'')+(m.message?'<p>'+esc(m.message)+'</p>':'')+'</div>').join("");
+    }
+  }).catch(()=>{});
+  const msg=document.getElementById("supportMsg"),count=document.getElementById("supportCount");
+  msg.addEventListener("input",()=>count.textContent=msg.value.length);
+  const anon=document.getElementById("supportAnon"),name=document.getElementById("supportName");
+  anon.addEventListener("change",()=>{name.disabled=anon.checked;name.placeholder=anon.checked?"Anonymous":"e.g. Mike from Ohio";});
+  let wallDonateSig="";
+  document.getElementById("donateBtn").addEventListener("click",()=>{
+    const status=document.getElementById("supportStatus");
+    const hasWall=anon.checked||name.value.trim()||msg.value.trim();
+    if(!hasWall)return;
+    if(!anon.checked&&!name.value.trim()){status.textContent="Add your name for the wall, or check \"Post anonymously.\"";return;}
+    const amtBtn=document.querySelector("[data-donate].active");
+    const custom=parseFloat(document.getElementById("donateCustom").value);
+    const amount=custom>0?custom:(amtBtn?+amtBtn.dataset.donate:0);
+    if(!(amount>0)){status.textContent="Pick a donation amount above and you'll be added to the wall when you donate.";return;}
+    const sig=name.value+"|"+msg.value+"|"+amount+"|"+anon.checked;
+    if(wallDonateSig===sig)return; wallDonateSig=sig;
+    fetch("/.netlify/functions/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.value,message:msg.value,anonymous:anon.checked,amount:amount,kind:"donation"})})
+      .then(r=>{if(r.ok)status.textContent="Thank you! You're on the supporter wall.";})
+      .catch(()=>{});
+  });
+})();
+/* ---------- Analytics (counts only, no personal data) ---------- */
+(function(){try{fetch("/.netlify/functions/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"view"})});}catch(e){}})();
+/* ---------- Notify signup ---------- */
+(function(){const btn=document.getElementById("notifyBtn");if(!btn)return;
+btn.addEventListener("click",()=>{const st=document.getElementById("notifyStatus");
+const email=document.getElementById("notifyEmail").value.trim();
+if(!email){st.textContent="Enter your email first.";return;}
+st.textContent="Signing you up…";
+fetch("/.netlify/functions/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,website:document.getElementById("notifyWebsite").value})})
+.then(r=>{if(!r.ok)throw 0;st.textContent="You're on the list — thank you!";document.getElementById("notifyEmail").value="";})
+.catch(()=>st.textContent="That email didn't look right — check it and try again.");});})();
+/* ---------- Reviews ---------- */
+(function(){
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const list=document.getElementById("reviewList"),summary=document.getElementById("reviewSummary");
+  function load(){
+    fetch("/.netlify/functions/reviews").then(r=>r.json()).then(d=>{
+      const revs=d.reviews||[];
+      if(!revs.length)return;
+      const avg=revs.reduce((a,r)=>a+r.rating,0)/revs.length;
+      summary.textContent="★ "+avg.toFixed(1)+" average from "+revs.length+" review"+(revs.length===1?"":"s");
+      list.innerHTML=revs.map(r=>'<div class="wall-card"><div class="stars">'+"★".repeat(r.rating)+"☆".repeat(5-r.rating)+'</div><div class="who">'+esc(r.name)+'</div><div class="amt">'+esc(r.product)+'</div><p>'+esc(r.text)+'</p></div>').join("");
+    }).catch(()=>{});
+  }
+  load();
+  let rating=5;const pick=document.getElementById("starPick");
+  function drawStars(){pick.innerHTML=[1,2,3,4,5].map(i=>'<button type="button" data-star="'+i+'" class="'+(i<=rating?"on":"")+'" aria-label="'+i+' stars">★</button>').join("");
+    pick.querySelectorAll("button").forEach(b=>b.onclick=()=>{rating=+b.dataset.star;drawStars();});}
+  drawStars();
+  document.getElementById("revSubmit").addEventListener("click",()=>{
+    const status=document.getElementById("revStatus");
+    const name=document.getElementById("revName").value.trim(),text=document.getElementById("revText").value.trim();
+    if(!name||!text){status.textContent="Add your name and a few words first.";return;}
+    status.textContent="Posting…";
+    fetch("/.netlify/functions/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,text:text,product:document.getElementById("revProduct").value,rating:rating,website:document.getElementById("revWebsite").value})})
+      .then(r=>{if(!r.ok)throw 0;status.textContent="Thank you! Your review is live below.";document.getElementById("revText").value="";load();})
+      .catch(()=>status.textContent="Couldn't post just now — try again in a bit.");
+  });
+})();
+/* ---------- Donate buttons ---------- */
+(function(){
+  const btn=document.getElementById("donateBtn"),custom=document.getElementById("donateCustom");
+  let amount=0;
+  function refresh(){
+    const c=parseFloat(custom.value);
+    const amt=(c>0)?c:amount;
+    btn.href=amt>0?"https://www.paypal.me/BennyLo420/"+amt:"https://www.paypal.me/BennyLo420";
+    btn.textContent=amt>0?("❤️ Donate $"+amt+" with PayPal"):"❤️ Donate with PayPal";
+  }
+  document.querySelectorAll("[data-donate]").forEach(b=>b.onclick=()=>{
+    amount=+b.dataset.donate;custom.value="";
+    document.querySelectorAll("[data-donate]").forEach(x=>x.classList.toggle("active",x===b));
+    refresh();
+  });
+  custom.addEventListener("input",()=>{document.querySelectorAll("[data-donate]").forEach(x=>x.classList.remove("active"));refresh();});
+  refresh();
+})();
+/* ---------- Shot string / clicks / trajectory / air efficiency ---------- */
+(function(){
+  const $=id=>document.getElementById(id);
+  /* shot string */
+  function shotString(){
+    const vals=($("ssInput").value.match(/\d+(\.\d+)?/g)||[]).map(Number).filter(v=>v>0);
+    const gr=parseFloat($("ssGr").value);
+    if(!vals.length){["ssAvg","ssEs","ssSd","ssFpe","ssCount"].forEach(id=>$(id).textContent="—");return;}
+    const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+    const es=Math.max(...vals)-Math.min(...vals);
+    const sd=vals.length>1?Math.sqrt(vals.reduce((a,v)=>a+(v-avg)**2,0)/(vals.length-1)):0;
+    $("ssAvg").textContent=avg.toFixed(1);
+    $("ssEs").textContent=es.toFixed(0);
+    $("ssSd").textContent=sd.toFixed(1);
+    $("ssFpe").textContent=gr>0?(gr*avg*avg/450240).toFixed(1):"—";
+    $("ssCount").textContent=vals.length;
+  }
+  $("ssInput").addEventListener("input",shotString);$("ssGr").addEventListener("input",shotString);shotString();
+  /* scope clicks */
+  function clicks(){
+    const off=parseFloat($("clickOffset").value),dist=parseFloat($("clickDist").value),type=$("clickValue").value;
+    if(!(off>=0)||!(dist>0)){$("clickOut").textContent="—";$("clickDetail").textContent="";return;}
+    const moa=off/(dist*36)*3437.75, mrad=off/(dist*36)*1000;
+    const per=type.endsWith("moa")?parseFloat(type):parseFloat(type);
+    const n=type.endsWith("moa")?moa/per:mrad/per;
+    $("clickOut").textContent=Math.round(n);
+    $("clickDetail").textContent=moa.toFixed(2)+" MOA · "+mrad.toFixed(2)+" MRAD";
+  }
+  ["clickOffset","clickDist","clickValue"].forEach(id=>$(id).addEventListener("input",clicks));clicks();
+  /* trajectory: exponential velocity decay from BC, numeric integration */
+  function trajectory(){
+    const v0=parseFloat($("trFps").value),gr=parseFloat($("trGr").value),bc=parseFloat($("trBc").value),
+      zeroYd=parseFloat($("trZero").value),scopeIn=parseFloat($("trScope").value),maxYd=parseFloat($("trMax").value);
+    const body=$("trBody");
+    if(!(v0>0&&gr>0&&bc>0&&zeroYd>0&&maxYd>=20)){body.innerHTML="";return;}
+    const k=0.0000576/bc; /* per foot */
+    const velAt=ft=>v0*Math.exp(-k*ft);
+    function dropInches(yd,angle){
+      /* integrate time and vertical position in 1-yard steps */
+      let t=0;const steps=Math.max(1,Math.round(yd));
+      for(let i=0;i<steps;i++){const ft=(i+.5)*3;t+=3/velAt(ft);}
+      const yFt=-scopeIn/12+Math.tan(angle)*yd*3-16.087*t*t;
+      return {yIn:yFt*12,t};
+    }
+    /* solve launch angle for zero (bisection) */
+    let lo=-0.01,hi=0.05;
+    for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(dropInches(zeroYd,mid).yIn<0)lo=mid;else hi=mid;}
+    const angle=(lo+hi)/2;
+    let rows="";
+    for(let yd=10;yd<=maxYd;yd+=10){
+      const {yIn}=dropInches(yd,angle);
+      const v=velAt(yd*3),fpe=gr*v*v/450240;
+      const holdMoa=-yIn/(yd*36)*3437.75,holdMil=-yIn/(yd*36)*1000;
+      rows+="<tr><td>"+yd+" yd</td><td>"+(yIn>=0?"+":"")+yIn.toFixed(1)+"</td><td>"+
+        (Math.abs(yIn)<0.05?"—":holdMoa.toFixed(1)+" MOA / "+holdMil.toFixed(1)+" MIL")+
+        "</td><td>"+Math.round(v)+" FPS</td><td>"+fpe.toFixed(1)+" FPE</td></tr>";
+    }
+    body.innerHTML=rows;
+  }
+  ["trFps","trGr","trBc","trZero","trScope","trMax"].forEach(id=>$(id).addEventListener("input",trajectory));trajectory();
+  /* air efficiency */
+  function airEff(){
+    const cc=parseFloat($("aeTank").value),start=parseFloat($("aeStart").value),end=parseFloat($("aeEnd").value),
+      shots=parseFloat($("aeShots").value),fpe=parseFloat($("aeFpe").value);
+    if(!(cc>0&&start>end&&shots>0&&fpe>0)){["aeEff","aePerShot","aeTotal"].forEach(id=>$(id).textContent="—");return;}
+    const airIn3=(cc/16.387)*((start-end)/14.696);
+    $("aeEff").textContent=(fpe*shots/airIn3).toFixed(2);
+    $("aePerShot").textContent=((start-end)/shots).toFixed(1);
+    $("aeTotal").textContent=Math.round(fpe*shots);
+  }
+  ["aeTank","aeStart","aeEnd","aeShots","aeFpe"].forEach(id=>$(id).addEventListener("input",airEff));airEff();
+})();
+/* ---------- Seasonal overlay: auto holiday themes ---------- */
+(function(){
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
+  function easterSunday(yr){const a=yr%19,b=Math.floor(yr/100),c=yr%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return new Date(yr,mo-1,da);}
+  const easter=easterSunday(y),easterStart=new Date(easter);easterStart.setDate(easter.getDate()-7);
+  const thanksgiving=(()=>{const nov1=new Date(y,10,1);const offset=(4-nov1.getDay()+7)%7;return new Date(y,10,1+offset+21);})();
+  const thanksStart=new Date(thanksgiving);thanksStart.setDate(thanksgiving.getDate()-3);
+  const thanksEnd=new Date(thanksgiving);thanksEnd.setDate(thanksgiving.getDate()+3);
+  const today=new Date(y,m,d);
+  let theme=null;
+  if(m===11&&d<=25)theme="christmas";
+  else if((m===11&&d>=26)||(m===0&&d===1))theme="newyear";
+  else if(m===1&&d>=1&&d<=14)theme="valentine";
+  else if(m===2&&d>=10&&d<=17)theme="patrick";
+  else if(today>=easterStart&&today<=easter)theme="easter";
+  else if((m===5&&d>=28)||(m===6&&d<=4))theme="july";
+  else if(m===9&&d>=17)theme="halloween";
+  else if(today>=thanksStart&&today<=thanksEnd)theme="thanksgiving";
+  if(!theme){["lights","snowCanvas","musicBtn","presentBtn","presentPop"].forEach(id=>{const el=document.getElementById(id);if(el)el.remove();});return;}
+  document.body.classList.add("theme-"+theme);
+  const lights=document.getElementById("lights");
+  for(let i=0;i<60;i++)lights.appendChild(document.createElement("i"));
+  /* falling particles, shape per theme */
+  const SHAPES={christmas:"snow",newyear:"confetti",valentine:"heart",patrick:"clover",easter:"egg",july:"confetti",halloween:"pumpkin",thanksgiving:"leaf"};
+  const COLORS={newyear:["#ffd24d","#ffffff","#c0c8d8","#ffb84d"],valentine:["#ff4d6d","#ff8fab","#ffffff","#c9184a"],
+    patrick:["#2ecc71","#ffd24d","#ffffff","#27ae60"],easter:["#ffb3d9","#a8e6ff","#fff3a3","#b8f1cc"],
+    july:["#ff4d4d","#ffffff","#4d7cff","#ffd24d"],halloween:["#ff8c1a","#9b59ff","#7ee23c","#ff4d4d"],
+    thanksgiving:["#e67e22","#ffd24d","#c0392b","#a8b545"]};
+  {
+    const cv=document.getElementById("snowCanvas"),ctx=cv.getContext("2d");
+    let W=0,H=0,flakes=[];
+    function size(force){if(!force&&Math.abs(innerWidth-W)<2)return;W=cv.width=innerWidth;H=cv.height=Math.max(innerHeight,document.documentElement.clientHeight);
+      flakes=Array.from({length:Math.min(110,Math.max(60,W/12))},()=>({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.2,s:.45+Math.random()*1.0,drift:Math.random()*1.0-.5,ph:Math.random()*6.28}));}
+    size(true);let rzT;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>size(false),250);});
+    function drawShape(f,i,t){
+      const shape=SHAPES[theme],col=(COLORS[theme]||[])[i%4];
+      ctx.save();ctx.translate(f.x,f.y);
+      if(shape==="snow"){ctx.fillStyle="rgba(255,255,255,.8)";ctx.beginPath();ctx.arc(0,0,f.r,0,6.29);ctx.fill();}
+      else if(shape==="confetti"){ctx.rotate(t/700+f.ph);ctx.fillStyle=col;ctx.fillRect(-f.r*1.4,-f.r*.7,f.r*2.8,f.r*1.4);}
+      else if(shape==="heart"){const r=f.r*2.2;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,r*.9);ctx.bezierCurveTo(-r*1.4,0,-r*.7,-r*1.1,0,-r*.35);ctx.bezierCurveTo(r*.7,-r*1.1,r*1.4,0,0,r*.9);ctx.fill();}
+      else if(shape==="clover"){ctx.fillStyle=col;for(let k=0;k<3;k++){const a=k*2.09+f.ph;ctx.beginPath();ctx.arc(Math.cos(a)*f.r*1.3,Math.sin(a)*f.r*1.3,f.r*1.5,0,6.29);ctx.fill();}}
+      else if(shape==="egg"){ctx.rotate(Math.sin(t/900+f.ph)*.5);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,0,f.r*1.7,f.r*2.3,0,0,6.29);ctx.fill();}
+      else if(shape==="pumpkin"){ctx.fillStyle="#ff8c1a";ctx.beginPath();ctx.ellipse(0,0,f.r*2.4,f.r*2,0,0,6.29);ctx.fill();ctx.fillStyle="#2e7d32";ctx.fillRect(-f.r*.35,-f.r*2.7,f.r*.7,f.r*.9);}
+      else if(shape==="leaf"){ctx.rotate(t/800+f.ph);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,0,f.r*1.2,f.r*2.4,0,0,6.29);ctx.fill();}
+      ctx.restore();
+    }
+    let lastT=0;
+    (function fall(t){
+      const dt=Math.min(50,t-lastT||16.7)/16.7;lastT=t;
+      ctx.clearRect(0,0,W,H);
+      flakes.forEach((f,i)=>{
+        f.y+=f.s*dt;f.x+=(f.drift+Math.sin(t/900+f.ph)*.35)*dt;
+        if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
+        if(f.x>W+6)f.x=-6; if(f.x<-6)f.x=W+6;
+        drawShape(f,i,t);
+      });
+      requestAnimationFrame(fall);
+    })(0);
+  }
+  /* music: public-domain melodies, synthesized, off until tapped */
+  const NOTES={G3:196,C4:261.63,D4:293.66,E4:329.63,F4:349.23,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
+  const JINGLE=[["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]];
+  const WE_WISH=[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["B4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["A4",.5],["B4",.5],["A4",1],["G4",2]];
+  const DECK=[["C5",1],["A4",.5],["G4",.5],["F4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",2],["B4",1],["C5",1],["A4",.5],["G4",.5],["F4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",2]];
+  const TREE=[["C4",1],["F4",1.5],["F4",.5],["F4",1],["G4",1],["A4",1],["A4",1],["A4",1],["B4",1],["B4",1],["C5",1],["C5",1],["C5",1],["D5",1],["D5",1],["E5",1],["F5",2],["C5",1],["C5",1],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["G4",1],["F4",2]];
+  const SILENT=[["G4",1.5],["A4",.5],["G4",1],["E4",3],["G4",1.5],["A4",.5],["G4",1],["E4",3],["D5",2],["D5",1],["B4",3],["C5",2],["C5",1],["G4",3],["A4",2],["A4",1],["C5",1.5],["B4",.5],["A4",1],["G4",1.5],["A4",.5],["G4",1],["E4",3]];
+  const JOY=[["C5",1.5],["B4",.5],["A4",1],["G4",1],["F4",1],["E4",1],["D4",1],["C4",2],["G4",1],["A4",1],["A4",.5],["B4",.5],["B4",1],["C5",2],["C5",1],["B4",.5],["A4",.5],["G4",.5],["F4",.5],["E4",1],["F4",1],["G4",1],["F4",.5],["E4",.5],["D4",1],["C4",3]];
+  const AULD=[["C4",1],["F4",1.5],["F4",.5],["F4",1],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["F4",1],["F4",1],["A4",1],["C5",2],["D5",1],["C5",1.5],["A4",.5],["F4",1],["G4",1],["A4",1],["F4",1],["D4",1],["D4",1],["C4",1],["F4",3]];
+  const SWEETHEART=[["C4",1],["E4",1],["G4",2],["G4",1],["A4",1],["G4",1],["E4",2],["C4",1],["E4",1],["G4",2],["A4",1],["G4",1],["E4",1],["D4",2],["E4",1],["G4",1],["C5",2],["B4",1],["A4",1],["G4",1],["E4",1],["D4",1],["E4",1],["C4",3]];
+  const DANNY=[["E4",1],["G4",1],["A4",1],["B4",1],["C5",1.5],["B4",.5],["A4",1],["G4",1],["E4",1],["G4",1],["A4",2],["B4",1],["C5",1],["D5",1],["C5",1],["B4",1],["A4",1],["G4",1],["E4",1],["G4",1],["A4",3]];
+  const SPRING=[["C4",1],["E4",1],["G4",1],["C5",1],["B4",1],["G4",1],["A4",1],["E4",1],["F4",1],["A4",1],["C5",1],["B4",1],["G4",1],["E4",1],["D4",1],["C4",2]];
+  const YANKEE=[["C4",1],["C4",1],["D4",1],["E4",1],["C4",1],["E4",1],["D4",1],["G3",2],["C4",1],["C4",1],["D4",1],["E4",1],["C4",2],["B4",1],["B4",1],["C5",1],["C5",1],["D5",1],["E5",1],["F5",1],["E5",1],["D5",1],["C5",1],["B4",1],["G4",1],["A4",1],["B4",1],["C5",1],["C5",1],["C5",2]];
+  const MOUNTAIN=[["E4",1],["Fs4",1],["G4",1],["A4",1],["B4",1],["G4",1],["B4",2],["A4",1],["Fs4",1],["A4",2],["G4",1],["E4",1],["G4",2],["E4",1],["Fs4",1],["G4",1],["A4",1],["B4",1],["G4",1],["B4",2],["B4",1],["C5",1],["D5",1],["B4",1],["A4",1],["Fs4",1],["G4",2]];
+  const RIVER=[["G4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["E5",2],["D5",1],["C5",1],["B4",1],["A4",1],["G4",1],["A4",1],["B4",1],["G4",2],["G4",1],["G4",1],["A4",1],["B4",1],["C5",1],["D5",1],["E5",2],["D5",1],["B4",1],["A4",1],["G4",1],["A4",1],["B4",1],["G4",2]];
+  const THEME_SONGS={
+    christmas:[{name:"Jingle Bells",notes:JINGLE},{name:"We Wish You a Merry Christmas",notes:WE_WISH},{name:"Deck the Halls",notes:DECK},{name:"O Christmas Tree",notes:TREE},{name:"Silent Night",notes:SILENT},{name:"Joy to the World",notes:JOY}],
+    newyear:[{name:"Auld Lang Syne",notes:AULD}],
+    valentine:[{name:"Let Me Call You Sweetheart",notes:SWEETHEART}],
+    patrick:[{name:"Danny Boy",notes:DANNY}],
+    easter:[{name:"Spring theme",notes:SPRING}],
+    july:[{name:"Yankee Doodle",notes:YANKEE}],
+    halloween:[{name:"In the Hall of the Mountain King",notes:MOUNTAIN}],
+    thanksgiving:[{name:"Over the River",notes:RIVER}]
+  };
+  const SONGS=THEME_SONGS[theme];let songIdx=0;
+  let audio=null,playing=false,timer=null;
+  const btn=document.getElementById("musicBtn");
+  const LABELS={christmas:"🎄 Play Christmas music",newyear:"🎆 Play New Year music",valentine:"💘 Play Valentine music",patrick:"☘️ Play Irish music",easter:"🐰 Play Easter music",july:"🎆 Play July 4th music",halloween:"🎃 Play Halloween music",thanksgiving:"🦃 Play Thanksgiving music"};
+  const playLabel=LABELS[theme];btn.textContent=playLabel;
+  function playLoop(){
+    if(!playing)return;
+    const song=SONGS[songIdx%SONGS.length];songIdx++;
+    btn.textContent="🔇 Stop music · "+song.name;
+    const beat=.34;let t=audio.currentTime+.05;
+    for(const [n,d] of song.notes){
+      const o=audio.createOscillator(),g=audio.createGain();
+      o.type="triangle";o.frequency.value=NOTES[n];
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(.17,t+.03);
+      g.gain.exponentialRampToValueAtTime(.001,t+beat*d*.95);
+      o.connect(g).connect(audio.destination);o.start(t);o.stop(t+beat*d);
+      t+=beat*d;
+    }
+    timer=setTimeout(playLoop,(t-audio.currentTime+1.2)*1000);
+  }
+  btn.onclick=()=>{
+    if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+    playing=!playing;
+    if(playing){audio.resume();playLoop();}
+    else{clearTimeout(timer);audio.suspend();btn.textContent=playLabel;}
+  };
+  /* New Year's Eve ball drop: descends over the last hour, lands at midnight local */
+  if((m===11&&d===31)||(m===0&&d===1)){
+    const wrap=document.createElement("div");wrap.id="ballDrop";
+    wrap.innerHTML='<div class="pole"></div><div class="ball">✨</div><div class="count"></div>';
+    document.body.appendChild(wrap);
+    const ball=wrap.querySelector(".ball"),count=wrap.querySelector(".count");
+    const midnight=new Date(y+(m===11?1:0),0,1,0,0,0,0);
+    let celebrated=false;
+    function tickBall(){
+      const ms=midnight-new Date();
+      const trackH=wrap.clientHeight-34-46;
+      if(ms<=0){
+        ball.style.top=trackH+"px";count.textContent="🎆 Happy New Year!";
+        if(!celebrated){celebrated=true;toast("🎆 Happy New Year from EAG3D!");}
+        return;
+      }
+      const progress=Math.min(1,Math.max(0,1-ms/3600000));
+      ball.style.top=(progress*trackH)+"px";
+      const sec=Math.floor(ms/1000),hh=Math.floor(sec/3600),mm2=Math.floor(sec%3600/60),ss=sec%60;
+      count.textContent="⏳ "+hh+":"+String(mm2).padStart(2,"0")+":"+String(ss).padStart(2,"0");
+      setTimeout(tickBall,250);
+    }
+    tickBall();
+  }
+  /* Holiday present coupon: 50% off $200+, auto-applied, every themed holiday */
+  const COUPONS={
+    christmas:{code:"MERRY50",emoji:"🎁",title:"Merry Christmas!",from:"A present from EAG3D"},
+    newyear:{code:"NEWYEAR50",emoji:"🎆",title:"Happy New Year!",from:"A New Year present from EAG3D"},
+    valentine:{code:"CUPID50",emoji:"💘",title:"Happy Valentine's Day!",from:"A Valentine from EAG3D"},
+    patrick:{code:"LUCKY50",emoji:"☘️",title:"Happy St. Patrick's Day!",from:"A lucky present from EAG3D"},
+    easter:{code:"BUNNY50",emoji:"🐰",title:"Happy Easter!",from:"An Easter present from EAG3D"},
+    july:{code:"FREEDOM50",emoji:"🎆",title:"Happy 4th of July!",from:"A July 4th present from EAG3D"},
+    halloween:{code:"SPOOKY50",emoji:"🎃",title:"Happy Halloween!",from:"A Halloween treat from EAG3D"},
+    thanksgiving:{code:"THANKS50",emoji:"🦃",title:"Happy Thanksgiving!",from:"A thank-you present from EAG3D"}
+  };
+  const cp=COUPONS[theme];
+  couponCode=cp.code;
+  /* coupon active for the 7-day span ending on the holiday itself */
+  const holidayDate={christmas:new Date(y,11,25),newyear:new Date(y+(m===11?1:0),0,1),
+    valentine:new Date(y,1,14),patrick:new Date(y,2,17),easter:easter,
+    july:new Date(y,6,4),halloween:new Date(y,9,31),thanksgiving:thanksgiving}[theme];
+  const couponStart=new Date(holidayDate);couponStart.setDate(holidayDate.getDate()-(theme==="christmas"?7:6));
+  const couponActive=today>=couponStart&&today<=holidayDate;
+  const pop0=document.getElementById("presentPop"),pBtn0=document.getElementById("presentBtn");
+  if(!couponActive){pop0.remove();pBtn0.remove();return;}
+  try{
+    couponClaimed=localStorage.getItem("eag3d_coupon_"+cp.code)==="1"||(cp.code==="MERRY50"&&localStorage.getItem("eag3d_merry50")==="1");
+    couponUsedSig=localStorage.getItem("eag3d_coupon_used_"+cp.code)||"";
+    couponUsed=!!couponUsedSig;
+  }catch(e){}
+  const pop=document.getElementById("presentPop"),pBtn=document.getElementById("presentBtn");
+  pBtn.textContent=cp.emoji;pBtn.setAttribute("aria-label","Open "+cp.title+" present");
+  pop.querySelector(".big").textContent=cp.emoji;
+  pop.querySelector("h2").textContent=cp.title;
+  pop.querySelector("p").innerHTML=cp.from+': <b style="color:var(--text)">50% off your order of $200 or more</b>. Claim it and the discount applies automatically in your order — no code to type at checkout. One use per customer, this week only.';
+  const claimBtn=document.getElementById("presentClaim"),codeEl=document.getElementById("presentCode");
+  codeEl.textContent=cp.code;
+  function refreshPresent(){
+    if(couponUsed){codeEl.style.display="block";claimBtn.textContent="Already used — thanks for ordering!";}
+    else if(couponClaimed){codeEl.style.display="block";claimBtn.textContent="Applied — keep shopping "+cp.emoji;}
+  }
+  refreshPresent();renderOrder();
+  pBtn.onclick=()=>{pop.classList.add("open");};
+  document.getElementById("presentClose").onclick=()=>{pop.classList.remove("open");try{sessionStorage.setItem("eag3d_present_seen_"+cp.code,"1");}catch(e){}};
+  pop.addEventListener("click",e=>{if(e.target===pop)pop.classList.remove("open");});
+  claimBtn.onclick=()=>{
+    if(couponUsed){pop.classList.remove("open");}
+    else if(!couponClaimed){
+      couponClaimed=true;try{localStorage.setItem("eag3d_coupon_"+cp.code,"1");}catch(e){}
+      refreshPresent();renderOrder();toast(cp.emoji+" "+cp.code+" claimed — 50% off orders $200+");
+    }else pop.classList.remove("open");
+  };
+  let seen=false;try{seen=sessionStorage.getItem("eag3d_present_seen_"+cp.code)==="1";}catch(e){}
+  if(!couponClaimed&&!couponUsed&&!seen)setTimeout(()=>pop.classList.add("open"),1400);
+})();
+/* deep links: eag3d.com/?product=slug opens that product */
+(function(){try{var q=new URLSearchParams(location.search).get("product");if(q)setTimeout(function(){openProduct(q);},600);}catch(e){}})();
+</script>
+<!-- deploy: off-white photos -->
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/guides/*"},"eagerness":"moderate"},{"where":{"href_matches":"/parts/*"},"eagerness":"moderate"}]}</script>
+<button id="toTop" aria-label="Back to top" title="Back to top" style="position:fixed;right:16px;bottom:16px;z-index:90;width:48px;height:48px;border-radius:50%;border:1px solid #d4af37;background:#111;color:#d4af37;font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 4px 14px rgba(0,0,0,.45)">↑</button>
+<script>(function(){var b=document.getElementById('toTop');function t(){var s=window.scrollY>600;b.style.opacity=s?'1':'0';b.style.pointerEvents=s?'auto':'none';}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+/* search + sort */
+function cards(){return $$('#shopGrid > *')}
+var search=$('#shopSearch'),sort=$('#shopSort');
+if(search)search.addEventListener('input',function(){var q=search.value.toLowerCase();cards().forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(q)>-1?'':'none'})});
+if(sort)sort.addEventListener('change',function(){var g=$('#shopGrid');if(!g)return;var cs=cards();function price(c){var m=c.textContent.match(/\$(\d+)/);return m?+m[1]:9999}cs.sort(function(a,b){if(sort.value==='low')return price(a)-price(b);if(sort.value==='high')return price(b)-price(a);if(sort.value==='az')return a.textContent.localeCompare(b.textContent);return 0});cs.forEach(function(c){g.appendChild(c)})});
+/* recently viewed */
+document.addEventListener('click',function(e){var card=e.target.closest('#shopGrid > *, #featuredGrid > *');if(!card)return;var t=(card.querySelector('h3')||{}).textContent;if(!t)return;var r=[];try{r=JSON.parse(localStorage.getItem('eag3d-recent')||'[]')}catch(_){}r=[t].concat(r.filter(function(x){return x!==t})).slice(0,4);localStorage.setItem('eag3d-recent',JSON.stringify(r));showRecent()});
+function showRecent(){var r=[];try{r=JSON.parse(localStorage.getItem('eag3d-recent')||'[]')}catch(_){}if(r.length&&$('#recentWrap')){$('#recentWrap').style.display='';$('#recentList').textContent=r.join(' · ')}}showRecent();
+/* multi-item discount note on cards */
+function tagCards(){$$('#shopGrid > *, #featuredGrid > *').forEach(function(c){if(c.querySelector('.multi-note'))return;var d=document.createElement('div');d.className='multi-note';d.style.cssText='color:#7ee2a0;font-size:13px;font-weight:700;margin-top:6px';var pe=c.querySelector('.price');var pm=pe?pe.textContent.match(/\$(\d+)/):null;var pr=pm?+pm[1]:0;if(!pr)return;var disc=Math.min(15,Math.round(pr*5/35));var isMod=/Moderator/.test((c.querySelector('h3')||{}).textContent||'');d.textContent='Multi-item: 1/$'+pr+' · 2/$'+(pr*2-disc)+' · 3/$'+(pr*3-disc*2)+' — discount auto-applied'+' · Buy any 3, 4th FREE (equal/lesser)';c.appendChild(d)})}
+setInterval(tagCards,800);tagCards();
+cards().forEach(function(c){c.title='Tap for options & quantity'});
+/* sticky order bar */
+var bar=document.createElement('button');bar.textContent='View your order';bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:91;background:#d4af37;color:#141310;border:0;border-radius:999px;padding:13px 24px;font-weight:700;cursor:pointer;display:none;box-shadow:0 6px 20px rgba(0,0,0,.5)';
+document.body.appendChild(bar);bar.onclick=function(){var b=$('#openDrawer');if(b)b.click()};
+setInterval(function(){var n=parseInt(($('#orderCount')||{}).textContent||'0',10);bar.style.display=n>0?'':'none';bar.textContent='View your order ('+n+')'},600);
+/* FAQ search */
+var fq=$('#faqSearch');if(fq)fq.addEventListener('input',function(){var q=fq.value.toLowerCase();$$('#faq details').forEach(function(d){d.style.display=d.textContent.toLowerCase().indexOf(q)>-1?'':'none'})});
+/* fitment database */
+var GUNS=[["AEA", "Challenger Pro", "M14x1", ".22,.25", "rifle"], ["AEA", "Challenger Standard", "M14x1", ".22,.25", "rifle"], ["AEA", "HP Max", "M14x1", ".25", "rifle"], ["AEA", "HP SS / SS Plus", "M14x1", ".22,.25", "carbine"], ["AEA", "Zeus", "M18x1", "", "rifle"], ["AGT", "Vulcan 3", "M14x1.25", ".177,.22,.25", "rifle"], ["AGT", "Uragan 2", "M14x1.25", ".177,.22,.25", "rifle"], ["AGT", "Vixen", "M14x1.25", ".177,.22", "carbine"], ["Air Arms", "S510 / S500", "1/2x20 UNF (female)", ".177,.22,.25", "rifle"], ["Air Arms", "TX200 HC", "1/2x20 UNF (female)", ".177,.22", "rifle"], ["Air Arms", "S410", "1/2x20 UNF (female)", ".177,.22", "rifle"], ["Air Venturi", "Avenge-X", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Air Venturi", "Avenge-X Tactical", "1/2x20 UNF", ".177,.22,.25", "carbine"], ["Air Venturi", "Avenger", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Air Venturi", "Microstrike", "1/2x20 UNF", ".177,.22,.25", "carbine"], ["Air Venturi", "Avenge XL", "M18x1", "", "rifle"], ["AirForce", "Condor / Talon", "1/2x20 UNF (adapter)", ".177,.22,.25", "rifle"], ["AirForce", "Texan", "M18x1", "", "rifle"], ["Barra", "250z", "1/2x20 UNF", ".22,.25", "rifle"], ["Barra", "1100z", "1/2x20 UNF", ".177,.22", "rifle"], ["Benjamin", "Marauder", "1/2x20 UNF (adapter)", ".177,.22,.25", "rifle"], ["Benjamin", "Akela", "1/2x20 UNF (adapter)", ".177,.22", "rifle"], ["Benjamin", "Kratos", "1/2x20 UNF (adapter)", ".22,.25", "rifle"], ["Benjamin", "Bulldog", "M18x1", "", "rifle"], ["Benjamin", "Cayden", "1/2x20 UNF (adapter)", ".22", "rifle"], ["Brocock", "Commander XR", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Brocock", "Sniper XR", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Brocock", "Atomic XR", "1/2x20 UNF", ".177,.22", "pistol"], ["Crosman", "Icon", "1/2x20 UNF", ".177,.22", "rifle"], ["Crosman", "2240 / 2250", "1/2x20 UNF (adapter)", ".22", "pistol"], ["Crosman", "3622", "1/2x20 UNF", ".22", "rifle"], ["Daystate", "Red Wolf", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Daystate", "Delta Wolf", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Daystate", "Huntsman Revere", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Daystate", "Wolverine R", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Daystate", "Alpha / Delta Wolf (older)", "M20x1", ".177,.22,.25", "rifle"], ["Diana", "Skyhawk", "M12x1.25", ".177,.22,.25", "rifle"], ["Diana", "Chaser", "1/2x20 UNF", ".177,.22", "pistol"], ["Diana", "Stormrider", "1/2x20 UNF", ".177,.22", "rifle"], ["Edgun", "Leshiy 2", "M14x1.25", ".177,.22,.25", "carbine"], ["Edgun", "Matador R5M", "M14x1.25", ".22,.25", "rifle"], ["FX", "Impact M3 / M4", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["FX", "Maverick", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["FX", "Wildcat MKIII", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["FX", "Panthera / Dynamic", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["FX", "Crown MKII", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["FX", "Dreamline", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["FX", "DREAM-TAC Compact", "1/2x20 UNF", ".177,.22,.25", "carbine"], ["FX", "Impact (older) / Bobcat", "M20x1", ".177,.22,.25", "rifle"], ["Gamo", "Arrow", "1/2x20 UNF", ".177,.22", "rifle"], ["Gamo", "Urban", "1/2x20 UNF", ".22", "rifle"], ["Hatsan", "Factor Sniper Long", "M14x1.25", ".22,.25", "rifle"], ["Hatsan", "Flash / FlashPup", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Hatsan", "Hydra", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Hatsan", "Blitz", "1/2x20 UNF", ".22,.25", "rifle"], ["Hatsan", "Hercules Bully", "M18x1", "", "rifle"], ["Hatsan", "PileDriver", "M18x1", "", "rifle"], ["Huben", "K1", "1/2x20 UNF", ".22,.25", "rifle"], ["Huben", "GK1", "1/2x20 UNF", ".177,.22,.25", "pistol"], ["Karma", "Red Panda", "M18x1", "", "rifle"], ["Karma", "SLS / EQ", "1/2x20 UNF", ".22,.25", "rifle"], ["Kral", "Puncher Mega", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Kral", "Puncher Breaker", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Kral", "BigHorn", "M18x1", "", "rifle"], ["Pinty", "Buster", "1/2x20 UNF", ".177,.22", "carbine"], ["Pinty", "Striker Bullpup", "1/2x20 UNF", ".22,.25", "rifle"], ["Pinty", "Nightfall Mark II", "1/2x20 UNF", ".22,.25", "rifle"], ["Pinty", "Thumper Bullpup", "1/2x20 UNF", ".22,.25", "rifle"], ["Reximex", "Throne", "1/2x20 UNF", ".22,.25", "rifle"], ["Reximex", "Daystar", "1/2x20 UNF", ".22,.25", "rifle"], ["Reximex", "Accura", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["RTI", "Prophet 2 / 3", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["RTI", "Mora", "1/2x20 UNF", ".22,.25", "rifle"], ["Seneca", "Dragon Claw", "M18x1", "", "rifle"], ["Seneca", "Eagle Claw", "1/2x20 UNF", ".22,.25", "rifle"], ["Stoeger", "XM1", "1/2x20 UNF", ".177,.22", "rifle"], ["Stoeger", "XM1 Bullshark", "1/2x20 UNF", ".177,.22,.25", "rifle"], ["Umarex", "Gauntlet SL30", "1/2x20 UNF", "", "rifle"], ["Umarex", "Gauntlet 2", "1/2x20 UNF (adapter)", ".22,.25", "rifle"], ["Umarex", "Hammer", "M18x1", "", "rifle"], ["Umarex", "Notos", "1/2x20 UNF", ".22", "carbine"], ["Umarex", "Origin", "1/2x20 UNF", ".22,.25", "rifle"], ["Western Airguns", "Sidewinder", "1/2x20 UNF", ".22,.25", "rifle"], ["Western Airguns", "Rattler", "1/2x20 UNF", ".22,.25", "rifle"], ["Western Airguns", "Bushbuck", "M18x1", "", "rifle"], ["Zbroia", "Kozak", "M14x1.25", ".177,.22,.25", "rifle"], ["Zbroia", "Hortitsia", "M14x1.25", ".177,.22,.25", "rifle"]];
+(function(){var mk=$('#fitMake'),md=$('#fitModel'),cl=$('#fitCal'),out=$('#fitOut');if(!mk)return;
+var makes=[...new Set(GUNS.map(g=>g[0]))].sort();mk.innerHTML='<option value="">Choose make…</option>'+makes.map(m=>'<option>'+m+'</option>').join('')+'<option value="other">Other / not listed</option>';
+function fillModels(){var list=GUNS.filter(g=>g[0]===mk.value);md.innerHTML='<option value="">Choose model…</option>'+list.map((g,i)=>'<option value="'+GUNS.indexOf(g)+'">'+g[1]+' — '+g[2]+'</option>').join('');cl.innerHTML='';out.textContent='Choose your model.'}
+function fillCal(){var g=GUNS[md.value];if(!g)return;cl.innerHTML=g[3].split(',').map(c=>'<option>'+c+'</option>').join('');show()}
+function show(){var g=GUNS[md.value];if(!g||!cl.value)return;var cal=cl.value,thread=g[2],type=g[4];
+var supported=['1/2x20 UNF','M14x1','M14x1.25','M18x1'].some(t=>thread.indexOf(t)===0);
+var rec='';
+if(!supported)rec='⚠️ Your thread ('+thread+') is not one we cut yet — you would need a thread adapter to 1/2x20 UNF, M14x1, M14x1.25 or M18x1. Text us and we’ll help.';
+else{var t=thread.replace(' (female)','').replace(' (adapter)','');
+var opts=[];
+if(type==='pistol')opts.push(['Elite Hexagon Pattern Pistol Moderator $35','elite-hexagon-pattern-pistol-moderator']);
+else if(type==='carbine')opts.push(['Elite Hexagon Pattern Carbine Moderator $35','elite-hexagon-pattern-carbine-moderator']);
+else opts.push(['Elite Hexagon Pattern Rifle Moderator $35','elite-hexagon-pattern-rifle-moderator']);
+opts.push(['Elite Modular Moderator $40 (tune length/baffles)','elite-modular-moderator']);
+if(t==='1/2x20 UNF'&&cal!=='.357'&&cal!=='.45'&&cal!=='.50')opts.push(['Elite Monocore Moderator $50 (quietest, felt-wrapped)','elite-monocore-moderator']);
+rec='✅ <b>'+g[0]+' '+g[1]+' '+cal+'</b> — muzzle thread <b>'+thread+'</b>'+(thread.includes('female')?' (needs a double-male adapter)':'')+(thread.includes('adapter')?' (via adapter)':'')+'.<br>Recommended: '+opts.map(o=>'<a href="/?product='+o[1]+'">'+o[0]+'</a>').join(' · ')+'<br>Order in <b>'+cal+'</b> caliber, <b>'+t+'</b> thread.';
+if(g[0]==='Barra'&&g[1]==='250z')rec+='<br>Also fits: <a href="/?product=box-mag-cover-c88-air-14cc-plenum">Box Mag Cover</a> (C88 Air plenum required) · <a href="/?product=skeletonized-ar-compatible-grip">Skeletonized AR Grip</a>';
+if(g[0]==='Pinty'&&g[1]==='Buster')rec+='<br>Also: <a href="/?product=elite-buster-kit">Elite Buster Kit $75</a> (stock, handguard, carbine moderator + hardware).';
+}
+out.innerHTML=rec}
+mk.onchange=function(){if(mk.value==='other'){out.innerHTML='Text us your make/model or a muzzle photo: <a href="sms:+15743347562">(574) 334-7562</a> — we’ll confirm your thread.';md.innerHTML='';cl.innerHTML='';return}fillModels()};
+md.onchange=fillCal;cl.onchange=show;})();
+/* compare picker */
+var cmp=document.createElement('div');cmp.innerHTML='<p style="margin-top:16px"><b>Quick compare:</b> <select id="cmpA"></select> vs <select id="cmpB"></select></p><p id="cmpOut" style="color:var(--muted)"></p>';
+var mods=[['Monocore','1.41×6"',' .177–.30','1/2x20','$50'],['Modular','1.41×6.25"','.177–.25','all four','$40'],['Rifle','1.41×7"','.177–.25','all four','$35'],['Carbine','1.41×4.6"','.177–.25','all four','$35'],['Pistol','1.1×3.25"','.177–.25','all four','$35']];
+var sec=$('#compare .wrap');if(sec){sec.appendChild(cmp);['cmpA','cmpB'].forEach(function(id,i){var s=document.getElementById(id);mods.forEach(function(m,j){var o=document.createElement('option');o.value=j;o.textContent=m[0];s.appendChild(o)});s.value=i;s.onchange=showCmp});function showCmp(){var a=mods[document.getElementById('cmpA').value],b=mods[document.getElementById('cmpB').value];document.getElementById('cmpOut').textContent=a[0]+': '+a.slice(1).join(' · ')+'  |  '+b[0]+': '+b.slice(1).join(' · ')}showCmp()}
+/* settings */
+function applySettings(){document.body.style.filter=localStorage.getItem('eag3d-light')?'invert(1) hue-rotate(180deg)':'';document.documentElement.style.fontSize=localStorage.getItem('eag3d-bigtext')?'19px':''}
+var sl=$('#setLight');if(sl)sl.onclick=function(){localStorage.getItem('eag3d-light')?localStorage.removeItem('eag3d-light'):localStorage.setItem('eag3d-light','1');applySettings()};
+var st=$('#setText');if(st)st.onclick=function(){localStorage.getItem('eag3d-bigtext')?localStorage.removeItem('eag3d-bigtext'):localStorage.setItem('eag3d-bigtext','1');applySettings()};
+var th=$('#setTheme');if(th)th.onclick=function(){var off=localStorage.getItem('eag3d-notheme');if(off){localStorage.removeItem('eag3d-notheme');location.reload()}else{localStorage.setItem('eag3d-notheme','1');$$('canvas,.snow,.lights,#presentPop,.present-btn').forEach(function(e){e.remove()})}};
+if(localStorage.getItem('eag3d-notheme'))setTimeout(function(){$$('canvas,#presentPop,.present-btn').forEach(function(e){e.remove()})},800);
+applySettings();
+/* PWA install + offline */
+var deferred;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=$('#setInstall');if(b)b.style.display=''});
+var ib=$('#setInstall');if(ib)ib.onclick=function(){if(deferred)deferred.prompt()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
+/* print holdover */
+var calc=$('#calculator .wrap');if(calc){var pb=document.createElement('button');pb.className='filter';pb.textContent='🖨️ Print calculator results';pb.onclick=function(){window.print()};calc.appendChild(pb)}
+/* qty dropdown 1..infinity (scroll, type any number) */
+document.addEventListener('focusin',function(e){if(e.target.id!=='qty')return;var m=document.getElementById('qtyMenu');if(!m||m.children.length)return;for(var i=1;i<=99;i++){(function(n){var o=document.createElement('div');o.textContent=n;o.style.cssText='padding:9px 12px;cursor:pointer';o.onmouseenter=function(){o.style.background='#2a2d33'};o.onmouseleave=function(){o.style.background=''};o.onmousedown=function(ev){ev.preventDefault();document.getElementById('qty').value=n;m.style.display='none'};m.appendChild(o)})(i)}});
+document.addEventListener('click',function(e){var m=document.getElementById('qtyMenu');if(!m)return;if(e.target.id==='qty')m.style.display=m.style.display==='none'?'block':'none';else if(!m.contains(e.target))m.style.display='none'});
+/* review photo (small, optional) */
+var rf=$('#revSubmit');if(rf){var lab=document.createElement('label');lab.className='opt';lab.textContent='Photo (optional — or text it to us and we will add it)';var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.id='revPhoto';rf.parentNode.insertBefore(lab,rf);rf.parentNode.insertBefore(inp,rf)}
+})();
+</script>
+<script>try{if(typeof renderOrder==="function")renderOrder()}catch(e){}</script><script>(function(){var c=new URLSearchParams(location.search).get('cat');if(c){var b=document.querySelector('.filter[data-filter="'+c+'"]');if(b)b.click();}})();</script></body></html>
