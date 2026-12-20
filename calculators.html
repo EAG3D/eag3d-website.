@@ -809,7 +809,7 @@ render();renderOrder();loadFromGitHub();
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   fetch("/.netlify/functions/messages").then(r=>r.json()).then(d=>{
     if(d.messages&&d.messages.length){
-      wall.innerHTML=d.messages.map(m=>'<div class="wall-card"><div class="who">'+esc(m.name)+'</div>'+(m.amount?'<div class="amt">$'+(+m.amount).toLocaleString()+' '+(m.kind==="order"?"order":"donation")+'</div>':'')+(m.message?'<p>'+esc(m.message)+'</p>':'')+'</div>').join("");
+      wall.innerHTML=d.messages.map(m=>'<div class="wall-card"><div class="who">'+esc(m.name&&m.name.trim()?m.name:'Anonymous')+'</div>'+(m.amount?'<div class="amt">$'+(+m.amount).toLocaleString()+' '+(m.kind==="order"?"order":"donation")+'</div>':'')+(m.message?'<p>'+esc(m.message)+'</p>':'')+'</div>').join("");
     }
   }).catch(()=>{});
   const msg=document.getElementById("supportMsg"),count=document.getElementById("supportCount");
@@ -821,7 +821,7 @@ render();renderOrder();loadFromGitHub();
     const status=document.getElementById("supportStatus");
     const hasWall=anon.checked||name.value.trim()||msg.value.trim();
     if(!hasWall)return;
-    if(!anon.checked&&!name.value.trim()){status.textContent="Add your name for the wall, or check \"Post anonymously.\"";return;}
+    
     const amtBtn=document.querySelector("[data-donate].active");
     const custom=parseFloat(document.getElementById("donateCustom").value);
     const amount=custom>0?custom:(amtBtn?+amtBtn.dataset.donate:0);

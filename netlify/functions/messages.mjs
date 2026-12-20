@@ -40,9 +40,9 @@ export default async (req) => {
       return Response.json({ pending: data.pending });
     }
     const anon = !!b.anonymous;
-    const name = anon ? "Anonymous" : clean(b.name, 40);
+    const name = anon ? "Anonymous" : (clean(b.name, 40) || "Anonymous");
     const message = clean(b.message, 100);
-    if (!name) return new Response("Name required", { status: 400 });
+    
     if (data.approved.length > 1000) data.approved = data.approved.slice(-1000);
     data.approved.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name, message, amount: Math.max(0, Math.min(100000, +b.amount || 0)), kind: b.kind === "order" ? "order" : "donation", at: new Date().toISOString() });
     await store.setJSON("wall", data);
