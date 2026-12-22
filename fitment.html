@@ -417,7 +417,7 @@ document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{
 /* ---------- product modal ---------- */
 let current=null;
 function lines(s){return String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);}
-function openProduct(slug){try{fetch("/.netlify/functions/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"product",slug:slug,source:window.__eagSrc()})});}catch(e){}
+function openProduct(slug){try{fetch("/api/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"product",slug:slug,source:window.__eagSrc()})});}catch(e){}
   const p=PRODUCTS.find(x=>x.slug===slug); if(!p)return; current=p;
   const imgs=[p.image,p.image2].filter(Boolean);
   let opts="";
@@ -592,7 +592,7 @@ function submitWallOrder(){
   const anon=document.getElementById("wallAnon").checked;
   const name=document.getElementById("wallName").value.trim();
   if(!anon&&!name)return;
-  fetch("/.netlify/functions/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,message:document.getElementById("wallMsg").value,anonymous:anon,amount:orderTotal(),kind:"order"})}).catch(()=>{});
+  fetch("/api/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,message:document.getElementById("wallMsg").value,anonymous:anon,amount:orderTotal(),kind:"order"})}).catch(()=>{});
 }
 function markOrderSent(){
   if(!order.length)return;
@@ -614,7 +614,7 @@ document.getElementById("placeOrder").addEventListener("click",async()=>{
  const payload={name:v("ofName"),address:v("ofAddress"),city:v("ofCity"),state:v("ofState"),zip:v("ofZip"),phone:v("ofPhone"),email:v("ofEmail"),website:v("ofWebsite"),items:order,subtotal:orderSubtotal(),discount:orderSubtotal()-orderTotal(),total:orderTotal()};
  if(!payload.name||!payload.address||!payload.city||!payload.state||!payload.zip||!payload.phone||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)){toast("Fill in name, address, phone and a valid email.");return;}
  const btn=document.getElementById("placeOrder");btn.disabled=true;btn.textContent="Placing order…";
- try{const r=await fetch("/.netlify/functions/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok||!d.ok)throw 0;
+ try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok||!d.ok)throw 0;
   document.getElementById("orderStatus").innerHTML="<b>Order "+d.orderId+" saved.</b> Now pay "+money(orderTotal())+" with PayPal Friends &amp; Family and put <b>"+d.orderId+"</b> in the PayPal note.";
   markOrderSent();btn.textContent="✓ Order "+d.orderId+" placed";
  }catch(e){btn.disabled=false;btn.textContent="1 · Place order";toast("Could not place order — please try again.");}
@@ -722,7 +722,7 @@ render();renderOrder();loadFromGitHub();
 (function(){
   const wall=document.getElementById("supportWall");
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  fetch("/.netlify/functions/messages").then(r=>r.json()).then(d=>{
+  fetch("/api/messages").then(r=>r.json()).then(d=>{
     if(d.messages&&d.messages.length){
       wall.innerHTML=d.messages.map(m=>'<div class="wall-card"><div class="who">'+esc(m.name&&m.name.trim()?m.name:'Anonymous')+'</div>'+(m.amount?'<div class="amt">$'+(+m.amount).toLocaleString()+' '+(m.kind==="order"?"order":"donation")+'</div>':'')+(m.message?'<p>'+esc(m.message)+'</p>':'')+'</div>').join("");
     }
@@ -743,20 +743,20 @@ render();renderOrder();loadFromGitHub();
     if(!(amount>0)){status.textContent="Pick a donation amount above and you'll be added to the wall when you donate.";return;}
     const sig=name.value+"|"+msg.value+"|"+amount+"|"+anon.checked;
     if(wallDonateSig===sig)return; wallDonateSig=sig;
-    fetch("/.netlify/functions/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.value,message:msg.value,anonymous:anon.checked,amount:amount,kind:"donation"})})
+    fetch("/api/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.value,message:msg.value,anonymous:anon.checked,amount:amount,kind:"donation"})})
       .then(r=>{if(r.ok)status.textContent="Thank you! You're on the supporter wall.";})
       .catch(()=>{});
   });
 })();
 /* ---------- Analytics (counts only, no personal data) ---------- */
-(function(){try{fetch("/.netlify/functions/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"view",source:window.__eagSrc()})});}catch(e){}})();
+(function(){try{fetch("/api/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"view",source:window.__eagSrc()})});}catch(e){}})();
 /* ---------- Notify signup ---------- */
 (function(){const btn=document.getElementById("notifyBtn");if(!btn)return;
 btn.addEventListener("click",()=>{const st=document.getElementById("notifyStatus");
 const email=document.getElementById("notifyEmail").value.trim();
 if(!email){st.textContent="Enter your email first.";return;}
 st.textContent="Signing you up…";
-fetch("/.netlify/functions/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,website:document.getElementById("notifyWebsite").value})})
+fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,website:document.getElementById("notifyWebsite").value})})
 .then(r=>{if(!r.ok)throw 0;st.textContent="You're on the list — thank you!";document.getElementById("notifyEmail").value="";})
 .catch(()=>st.textContent="That email didn't look right — check it and try again.");});})();
 /* ---------- Reviews ---------- */
@@ -764,7 +764,7 @@ fetch("/.netlify/functions/subscribe",{method:"POST",headers:{"Content-Type":"ap
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const list=document.getElementById("reviewList"),summary=document.getElementById("reviewSummary");
   function load(){
-    fetch("/.netlify/functions/reviews").then(r=>r.json()).then(d=>{
+    fetch("/api/reviews").then(r=>r.json()).then(d=>{
       const revs=d.reviews||[];
       if(!revs.length)return;
       const avg=revs.reduce((a,r)=>a+r.rating,0)/revs.length;
@@ -782,7 +782,7 @@ fetch("/.netlify/functions/subscribe",{method:"POST",headers:{"Content-Type":"ap
     const name=document.getElementById("revName").value.trim(),text=document.getElementById("revText").value.trim();
     if(!name||!text){status.textContent="Add your name and a few words first.";return;}
     status.textContent="Posting…";
-    fetch("/.netlify/functions/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,text:text,product:document.getElementById("revProduct").value,rating:rating,website:document.getElementById("revWebsite").value})})
+    fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,text:text,product:document.getElementById("revProduct").value,rating:rating,website:document.getElementById("revWebsite").value})})
       .then(r=>{if(!r.ok)throw 0;status.textContent="Thank you! Your review is live below.";document.getElementById("revText").value="";load();})
       .catch(()=>status.textContent="Couldn't post just now — try again in a bit.");
   });
@@ -1226,7 +1226,7 @@ document.getElementById("cartRemindClose").onclick=function(){localStorage.setIt
 document.getElementById("exitBtn").onclick=function(){
  var email=document.getElementById("exitEmail").value.trim(),st=document.getElementById("exitStatus");
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){st.textContent="Enter a valid email.";return}
- fetch("/.netlify/functions/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,website:document.getElementById("exitWebsite").value})})
+ fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,website:document.getElementById("exitWebsite").value})})
  .then(function(r){if(!r.ok)throw 0;localStorage.setItem("eag3d-subscribed","1");st.textContent="You're on the list — thank you!";setTimeout(function(){document.getElementById("exitPop").classList.remove("open")},1400)})
  .catch(function(){st.textContent="Couldn't sign up — try the form on the homepage."});
 };

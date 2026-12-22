@@ -1,1 +1,8 @@
-https://eag3d.netlify.app/*  https://eag3d.com/:splat  301!
+https://www.eag3d.com/* https://eag3d.com/:splat 301
+/.netlify/functions/messages /api/messages 307
+/.netlify/functions/orders /api/orders 307
+/.netlify/functions/reviews /api/reviews 307
+/.netlify/functions/stats /api/stats 307
+/.netlify/functions/subscribe /api/subscribe 307
+/.netlify/functions/goal /api/goal 307
+/.netlify/functions/paypal-ipn /api/paypal-ipn 307
