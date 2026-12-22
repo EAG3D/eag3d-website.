@@ -1,4 +1,3 @@
-https://www.eag3d.com/* https://eag3d.com/:splat 301
 /.netlify/functions/messages /api/messages 307
 /.netlify/functions/orders /api/orders 307
 /.netlify/functions/reviews /api/reviews 307
