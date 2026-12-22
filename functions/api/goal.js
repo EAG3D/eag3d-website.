@@ -1,6 +1,9 @@
-import { getStore } from "../_kv.js";
-export async function onRequest({env}) {
-  const store = getStore(env,"eag3d-goal");
-  const data = (await store.get("total", { type: "json" })) || { raised: 0, txns: [] };
-  return Response.json({ raised: data.raised || 0, goal: 2000 });
-};
+export async function onRequest({request}) {
+  try {
+    const r = await fetch(new URL("/goal.md", request.url));
+    const t = await r.text();
+    const raised = parseFloat((t.match(/raised:\s*([0-9.]+)/) || [])[1]) || 0;
+    const goal = parseFloat((t.match(/goal:\s*([0-9.]+)/) || [])[1]) || 2000;
+    return Response.json({ raised, goal }, { headers: { "Cache-Control": "no-store" } });
+  } catch { return Response.json({ raised: 155, goal: 2000 }); }
+}

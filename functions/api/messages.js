@@ -12,9 +12,9 @@ const clean = (s, max) => String(s || "").replace(/<[^>]*>/g, "").trim().slice(0
 export async function onRequest({request:req,env}) {
   const store = getStore(env,"eag3d-messages");
   const data = (await store.get("wall", { type: "json" })) || { approved: [], pending: [] };
-  if (req.method === "GET") return Response.json({ messages: data.approved.slice(-50).reverse() });
+  if (req.method === "GET") return Response.json({ messages: data.approved.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,50) }, { headers: { "Cache-Control": "no-store" } });
   if (req.method === "POST") {
-    let b; try { b = await req.json(); } catch { return new Response("Bad request", { status: 400 }); }
+    let b; try { b = await req.json(); } catch { return new Response("Bad request", { status: 400 }); } if (!b || typeof b !== "object") return new Response("Bad request", { status: 400 });
     if (b.website) return Response.json({ ok: true }); // honeypot
     // Admin approve/reject (token checked against env-free shared secret header set by owner tooling)
     if (b.action === "moderate") {
@@ -50,7 +50,7 @@ export async function onRequest({request:req,env}) {
     const message = clean(b.message, 100);
     
     if (data.approved.length > 1000) data.approved = data.approved.slice(-1000);
-    data.approved.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name, message, amount: Math.max(0, Math.min(100000, +b.amount || 0)), kind: b.kind === "order" ? "order" : "donation", at: new Date().toISOString() });
+    data.approved.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name, message, amount: Math.max(0, Math.min(2000, +b.amount || 0)), kind: b.kind === "order" ? "order" : "donation", at: new Date().toISOString() });
     await store.setJSON("wall", data);
     return Response.json({ ok: true });
   }
