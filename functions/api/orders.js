@@ -14,12 +14,18 @@ export async function onRequest({request:req,env}){
  const itemsSum=items.reduce((a,i)=>a+i.unit*i.qty,0);if(total>itemsSum+0.01||total<itemsSum*0.4)return new Response("Total mismatch",{status:400});if(!c.name||!c.address||!c.city||!c.state||!c.zip||!c.phone||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email)||!items.length||total<=0)return new Response("Missing order fields",{status:400});
  const orderId="EAG-"+new Date().toISOString().slice(0,10).replaceAll("-","")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
  const order={orderId,at:new Date().toISOString(),customer:c,items,subtotal:+b.subtotal||0,discount:+b.discount||0,total,status:"awaiting PayPal payment"};
- const data=(await store.get("list",{type:"json"}))||{orders:[]};data.orders.push(order);await store.setJSON("list",data);
- const text=`New EAG3D order ${orderId}\n${c.name}, ${c.address}, ${c.city} ${c.state} ${c.zip}, ${c.phone}, ${c.email}\n`+items.map(i=>`${i.qty}x ${i.title} ${i.options.join("; ")} — $${(i.unit*i.qty).toFixed(2)}`).join("\n")+`\nSubtotal $${(+b.subtotal||itemsSum).toFixed(2)} Discount $${(+b.discount||0).toFixed(2)} Total $${total.toFixed(2)} — PayPal pending`;
+ // Storage must never block the order email: if the KV daily write budget is
+ // exhausted, still notify Ben and let the email be the order record.
+ let stored=true;
+ try{const data=(await store.get("list",{type:"json"}))||{orders:[]};data.orders.push(order);await store.setJSON("list",data);}catch{stored=false;}
+ const text=`New EAG3D order ${orderId}\n${c.name}, ${c.address}, ${c.city} ${c.state} ${c.zip}, ${c.phone}, ${c.email}\n`+items.map(i=>`${i.qty}x ${i.title} ${i.options.join("; ")} — $${(i.unit*i.qty).toFixed(2)}`).join("\n")+`\nSubtotal $${(+b.subtotal||itemsSum).toFixed(2)} Discount $${(+b.discount||0).toFixed(2)} Total $${total.toFixed(2)} — PayPal pending`+(stored?"":"\nNOTE: order storage was unavailable, keep this email as the order record.");
  let notified=false;
  try{
   if(env.ORDER_NOTIFY_WEBHOOK_URL){const r=await fetch(env.ORDER_NOTIFY_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,order})});notified=r.ok;}
   else if(env.RESEND_API_KEY){const r=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:`Bearer ${env.RESEND_API_KEY}`,"Content-Type":"application/json"},body:JSON.stringify({from:env.ORDER_FROM_EMAIL||"orders@eag3d.com",to:["eliteairgunneryt@protonmail.com"],subject:`New EAG3D order ${orderId} — $${total.toFixed(2)}`,reply_to:c.email,text})});notified=r.ok;}
  }catch{}
- return Response.json({ok:true,orderId,total,notified});
+ // Only fail the checkout when there is no record anywhere: not stored and
+ // not emailed. The client checks r.ok && d.ok before unlocking PayPal.
+ if(!stored&&!notified)return Response.json({ok:false,error:"order could not be recorded"},{status:503});
+ return Response.json({ok:true,orderId,total,notified,stored});
 };
