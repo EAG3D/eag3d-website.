@@ -591,6 +591,7 @@ function renderOrder(){
   pp.classList.toggle("locked",!sent);
   pp.setAttribute("aria-disabled",sent?"false":"true");
   pp.textContent=sent?("2 · Pay "+money(total)+" with PayPal"):"2 · Pay with PayPal (place order first)";
+  const po=document.getElementById("placeOrder");if(po&&po.textContent.indexOf("Placing")!==0){po.disabled=sent;po.textContent=sent?"✓ 1 · Order placed — now pay below":"1 · Place order";}
 }
 document.addEventListener("click",e=>{if(e.target.id==="engraveUpsell"){order.push({key:"engraving-upsell",slug:"engraving-upsell",title:"Custom engraving add-on",options:["I'll text/email my image or text"],unit:10,qty:1,note:""});renderOrder();}});
 function openDrawer(){$("#drawer").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";}
@@ -621,13 +622,15 @@ $("#paypalLink").addEventListener("click",e=>{
 
 document.getElementById("placeOrder").addEventListener("click",async()=>{
  if(!order.length){toast("Your order is empty.");return;}
+ if(orderSentFor===cartSignature()){toast("Order already placed — tap Pay with PayPal below to finish.");document.getElementById("paypalLink").scrollIntoView({behavior:"smooth",block:"center"});return;}
  const v=id=>document.getElementById(id).value.trim();
  const payload={name:v("ofName"),address:v("ofAddress"),city:v("ofCity"),state:v("ofState"),zip:v("ofZip"),phone:v("ofPhone"),email:v("ofEmail"),website:v("ofWebsite"),items:order,subtotal:orderSubtotal(),discount:orderSubtotal()-orderTotal(),total:orderTotal()};
  if(!payload.name||!payload.address||!payload.city||!payload.state||!payload.zip||!payload.phone||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)){toast("Fill in name, address, phone and a valid email.");return;}
  const btn=document.getElementById("placeOrder");btn.disabled=true;btn.textContent="Placing order…";
  try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok||!d.ok)throw 0;
-  document.getElementById("orderStatus").innerHTML="<b>Order "+d.orderId+" saved.</b> Now pay "+money(orderTotal())+" with PayPal Friends &amp; Family and put <b>"+d.orderId+"</b> in the PayPal note.";
-  markOrderSent();btn.disabled=false;btn.textContent="1 · Place order";if(d.notified===false)document.getElementById("orderStatus").innerHTML+="<br><b>Note:</b> email notification hiccup — please also text (574) 334-7562 with your order number.";
+  document.getElementById("orderStatus").innerHTML="<b style=\"color:var(--gold2);font-size:17px\">Almost done — order "+d.orderId+" is saved but NOT paid yet.</b><br>Tap the PayPal button below to pay "+money(orderTotal())+" (Friends &amp; Family) and put <b>"+d.orderId+"</b> in the PayPal note. We also emailed you this payment link.";
+  markOrderSent();btn.disabled=true;btn.textContent="✓ 1 · Order placed — now pay below";if(d.notified===false)document.getElementById("orderStatus").innerHTML+="<br><b>Note:</b> email notification hiccup — please also text (574) 334-7562 with your order number.";
+  setTimeout(()=>{const pp=document.getElementById("paypalLink");pp.scrollIntoView({behavior:"smooth",block:"center"});pp.style.boxShadow="0 0 0 3px var(--gold2),0 0 24px rgba(232,199,102,.65)";pp.style.fontSize="19px";pp.style.padding="16px";},350);
  }catch(e){btn.disabled=false;btn.textContent="1 · Place order";toast("Could not place order — please try again.");}
 });
 function openMenu(){$("#sideMenu").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";}
