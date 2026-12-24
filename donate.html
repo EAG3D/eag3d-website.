@@ -373,7 +373,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <button type="button" class="filter" id="engraveUpsell" style="display:none">✒️ Add custom engraving +$10</button>
 <div id="discountLine"></div>
 <div class="total"><span>Total</span><span id="orderTotal">$0</span></div>
-<p>Free shipping included. <b>Step 1:</b> enter your shipping info and place your order. <b>Step 2:</b> pay the exact total with PayPal Friends &amp; Family, with your order number in the note.</p>
+<p>Free shipping included. <b>Step 1:</b> enter your shipping info and place your order — you will be taken straight to PayPal. <b>Step 2:</b> pay the exact total there, Friends &amp; Family, with your order number in the note (we email it to you too).</p>
 <label class="checkline" style="margin:0"><input type="checkbox" id="wallOptIn"> Put me on the supporter wall</label>
 <div id="wallFields" style="display:none">
 <input type="text" id="wallName" maxlength="40" placeholder="Your name for the wall" style="margin-bottom:8px">
@@ -653,7 +653,8 @@ document.getElementById("placeOrder").addEventListener("click",async()=>{
  try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok||!d.ok)throw 0;
   document.getElementById("orderStatus").innerHTML="<b style=\"color:var(--gold2);font-size:17px\">Almost done — order "+d.orderId+" is saved but NOT paid yet.</b><br>Tap the PayPal button below to pay "+money(orderTotal())+" (Friends &amp; Family) and put <b>"+d.orderId+"</b> in the PayPal note. We also emailed you this payment link.";
   markOrderSent();btn.disabled=true;btn.textContent="✓ 1 · Order placed — now pay below";if(d.notified===false)document.getElementById("orderStatus").innerHTML+="<br><b>Note:</b> email notification hiccup — please also text (574) 334-7562 with your order number.";
-  setTimeout(()=>{const pp=document.getElementById("paypalLink");pp.scrollIntoView({behavior:"smooth",block:"center"});pp.style.boxShadow="0 0 0 3px var(--gold2),0 0 24px rgba(232,199,102,.65)";pp.style.fontSize="19px";pp.style.padding="16px";},350);
+  setTimeout(()=>{const pp=document.getElementById("paypalLink");pp.scrollIntoView({behavior:"smooth",block:"center"});pp.style.boxShadow="0 0 0 3px var(--gold2),0 0 24px rgba(232,199,102,.65)";pp.style.fontSize="19px";pp.style.padding="16px";pp.textContent="Taking you to PayPal to pay "+money(orderTotal())+"… (tap here if it does not open)";},350);
+  setTimeout(()=>{window.location.href=PAYPAL+"/"+orderTotal();},1800);
  }catch(e){btn.disabled=false;btn.textContent="1 · Place order";toast("Could not place order — please try again.");}
 });
 function openMenu(){$("#sideMenu").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";}
