@@ -1,5 +1,5 @@
 ---
-raised: 265
+raised: 225
 goal: 2000
 ---
 
