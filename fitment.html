@@ -342,7 +342,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <button type="button" class="filter" id="engraveUpsell" style="display:none">✒️ Add custom engraving +$10</button>
 <div id="discountLine"></div>
 <div class="total"><span>Total</span><span id="orderTotal">$0</span></div>
-<p>Free shipping included. <b>Step 1:</b> enter your shipping info and place your order — you will be taken straight to PayPal. <b>Step 2:</b> pay the exact total there, Friends &amp; Family, with your order number in the note (we email it to you too).</p>
+<p>Free shipping included. <b>Step 1:</b> enter your shipping info and place your order. <b>Step 2:</b> pay the exact total on PayPal, Friends &amp; Family, with your order number in the note (we email it to you too).</p>
 <label class="checkline" style="margin:0"><input type="checkbox" id="wallOptIn"> Put me on the supporter wall</label>
 <div id="wallFields" style="display:none">
 <input type="text" id="wallName" maxlength="40" placeholder="Your name for the wall" style="margin-bottom:8px">
@@ -354,6 +354,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <div style="display:grid;grid-template-columns:1fr 70px 90px;gap:8px"><input id="ofCity" placeholder="City *"><input id="ofState" placeholder="State *"><input id="ofZip" placeholder="ZIP *"></div>
 <input id="ofPhone" placeholder="Phone *" autocomplete="tel"><input id="ofEmail" type="email" placeholder="Email *" autocomplete="email">
 <input id="ofWebsite" style="display:none" tabindex="-1" autocomplete="off">
+<p style="font-size:13px;margin:2px 0">Next: PayPal opens in a new tab — log in, choose Friends and Family, paste your order number. This page stays open.</p>
 <button class="btn" id="placeOrder" type="button">1 · Place order</button>
 <div id="orderStatus" style="font-size:14px"></div></div>
 <div class="ff-note">💛 Please use <b>Friends and Family</b> when paying through PayPal, so there are no fees and we receive the full amount. Thank you!</div>
@@ -582,7 +583,7 @@ function renderOrder(){
   pp.href=total>0?PAYPAL+"/"+total:PAYPAL;
   pp.classList.toggle("locked",!sent);
   pp.setAttribute("aria-disabled",sent?"false":"true");
-  pp.textContent=sent?("2 · Pay "+money(total)+" with PayPal"):"2 · Pay with PayPal (place order first)";
+  pp.textContent=sent?("2 · Pay "+money(total)+" with PayPal (opens new tab)"):"2 · Pay with PayPal (place order first)";
   const po=document.getElementById("placeOrder");if(po&&po.textContent.indexOf("Placing")!==0){po.disabled=sent;po.textContent=sent?"✓ 1 · Order placed — now pay below":"1 · Place order";}
 }
 document.addEventListener("click",e=>{if(e.target.id==="engraveUpsell"){order.push({key:"engraving-upsell",slug:"engraving-upsell",title:"Custom engraving add-on",options:["I'll text/email my image or text"],unit:10,qty:1,note:""});renderOrder();}});
@@ -612,6 +613,47 @@ $("#paypalLink").addEventListener("click",e=>{
   if(!order.length||orderSentFor!==cartSignature()){e.preventDefault();toast("Place your order first — then PayPal unlocks.");}
 });
 
+function showPayPanel(orderId,total,email){
+  const el=document.getElementById("orderStatus");
+  el.innerHTML='<div style="border:2px solid var(--gold2);border-radius:12px;padding:14px;margin:6px 0">'
+  +'<div style="font-size:15px">Order number</div>'
+  +'<div style="font-size:26px;font-weight:800;letter-spacing:.5px">'+orderId+'</div>'
+  +'<div style="font-size:18px;font-weight:700">Total: '+money(total)+'</div>'
+  +'<p style="color:var(--gold2);font-weight:800;font-size:17px;margin:8px 0">NOT paid yet — one step left</p>'
+  +'<ol style="margin:8px 0 8px 20px;padding:0;line-height:1.55">'
+  +'<li>Tap the PayPal button below (opens in a new tab, this page stays open)</li>'
+  +'<li>Log in to PayPal, choose <b>Friends and Family</b></li>'
+  +'<li>Paste your order number in the note</li>'
+  +'<li>Come back to this tab and tap <b>I paid</b></li></ol>'
+  +'<button type="button" class="btn ghost" id="copyOrderId" style="width:100%;margin:6px 0">Copy order number</button>'
+  +'<button type="button" class="btn" id="iPaidBtn" style="width:100%;margin:6px 0">I paid \u2713</button>'
+  +'<div id="claimStatus" style="font-size:14px"></div>'
+  +'<p style="font-size:13px;margin:6px 0 0">We also emailed you the payment link as a backup.</p></div>';
+  const cp=document.getElementById("copyOrderId");
+  if(cp)cp.addEventListener("click",async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(orderId);ok=true;}catch(e){
+      try{const ta=document.createElement("textarea");ta.value=orderId;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove();}catch(e2){}
+    }
+    cp.textContent=ok?"Copied \u2713":"Copy failed — order number is "+orderId;
+    setTimeout(()=>{cp.textContent="Copy order number";},2500);
+  });
+  const ip=document.getElementById("iPaidBtn");
+  if(ip)ip.addEventListener("click",async()=>{
+    const cs=document.getElementById("claimStatus");
+    ip.disabled=true;ip.textContent="Sending\u2026";
+    try{
+      const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"claimed",orderId:orderId,email:email})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.ok)throw 0;
+      ip.textContent="I paid \u2713";
+      if(cs)cs.innerHTML="<b>Thanks — Ben will verify your payment and start printing. Allow up to 1 week.</b>";
+    }catch(e){
+      ip.disabled=false;ip.textContent="I paid \u2713";
+      if(cs)cs.textContent="That did not go through — please reply to your order email or text (574) 334-7562 with your order number.";
+    }
+  });
+}
 document.getElementById("placeOrder").addEventListener("click",async()=>{
  if(!order.length){toast("Your order is empty.");return;}
  if(orderSentFor===cartSignature()){toast("Order already placed — tap Pay with PayPal below to finish.");document.getElementById("paypalLink").scrollIntoView({behavior:"smooth",block:"center"});return;}
@@ -620,10 +662,9 @@ document.getElementById("placeOrder").addEventListener("click",async()=>{
  if(!payload.name||!payload.address||!payload.city||!payload.state||!payload.zip||!payload.phone||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)){toast("Fill in name, address, phone and a valid email.");return;}
  const btn=document.getElementById("placeOrder");btn.disabled=true;btn.textContent="Placing order…";
  try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok||!d.ok)throw 0;
-  document.getElementById("orderStatus").innerHTML="<b style=\"color:var(--gold2);font-size:17px\">Almost done — order "+d.orderId+" is saved but NOT paid yet.</b><br>Tap the PayPal button below to pay "+money(orderTotal())+" (Friends &amp; Family) and put <b>"+d.orderId+"</b> in the PayPal note. We also emailed you this payment link.";
+  try{showPayPanel(d.orderId,orderTotal(),payload.email);}catch(e){document.getElementById("orderStatus").innerHTML="<b>Order "+d.orderId+" saved but NOT paid yet.</b> Tap the PayPal button below, choose Friends &amp; Family, and put <b>"+d.orderId+"</b> in the note.";}
   markOrderSent();btn.disabled=true;btn.textContent="✓ 1 · Order placed — now pay below";if(d.notified===false)document.getElementById("orderStatus").innerHTML+="<br><b>Note:</b> email notification hiccup — please also text (574) 334-7562 with your order number.";
-  setTimeout(()=>{const pp=document.getElementById("paypalLink");pp.scrollIntoView({behavior:"smooth",block:"center"});pp.style.boxShadow="0 0 0 3px var(--gold2),0 0 24px rgba(232,199,102,.65)";pp.style.fontSize="19px";pp.style.padding="16px";pp.textContent="Taking you to PayPal to pay "+money(orderTotal())+"… (tap here if it does not open)";},350);
-  setTimeout(()=>{window.location.href=PAYPAL+"/"+orderTotal();},1800);
+  setTimeout(()=>{try{const pp=document.getElementById("paypalLink");pp.style.boxShadow="0 0 0 3px var(--gold2),0 0 24px rgba(232,199,102,.65)";pp.style.fontSize="19px";pp.style.padding="16px";document.getElementById("orderStatus").scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}},350);
  }catch(e){btn.disabled=false;btn.textContent="1 · Place order";toast("Could not place order — please try again.");}
 });
 function openMenu(){$("#sideMenu").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden";}
