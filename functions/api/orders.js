@@ -29,7 +29,7 @@ export async function onRequest({request:req,env}){
   const c=order.customer,total=+order.total||0;
   await sendEmail(env,c.email,
    `Payment claimed — EAG3D order ${orderId}`,
-   `Thanks! You told us you paid $${total.toFixed(2)} for EAG3D order ${orderId}.\n\nBen will verify the payment in PayPal and start printing. Printed to order — allow up to 1 week. Free shipping and lifetime warranty.\n\nIf you have not actually paid yet, finish here:\nhttps://www.paypal.me/BennyLo420/${total}\nChoose Friends and Family and put ${orderId} in the PayPal note.\n\nQuestions? Text (574) 334-7562 or reply to this email.\n\n— EAG3D`,
+   `Thanks! You told us you paid $${total.toFixed(2)} for EAG3D order ${orderId}.\n\nBen will verify the payment in PayPal and start printing. Printed to order — allow up to 1 week. Free shipping and lifetime warranty.\n\nIf you have not actually paid yet, finish here:\nhttps://www.paypal.me/BennyLo420/${total}\nChoose Friends and Family and put ${orderId} in the PayPal note.\n\nQuestions? Reply to this email.\n\n— EAG3D`,
    "eliteairgunneryt@protonmail.com");
   return Response.json({ok:true,orderId});
  }
@@ -55,7 +55,7 @@ export async function onRequest({request:req,env}){
  // record exists with the customer even if KV storage failed.
  const notified=await sendEmail(env,c.email,
   `EAG3D order ${orderId} — pay $${total.toFixed(2)} to finish`,
-  `Thanks for your EAG3D order ${orderId}.\n\nYour order is saved but not paid yet — one step left:\n\n1) Open this payment link (keep your order page open in its tab):\nhttps://www.paypal.me/BennyLo420/${total}\n2) Log in to PayPal and choose Friends and Family.\n3) Paste your order number in the PayPal note: ${orderId}\n4) After paying, return to the order page and tap "I paid", or reply to this email to let Ben know.\n\nItems:\n`+items.map(i=>`${i.qty}x ${i.title} ${i.options.join("; ")}`).join("\n")+`\n\nTotal $${total.toFixed(2)}\n\nShip to:\n${c.name}\n${c.address}, ${c.city} ${c.state} ${c.zip}\n${c.phone}\n\nFree shipping, lifetime warranty. Printed to order — allow up to 1 week. Questions? Text (574) 334-7562 or reply to this email.\n\n— EAG3D`,
+  `Thanks for your EAG3D order ${orderId}.\n\nYour order is saved but not paid yet — one step left:\n\n1) Open this payment link (keep your order page open in its tab):\nhttps://www.paypal.me/BennyLo420/${total}\n2) Log in to PayPal and choose Friends and Family.\n3) Paste your order number in the PayPal note: ${orderId}\n4) After paying, return to the order page and tap "I paid", or reply to this email to let Ben know.\n\nItems:\n`+items.map(i=>`${i.qty}x ${i.title} ${i.options.join("; ")}`).join("\n")+`\n\nTotal $${total.toFixed(2)}\n\nShip to:\n${c.name}\n${c.address}, ${c.city} ${c.state} ${c.zip}\n${c.phone}\n\nFree shipping, lifetime warranty. Printed to order — allow up to 1 week. Questions? Reply to this email.\n\n— EAG3D`,
   "eliteairgunneryt@protonmail.com");
  // Only fail the checkout when there is no record anywhere: not stored in KV
  // and customer email failed. Client checks r.ok && d.ok before unlocking.
