@@ -14,6 +14,7 @@ specs: |
   Calibers: .177 to .25
   Threads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1
   Free shipping and lifetime warranty
+  AIRGUN USE ONLY — not for firearms
 includes: |
   Elite Hexagon Pattern Pistol Moderator
 options_type: moderator
@@ -21,3 +22,5 @@ sort: 5
 ---
 
 Solid-body hexagon pattern moderator made for airgun pistols. Printed to order in black PETG carbon fiber (PETG-CF).
+
+**AIRGUN USE ONLY — not for firearms.**

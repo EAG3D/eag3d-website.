@@ -16,6 +16,7 @@ specs: |
   Threads: 1/2x20 UNF (steel threads), M14x1, M14x1.25, M18x1
   Add-ons: long baffle $7 / short baffle $5 / threaded end cap $10
   Free shipping and lifetime warranty
+  AIRGUN USE ONLY — not for firearms
 includes: |
   Elite Modular Moderator (2 caps: 1 threaded + 1 muzzle exit; 3 baffles: 2 short + 1 long)
 options_type: modular
@@ -23,3 +24,5 @@ sort: 2
 ---
 
 Fully modular moderator with threaded baffle sections you can add or remove to change the length and setup for your airgun. Add extra long baffles ($7 each), short baffles ($5 each), or additional threaded end caps in other thread sizes ($10 each) below. Printed to order in black PETG carbon fiber (PETG-CF).
+
+**AIRGUN USE ONLY — not for firearms.**
